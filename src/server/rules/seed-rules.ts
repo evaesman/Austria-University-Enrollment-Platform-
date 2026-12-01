@@ -31,7 +31,6 @@ const germanProgram = { fact: "programLanguage", op: "in", value: ["DE", "DE_EN"
 const englishProgram = { fact: "programLanguage", op: "in", value: ["EN", "DE_EN"] } as const;
 const germanC1plus = { fact: "germanLevel", op: "in", value: ["C1", "C2"] } as const;
 const germanA2plus = { fact: "germanLevel", op: "in", value: ["A2", "B1", "B2", "C1", "C2"] } as const;
-const schoolLeaver = { fact: "educationLevel", op: "in", value: ["SCHOOL_11Y", "COLLEGE_SPO"] } as const;
 /** Needs a student residence permit: Russian citizens, or Ukrainians without displaced-person status. */
 export const needsPermit: Condition = {
   all: [trackA, { any: [ru, { all: [ua, { fact: "protectionStatus", op: "eq", value: "NONE" }] }] }],
