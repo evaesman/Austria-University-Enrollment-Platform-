@@ -164,7 +164,14 @@
     "rulesDueReview": "{count} rules are due for review.",
     "deletionScheduled": "Your account will be deleted on {date}. You can cancel this in your profile.",
     "deletionCancelled": "Account deletion was cancelled.",
-    "chatReply": "{name} replied in your chat."
+    "chatReply": "{name} replied in your chat.",
+    "formReadyForReview": "Form \"{form}\" is ready for review.",
+    "formSubmittedByStudent": "The student submitted \"{form}\".",
+    "requestNew": "New request from a student.",
+    "requestUpdatedStaff": "A student replied to a request.",
+    "telegramConnected": "Telegram is connected. You'll get your notifications here.",
+    "telegramBadCode": "This link has expired or was already used. Create a new one in your profile.",
+    "telegramHelp": "To connect, open your profile on the website and press \"Connect Telegram\"."
   },
   "status": {
     "TODO": "Not started",
@@ -303,6 +310,21 @@
       "scheduled": "Your account will be deleted on {date}.",
       "cancel": "Cancel deletion",
       "cancelled": "Deletion cancelled. Your account stays."
+    },
+    "telegram": {
+      "title": "Telegram",
+      "body": "Get reminders and replies in Telegram.",
+      "connect": "Connect Telegram",
+      "openBot": "Open our bot and press Start. The link works for 15 minutes.",
+      "openButton": "Open Telegram",
+      "codeHint": "Or send the bot:",
+      "devMode": "Development mode: there is no real bot. Use the button below to link this account.",
+      "devConfirm": "Link (dev)",
+      "done": "I've done it",
+      "connected": "Telegram is connected.",
+      "disconnect": "Disconnect",
+      "disconnected": "Telegram disconnected.",
+      "failed": "Couldn't connect Telegram. Please try again."
     }
   },
   "checklist": {
@@ -579,7 +601,8 @@
       "documents": "Documents",
       "chat": "Chat",
       "forms": "Forms",
-      "payments": "Payments"
+      "payments": "Payments",
+      "requests": "Requests"
     },
     "overview": {
       "email": "Email",
@@ -737,6 +760,252 @@
       "with": "Your agent: {name}",
       "unassigned": "An agent will be assigned within 1 working day.",
       "open": "Open chat"
+    }
+  },
+  "forms": {
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "intro": "We pre-fill your forms from your profile and checked documents. Check every field, send the form for review, then submit it yourself on the official site.",
+    "none": "No forms yet",
+    "noneHint": "Forms appear here when your checklist needs them.",
+    "noneStaff": "This case has no forms yet. They are created from the checklist.",
+    "kinds": {
+      "UNI_APPLICATION": "University application",
+      "RESIDENCE_PERMIT": "Residence permit (student)",
+      "ERASMUS_HOME_APPLICATION": "Erasmus+ application at home",
+      "HOST_APPLICATION": "Application to the host university",
+      "LEARNING_AGREEMENT": "Learning Agreement"
+    },
+    "kindHints": {
+      "UNI_APPLICATION": "The data you enter in the university's online application.",
+      "RESIDENCE_PERMIT": "The data for your residence permit application, with the proof-of-funds calculator.",
+      "ERASMUS_HOME_APPLICATION": "The data for your home university's Erasmus+ call.",
+      "HOST_APPLICATION": "The data for the host university's online application after nomination.",
+      "LEARNING_AGREEMENT": "Your courses and ECTS at the host university."
+    },
+    "open": {
+      "DRAFT": "Fill in",
+      "READY_FOR_REVIEW": "View",
+      "APPROVED": "Submit it",
+      "RETURNED": "Fix it",
+      "SUBMITTED_BY_STUDENT": "View"
+    },
+    "statusHint": {
+      "DRAFT": "Check the pre-filled fields, fill in the rest and send the form for review.",
+      "READY_FOR_REVIEW": "Your agent is checking this form. You'll get a notification when it's done.",
+      "APPROVED": "Approved. Submit it yourself on the official site, following the steps below.",
+      "RETURNED": "Your agent returned this form. Fix the fields mentioned in the note and send it again.",
+      "SUBMITTED_BY_STUDENT": "You submitted this form. Keep the confirmation you received."
+    },
+    "statusHintStaff": {
+      "DRAFT": "The student is still filling in this form.",
+      "READY_FOR_REVIEW": "Waiting for review.",
+      "APPROVED": "Approved. Waiting for the student to submit it.",
+      "RETURNED": "Returned to the student for changes.",
+      "SUBMITTED_BY_STUDENT": "The student says they submitted it."
+    },
+    "fields": {
+      "surname": "Surname (as in passport)",
+      "givenNames": "Given names (as in passport)",
+      "dateOfBirth": "Date of birth",
+      "citizenship": "Citizenship",
+      "email": "Email",
+      "phone": "Phone",
+      "university": "University",
+      "program": "Study program",
+      "semester": "Semester",
+      "educationLevel": "Highest education",
+      "qualificationDate": "Date of your school or university certificate",
+      "germanLevel": "German level",
+      "englishLevel": "English level",
+      "homeAddress": "Home address",
+      "passportExpiry": "Passport valid until",
+      "addressInAustria": "Address in Austria (if known)",
+      "monthlyRent": "Monthly rent in Austria (EUR)",
+      "insurance": "Health insurance",
+      "requiredFunds": "Funds required for 12 months (EUR)",
+      "availableFunds": "Funds you can show (EUR)",
+      "homeUniversity": "Home university",
+      "programAtHome": "Program at home",
+      "ectsCompleted": "ECTS completed",
+      "hostUniversity": "Host university",
+      "languageOfInstruction": "Language of instruction",
+      "languageLevel": "Level in that language",
+      "motivation": "Motivation",
+      "accommodationNeeded": "Do you need help with accommodation?",
+      "courses": "Courses (one per line: code, title, ECTS)",
+      "totalEcts": "Total ECTS"
+    },
+    "options": {
+      "SCHOOL_11Y": "School (11 years)",
+      "COLLEGE_SPO": "College (SPO)",
+      "BACHELOR": "Bachelor's",
+      "SPECIALIST": "Specialist degree",
+      "MASTER": "Master's",
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "OEGK_SELF": "ÖGK student self-insurance",
+      "PRIVATE": "Private insurance",
+      "EN": "English",
+      "DE": "German",
+      "OTHER": "Other",
+      "YES": "Yes",
+      "NO": "No"
+    },
+    "sources": {
+      "profile": "your profile",
+      "document": "a checked document",
+      "account": "your account",
+      "case": "your case",
+      "calculator": "the calculator",
+      "student": "you"
+    },
+    "funds": {
+      "title": "Proof of funds",
+      "explain": "Monthly amount for your age × 12, plus the part of your rent above the threshold × 12.",
+      "enough": "The funds you entered cover this amount.",
+      "notEnough": "The funds you entered are below this amount.",
+      "updates": "Updates when you save your date of birth, semester or rent.",
+      "verify": "being checked",
+      "checked": "checked {date}",
+      "disclaimer": "Guidance only: the authority decides which amount and which proof it accepts.",
+      "keys": {
+        "funds_monthly_under24": "Monthly amount under 24",
+        "funds_monthly_age24plus": "Monthly amount from 24",
+        "funds_rentThreshold": "Rent threshold per month"
+      }
+    },
+    "guides": {
+      "UNI_APPLICATION": {
+        "s1": "Open the university's online application, create an account and choose your program and semester.",
+        "s2": "Copy the data from this summary. Write your name exactly as in your passport.",
+        "s3": "Upload the documents the university asks for. Your approved files are in your document vault.",
+        "s4": "Submit, save the confirmation, then tell us below."
+      },
+      "RESIDENCE_PERMIT": {
+        "s1": "Book an appointment with the Austrian embassy or consulate responsible for you.",
+        "s2": "Fill in the official application form with the data from this summary and sign it yourself.",
+        "s3": "Bring the originals and copies your checklist lists, with certified translations where needed.",
+        "s4": "Keep the receipt and tell us below. Processing can take several weeks."
+      },
+      "ERASMUS_HOME_APPLICATION": {
+        "s1": "Check your home university's Erasmus+ call and its internal deadline.",
+        "s2": "Fill in the application in your university's system with the data from this summary.",
+        "s3": "Attach the requested documents, submit before the deadline and tell us below."
+      },
+      "HOST_APPLICATION": {
+        "s1": "After your nomination the host university sends you a link to its online application.",
+        "s2": "Fill it in with the data from this summary.",
+        "s3": "Submit before the host deadline and tell us below."
+      },
+      "LEARNING_AGREEMENT": {
+        "s1": "Choose courses from the host university's course catalogue together with your home coordinator.",
+        "s2": "Enter the courses and ECTS in the Online Learning Agreement or your university's form.",
+        "s3": "Sign it and get the signatures of both coordinators, then tell us below."
+      }
+    },
+    "review": {
+      "note": "Note for the student (required when returning)",
+      "noteRequired": "Write a note so the student knows what to fix.",
+      "approve": "Approve",
+      "return": "Return for changes",
+      "approved": "Form approved.",
+      "returned": "Form returned to the student."
+    },
+    "diff": {
+      "field": "Field",
+      "prefilled": "Pre-filled",
+      "current": "Current",
+      "edited": "changed by student",
+      "byStudent": "entered by student",
+      "computed": "calculated"
+    },
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "missing": "Fill in the required fields first."
+    },
+    "dueBy": "Due by {date}",
+    "back": "All forms",
+    "returnedNote": "Note from your agent:",
+    "summary": "Your data for the official form",
+    "print": "Print",
+    "guideTitle": "How to submit it",
+    "selfSubmit": "You submit and sign this yourself. We don't submit anything on your behalf.",
+    "submitted": "I've submitted it",
+    "submittedConfirm": "Confirm that you submitted this form on the official site. Your case moves to the next stage.",
+    "confirmSubmitted": "Yes, I submitted it",
+    "submittedDone": "Noted. Well done!",
+    "submittedOn": "Submitted on {date}",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "sentForReview": "Sent for review.",
+    "prefillHint": "Fields marked as pre-filled come from your profile or checked documents. Please check them.",
+    "choose": "Choose…",
+    "prefilledCheck": "Pre-filled from {source}. Please check.",
+    "required": "Required",
+    "saveDraft": "Save draft",
+    "sendForReview": "Send for review"
+  },
+  "requests": {
+    "title": "Requests",
+    "intro": "Ask your team for something specific: a document check, a call, a translation, a question about a deadline.",
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "list": "Your requests",
+    "empty": "No requests yet",
+    "emptyHint": "Use the form to send your first request.",
+    "emptyStaff": "The student hasn't sent any requests.",
+    "new": "New request",
+    "type": "What do you need?",
+    "types": {
+      "DOCUMENT_REVIEW": "Check a document",
+      "BOOK_CALL": "Book a call",
+      "TRANSLATION_ORDER": "Order a translation",
+      "DEADLINE_QUESTION": "Question about a deadline",
+      "CHANGE_PROGRAM": "Change program or university",
+      "REFUND": "Refund",
+      "OTHER": "Something else"
+    },
+    "typeHints": {
+      "DOCUMENT_REVIEW": "Attach the document from your vault and tell us what to look at.",
+      "BOOK_CALL": "Pick a free slot with your agent. You'll get a confirmation.",
+      "TRANSLATION_ORDER": "Attach the documents to translate. We'll reply with options and a price.",
+      "DEADLINE_QUESTION": "Ask about any date on your checklist.",
+      "CHANGE_PROGRAM": "Tell us what you'd like to change. Your checklist may change too.",
+      "REFUND": "A senior agent handles refunds and replies within two working days.",
+      "OTHER": "Describe what you need."
+    },
+    "pickSlot": "Pick a time (Vienna time)",
+    "noSlots": "No free slots in the next two weeks. Send a request and we'll suggest a time.",
+    "callWith": "with {name}",
+    "callQuestion": "What would you like to talk about? (optional)",
+    "body": "Your message",
+    "attach": "Attach from your documents",
+    "send": "Send request",
+    "created": "Request sent.",
+    "back": "All requests",
+    "handledBy": "Handled by {name}",
+    "assignedTo": "Assigned to {name}",
+    "seniorOnly": "Only a senior agent can answer this request.",
+    "you": "You",
+    "callBooked": "Call booked: {when}",
+    "reply": "Reply",
+    "setStatus": "Status after sending",
+    "statuses": {
+      "IN_PROGRESS": "In progress",
+      "WAITING_STUDENT": "Waiting for the student",
+      "RESOLVED": "Resolved"
+    },
+    "sendReply": "Send",
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "slotRequired": "Pick a time for the call.",
+      "slot": "That time was just taken. Please pick another.",
+      "empty": "Write a message first.",
+      "forbidden": "You can't do this.",
+      "rateLimited": "Too many requests. Please wait a minute."
     }
   }
 }

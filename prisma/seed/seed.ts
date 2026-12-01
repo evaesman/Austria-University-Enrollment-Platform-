@@ -93,7 +93,7 @@ async function main() {
   for (const f of [
     { key: "chat.ai_autoreply", enabled: false, payload: { note: "Global override: when on, every case uses AI_AUTONOMOUS" } },
     { key: "ai.doc_check", enabled: true, payload: {} },
-    { key: "telegram", enabled: false, payload: {} },
+    { key: "telegram", enabled: true, payload: {} },
     { key: "analytics.cookies", enabled: true, payload: { note: "Show the analytics opt-in in the cookie banner" } },
   ]) {
     await db.featureFlag.create({ data: f });

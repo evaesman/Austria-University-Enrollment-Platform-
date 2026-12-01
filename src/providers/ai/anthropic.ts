@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import {
-  AIUnavailableError, chatReplyOutputSchema, docCheckOutputSchema,
-  type AIProvider, type ChatReplyInput, type ChatReplyOutput, type DocCheckInput, type DocCheckOutput,
+  AIUnavailableError, chatReplyOutputSchema, docCheckOutputSchema, prefillOutputSchema,
+  type AIProvider, type ChatReplyInput, type ChatReplyOutput, type DocCheckInput, type DocCheckOutput, type PrefillInput, type PrefillOutput,
 } from "./types";
 import { maskDeep, maskIdNumbers } from "./mask";
 
@@ -131,5 +131,37 @@ export class AnthropicAIProvider implements AIProvider {
       }
     }
     throw new AIUnavailableError("Output did not match the schema twice", "invalid_output");
+  }
+
+  async prefill(input: PrefillInput) {
+    const started = Date.now();
+    const system = `You pre-fill a draft of an application form for a student. Use ONLY the JSON input. For each requested field you can fill, return its key, the value copied from the input, and the source path. Leave out fields you cannot fill; never guess. Split passport-style names "SURNAME GIVEN NAMES" into surname and givenNames. Dates as YYYY-MM-DD. Never output document or passport numbers.`;
+    let res;
+    try {
+      res = await this.client.beta.messages.parse({
+        model: this.model,
+        max_tokens: 4000,
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        output_config: { effort: "low", format: betaZodOutputFormat(prefillOutputSchema) },
+        system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+        messages: [{ role: "user", content: [{ type: "text", text: maskIdNumbers(JSON.stringify(input)) }] }],
+      });
+    } catch (err) {
+      if (err instanceof Anthropic.APIError) throw new AIUnavailableError(`Anthropic API ${err.status}: ${err.message}`, "api_error");
+      throw new AIUnavailableError(String(err), "api_error");
+    }
+    if (res.stop_reason === "refusal") throw new AIUnavailableError("Model declined", "refusal");
+    const parsed = prefillOutputSchema.safeParse(res.parsed_output);
+    if (!parsed.success) throw new AIUnavailableError("Invalid pre-fill output", "invalid_output");
+    const data: PrefillOutput = {};
+    for (const f of parsed.data.fields) if (input.fields.includes(f.key)) data[f.key] = { value: maskIdNumbers(f.value), source: f.source };
+    const u = res.usage;
+    return {
+      data,
+      usage: { inputTokens: u.input_tokens + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), outputTokens: u.output_tokens },
+      latencyMs: Date.now() - started,
+      model: res.model,
+    };
   }
 }

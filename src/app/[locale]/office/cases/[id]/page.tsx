@@ -29,8 +29,15 @@ import { listMessages, pendingDrafts } from "@/server/chat/queries";
 import { conversationState } from "@/server/chat/state";
 import { vaultDocsForCase } from "@/server/chat/vault";
 import type { SessionUser } from "@/lib/session";
+import { ensureForms } from "@/server/forms/service";
+import { formDef, type FormData } from "@/server/forms/definitions";
+import { FormReviewPanel } from "@/components/forms/form-review";
+import { RequestThread } from "@/components/requests/thread";
+import { RequestReply } from "@/components/requests/request-reply";
+import { getTicket } from "@/server/requests/service";
+import type { RequestType } from "@prisma/client";
 
-const TABS = ["overview", "checklist", "documents", "chat", "forms", "payments"] as const;
+const TABS = ["overview", "checklist", "documents", "chat", "forms", "requests", "payments"] as const;
 type Tab = (typeof TABS)[number];
 const TEMPLATE_KEYS = ["blurry", "missingPages", "apostille", "translation", "nameMismatch", "wrongDocument"] as const;
 const EXTRACTED_FIELDS = ["fullNameLatin", "fullNameNative", "dateOfBirth", "issueDate", "expiryDate", "issuingCountry", "documentLanguage", "hasApostille", "isTranslation", "documentNumberPresent", "confidence"] as const;
@@ -40,7 +47,7 @@ export default async function CaseViewPage({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ tab?: string; doc?: string }>;
+  searchParams: Promise<{ tab?: string; doc?: string; form?: string; req?: string }>;
 }) {
   const { locale, id } = await params;
   const sp = await searchParams;
@@ -89,7 +96,8 @@ export default async function CaseViewPage({
       {tab === "checklist" && <ChecklistTab caseId={c.id} locale={locale} />}
       {tab === "documents" && <DocumentsTab c={c} selected={sp.doc} canReview={can(user, "document:review", c)} />}
       {tab === "chat" && <ChatTab caseId={c.id} studentName={c.student.name} user={user} />}
-      {tab === "forms" && <SectionPlaceholder title={t("tabs.forms")} milestone="M5" />}
+      {tab === "forms" && <FormsTab caseId={c.id} selected={sp.form} canReview={can(user, "form:review", c)} />}
+      {tab === "requests" && <RequestsTab caseId={c.id} selected={sp.req} user={user} canAnswer={(type) => can(user, "request:answer", { studentId: c.studentId, assignedAgentId: c.assignedAgentId, kind: type })} />}
       {tab === "payments" && <SectionPlaceholder title={t("tabs.payments")} milestone="M6" />}
     </>
   );
@@ -100,11 +108,11 @@ export default async function CaseViewPage({
     const rows: [string, React.ReactNode][] = [
       [t("overview.email"), c.student.email],
       [t("overview.language"), c.student.locale.toUpperCase()],
-      [tp("fields.citizenship"), p?.citizenship ?? "—"],
-      [tp("fields.protectionStatus"), p?.protectionStatus ?? "—"],
-      [tp("fields.passportName"), p?.passportName ?? "—"],
-      [tp("fields.dateOfBirth"), p?.dateOfBirth ? format.dateTime(p.dateOfBirth, { dateStyle: "medium", timeZone: "UTC" }) : "—"],
-      [tp("fields.educationLevel"), p?.educationLevel ?? "—"],
+      [tp("citizenship"), p?.citizenship ?? "—"],
+      [tp("protectionStatus"), p?.protectionStatus ?? "—"],
+      [tp("passportName"), p?.passportName ?? "—"],
+      [tp("dateOfBirth"), p?.dateOfBirth ? format.dateTime(p.dateOfBirth, { dateStyle: "medium", timeZone: "UTC" }) : "—"],
+      [tp("educationLevel"), p?.educationLevel ?? "—"],
       [t("overview.package"), c.package ? `${tr(c.package.name, locale)} (${c.package.tier})` : "—"],
       [t("overview.agent"), c.assignedAgent?.name ?? t("unassigned")],
       [t("overview.handlerMode"), c.handlerMode],
@@ -294,5 +302,131 @@ async function ChatTab({ caseId, studentName, user }: { caseId: string; studentN
       canInternal={can(user, "chat:internalNote", convResource(conv))}
       canSetMode={can(user, "case:handlerMode", convResource(conv))}
     />
+  );
+}
+
+async function FormsTab({ caseId, selected, canReview }: { caseId: string; selected?: string; canReview: boolean }) {
+  const t = await getTranslations("forms");
+  const format = await getFormatter();
+  const forms = await ensureForms(caseId);
+  if (!forms.length) return <EmptyState title={t("none")} body={t("noneStaff")} />;
+  const form = forms.find((f) => f.id === selected) ?? forms.find((f) => f.status === "READY_FOR_REVIEW") ?? forms[0]!;
+  const def = formDef(form.kind);
+  const data = form.data as unknown as FormData;
+  const ai = (form.aiData ?? { fields: {} }) as unknown as FormData;
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[16rem_1fr]">
+      <Card className="h-fit">
+        <ul className="divide-y" data-testid="office-form-list">
+          {forms.map((f) => (
+            <li key={f.id}>
+              <Link
+                href={`/office/cases/${caseId}?tab=forms&form=${f.id}`}
+                data-kind={f.kind}
+                aria-current={f.id === form.id ? "page" : undefined}
+                className={cn("flex flex-col items-start gap-1 p-3 text-sm hover:bg-muted", f.id === form.id && "bg-accent")}
+              >
+                <span className="font-medium">{t(`kinds.${f.kind}`)}</span>
+                <StatusChip status={f.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+      <Card data-testid="office-form" data-kind={form.kind} data-status={form.status}>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+          <CardTitle>{t(`kinds.${form.kind}`)}</CardTitle>
+          <StatusChip status={form.status} />
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-left text-xs text-muted-foreground">
+                  <th className="py-2 pr-3 font-medium">{t("diff.field")}</th>
+                  <th className="py-2 pr-3 font-medium">{t("diff.prefilled")}</th>
+                  <th className="py-2 font-medium">{t("diff.current")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {def.fields.map((f) => {
+                  const cur = data.fields[f.key];
+                  const pre = ai.fields[f.key];
+                  const changed = !!cur?.edited || (!pre && !!cur?.value && !f.computed);
+                  const show = (v?: string | null) => (v && f.type === "select" && t.has(`options.${v}`) ? t(`options.${v}`) : v || "—");
+                  return (
+                    <tr key={f.key} className={cn("border-b align-top", cur?.edited && "bg-status-amber-bg/50")} data-field={f.key} data-edited={cur?.edited || undefined}>
+                      <td className="py-2 pr-3 text-muted-foreground">{t(`fields.${f.key}`)}</td>
+                      <td className="py-2 pr-3">{show(pre?.value)}{pre?.source && <span className="block text-[11px] text-muted-foreground">{pre.source}</span>}</td>
+                      <td className="py-2 whitespace-pre-wrap">
+                        {show(cur?.value)}
+                        {cur?.edited && <span className="ml-2 text-[11px] font-medium text-status-amber">{t("diff.edited")}</span>}
+                        {changed && !cur?.edited && <span className="ml-2 text-[11px] text-muted-foreground">{t("diff.byStudent")}</span>}
+                        {f.computed && <span className="ml-2 text-[11px] text-muted-foreground">{t("diff.computed")}</span>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {form.returnNote && <p className="text-sm text-status-red">{t("returnedNote")} {form.returnNote}</p>}
+          {form.submittedAt && <p className="text-sm text-status-green">{t("submittedOn", { date: format.dateTime(form.submittedAt, { dateStyle: "medium" }) })}</p>}
+          {form.status === "READY_FOR_REVIEW" && canReview && <FormReviewPanel formId={form.id} />}
+          {form.status !== "READY_FOR_REVIEW" && <p className="text-sm text-muted-foreground">{t(`statusHintStaff.${form.status}`)}</p>}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+async function RequestsTab({ caseId, selected, user, canAnswer }: { caseId: string; selected?: string; user: SessionUser; canAnswer: (type: RequestType) => boolean }) {
+  const t = await getTranslations("requests");
+  const format = await getFormatter();
+  const tickets = await db.requestTicket.findMany({ where: { caseId, deletedAt: null }, orderBy: [{ status: "asc" }, { updatedAt: "desc" }], include: { assignee: { select: { name: true } } } });
+  if (!tickets.length) return <EmptyState title={t("empty")} body={t("emptyStaff")} />;
+  const current = tickets.find((x) => x.id === selected) ?? tickets.find((x) => x.status === "OPEN") ?? tickets[0]!;
+  const ticket = await getTicket(current.id);
+  if (!ticket) return null;
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
+      <Card className="h-fit">
+        <ul className="divide-y" data-testid="office-request-list">
+          {tickets.map((r) => (
+            <li key={r.id}>
+              <Link
+                href={`/office/cases/${caseId}?tab=requests&req=${r.id}`}
+                data-type={r.type}
+                aria-current={r.id === ticket.id ? "page" : undefined}
+                className={cn("flex flex-col items-start gap-1 p-3 text-sm hover:bg-muted", r.id === ticket.id && "bg-accent")}
+              >
+                <span className="font-medium">{t(`types.${r.type}`)}</span>
+                <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <StatusChip status={r.status} />
+                  {format.dateTime(r.updatedAt, { dateStyle: "short" })}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+      <Card data-testid="office-request" data-status={ticket.status}>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+          <CardTitle>{t(`types.${ticket.type}`)}</CardTitle>
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            {ticket.assignee && t("assignedTo", { name: ticket.assignee.name })}
+            <StatusChip status={ticket.status} />
+          </span>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <RequestThread ticket={ticket} viewerId={user.id} docHref={`/office/cases/${caseId}?tab=documents&doc=`} />
+          {canAnswer(ticket.type) ? (
+            <RequestReply requestId={ticket.id} staff currentStatus={ticket.status} />
+          ) : (
+            <p className="text-sm text-muted-foreground">{t("seniorOnly")}</p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }

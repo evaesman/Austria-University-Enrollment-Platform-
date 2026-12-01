@@ -28,13 +28,26 @@ export async function collectUserData(userId: string) {
       package: { select: { track: true, tier: true } },
     },
   });
-  const [notifications, quizResults, analytics] = await Promise.all([
+  const caseIds = cases.map((c) => c.id);
+  const [notifications, quizResults, analytics, chat, forms, requests, bookings] = await Promise.all([
     db.notification.findMany({ where: { userId }, select: { kind: true, title: true, href: true, readAt: true, createdAt: true } }),
     db.quizResult.findMany({ where: { userId } }),
     db.analyticsEvent.count({ where: { userId } }),
+    // Internal staff notes are not part of the student's data.
+    db.message.findMany({
+      where: { conversation: { caseId: { in: caseIds } }, isInternal: false, deletedAt: null },
+      select: { senderType: true, body: true, attachments: true, readAt: true, createdAt: true },
+      orderBy: { createdAt: "asc" },
+    }),
+    db.formDraft.findMany({ where: { caseId: { in: caseIds } }, select: { kind: true, status: true, data: true, returnNote: true, submittedAt: true, createdAt: true, updatedAt: true } }),
+    db.requestTicket.findMany({
+      where: { caseId: { in: caseIds }, deletedAt: null },
+      select: { type: true, status: true, body: true, createdAt: true, messages: { select: { body: true, attachments: true, createdAt: true, author: { select: { name: true, role: true } } }, orderBy: { createdAt: "asc" } } },
+    }),
+    db.booking.findMany({ where: { userId }, select: { status: true, question: true, createdAt: true, slot: { select: { startsAt: true, endsAt: true } } } }),
   ]);
-  // TODO(mvp): chat messages (M4), forms/requests (M5) and payments/invoices (M6) are added as those land.
-  return { exportedAt: new Date().toISOString(), user, cases, notifications, quizResults, analyticsEventCount: analytics };
+  // TODO(mvp): payments and invoices (M6) are added when they land.
+  return { exportedAt: new Date().toISOString(), user, cases, notifications, quizResults, analyticsEventCount: analytics, chat, forms, requests, bookings };
 }
 
 /** ZIP stream: data.json plus every uploaded file version under documents/. */
@@ -76,7 +89,8 @@ export async function buildExportZip(userId: string): Promise<ReadableStream<Uin
 /**
  * Deletes accounts whose grace period has passed: files are removed from storage, documents and the profile
  * are deleted, the user row is anonymised (kept so audit logs and invoices stay consistent).
- * TODO(mvp): called by the daily cron route in M5; invoices are kept for the legal retention period (M6).
+ * Chat, form and request content is deleted too. Called by the daily `retention` cron job.
+ * TODO(mvp): invoices are kept for the legal retention period (M6).
  */
 export async function purgeDueAccountDeletions(now = new Date()) {
   const cutoff = new Date(now.getTime() - DELETION_GRACE_DAYS * 86_400_000);
@@ -87,6 +101,11 @@ export async function purgeDueAccountDeletions(now = new Date()) {
     for (const v of versions) await storage.delete(v.storageKey).catch(() => {});
     await db.$transaction([
       db.document.deleteMany({ where: { case: { studentId: u.id } } }),
+      db.message.deleteMany({ where: { conversation: { case: { studentId: u.id } } } }),
+      db.aiDraft.deleteMany({ where: { conversation: { case: { studentId: u.id } } } }),
+      db.formDraft.deleteMany({ where: { case: { studentId: u.id } } }),
+      db.requestTicket.deleteMany({ where: { case: { studentId: u.id } } }),
+      db.telegramLinkCode.deleteMany({ where: { userId: u.id } }),
       db.case.updateMany({ where: { studentId: u.id }, data: { deletedAt: now, stage: "CLOSED", closedAt: now } }),
       db.studentProfile.deleteMany({ where: { userId: u.id } }),
       db.notification.deleteMany({ where: { userId: u.id } }),

@@ -80,6 +80,40 @@ export type ChatReplyInput = {
   context: ChatContextData;
 };
 
+// ───────────────────────────── Form pre-fill (section 9) ─────────────────────────────
+
+export type PrefillInput = {
+  kind: string;
+  fields: string[];
+  profile: {
+    passportName: string | null;
+    dateOfBirth: string | null;
+    citizenship: string | null;
+    email: string;
+    educationLevel: string | null;
+    germanLevel: string | null;
+    englishLevel: string | null;
+    homeUniversity: string | null;
+    programAtHome: string | null;
+    ectsCompleted: number | null;
+  };
+  caseInfo: { university: string | null; program: string | null; semester: string; hostUniversity: string | null };
+  /** Extracted fields of the case's checked documents (never document numbers). */
+  documents: { type: string; fullNameLatin?: string | null; dateOfBirth?: string | null; issueDate?: string | null; expiryDate?: string | null }[];
+};
+/** field key → value and where it came from ("profile.x", "document:TYPE", "case.x"). */
+export type PrefillOutput = Record<string, { value: string; source: string }>;
+
+export const prefillOutputSchema = z.object({
+  fields: z.array(
+    z.object({
+      key: z.string().describe("One of the requested field keys"),
+      value: z.string().describe("The value, copied from the input; dates as YYYY-MM-DD"),
+      source: z.string().describe('Where it came from, e.g. "profile.dateOfBirth", "document:PASSPORT", "case.target"'),
+    }),
+  ),
+});
+
 export interface AIProvider {
   name: "anthropic" | "mock";
   model: string;
@@ -87,5 +121,5 @@ export interface AIProvider {
   external: boolean;
   documentCheck(input: DocCheckInput): Promise<AIResult<DocCheckOutput>>;
   chatReply(input: ChatReplyInput): Promise<AIResult<ChatReplyOutput>>;
-  // TODO(mvp): intake / prefill land in M5.
+  prefill(input: PrefillInput): Promise<AIResult<PrefillOutput>>;
 }

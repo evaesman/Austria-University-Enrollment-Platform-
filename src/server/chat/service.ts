@@ -8,7 +8,7 @@ import { notify } from "@/server/notifications/notify";
 import { getRealtime, topics } from "@/providers/realtime";
 import { REFERRAL_LINKS, resolveMode } from "./guardrails";
 
-export const STUDENT_ONLINE_MS = 90_000;
+export const STUDENT_ONLINE_MS = 5 * 60_000; // spec 11: email only if not online for 5 minutes
 export const STAFF_ONLINE_MS = 5 * 60_000;
 
 /** System messages are stored with a translation key so each reader sees them in their own language. */

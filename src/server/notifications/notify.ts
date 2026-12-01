@@ -25,7 +25,7 @@ export function notificationText(locale: EmailLocale, title: NotifyTitle): strin
 }
 
 /**
- * In-app notification, plus email (and Telegram when connected, see M5) unless `channels.email === false`.
+ * In-app notification, plus email and Telegram (when connected; Telegram only if the student prefers it) unless `channels.email === false`.
  * `href` is locale-less (e.g. "/app/documents").
  */
 export async function notify(
@@ -43,11 +43,20 @@ export async function notify(
   const text = notificationText(locale, title);
   const s = emailStrings[locale];
   const url = `${appUrl()}/${locale}${href ?? "/app"}`;
-  await sendEmail({ to: user.email, ...renderEmail({ subject: text, heading: text, paragraphs: [], cta: { label: s.genericCta, url }, footer: s.footer }) });
-  try {
-    const { sendTelegramIfConnected } = await import("@/providers/telegram");
-    await sendTelegramIfConnected(user.telegramChatId, `${text}\n${url}`);
-  } catch {
-    // Telegram is optional.
+  // Telegram when connected. Students who chose Telegram get no email for the same event, unless Telegram fails.
+  let viaTelegram = false;
+  if (user.telegramChatId) {
+    try {
+      const { getTelegramProvider } = await import("@/providers/telegram");
+      const tg = getTelegramProvider();
+      if (tg.enabled) {
+        await tg.sendMessage(user.telegramChatId, `${text}\n${url}`);
+        viaTelegram = true;
+      }
+    } catch (e) {
+      console.error("[telegram] send failed", e);
+    }
   }
+  if (viaTelegram && user.profile?.preferredChannel === "TELEGRAM") return;
+  await sendEmail({ to: user.email, ...renderEmail({ subject: text, heading: text, paragraphs: [], cta: { label: s.genericCta, url }, footer: s.footer }) });
 }

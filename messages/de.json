@@ -164,7 +164,14 @@
     "rulesDueReview": "{count} Regeln sind zur Prüfung fällig.",
     "deletionScheduled": "Ihr Konto wird am {date} gelöscht. Sie können das im Profil abbrechen.",
     "deletionCancelled": "Die Kontolöschung wurde abgebrochen.",
-    "chatReply": "{name} hat im Chat geantwortet."
+    "chatReply": "{name} hat im Chat geantwortet.",
+    "formReadyForReview": "Formular „{form}“ ist bereit zur Prüfung.",
+    "formSubmittedByStudent": "Die Person hat „{form}“ eingereicht.",
+    "requestNew": "Neue Anfrage einer Person.",
+    "requestUpdatedStaff": "Antwort auf eine Anfrage.",
+    "telegramConnected": "Telegram ist verbunden. Ihre Benachrichtigungen kommen jetzt hierher.",
+    "telegramBadCode": "Dieser Link ist abgelaufen oder wurde schon verwendet. Erstellen Sie im Profil einen neuen.",
+    "telegramHelp": "Zum Verbinden öffnen Sie Ihr Profil auf der Website und tippen auf „Telegram verbinden“."
   },
   "status": {
     "TODO": "Offen",
@@ -303,6 +310,21 @@
       "scheduled": "Ihr Konto wird am {date} gelöscht.",
       "cancel": "Löschung abbrechen",
       "cancelled": "Löschung abgebrochen. Ihr Konto bleibt bestehen."
+    },
+    "telegram": {
+      "title": "Telegram",
+      "body": "Erhalten Sie Erinnerungen und Antworten in Telegram.",
+      "connect": "Telegram verbinden",
+      "openBot": "Öffnen Sie unseren Bot und tippen Sie auf Start. Der Link gilt 15 Minuten.",
+      "openButton": "Telegram öffnen",
+      "codeHint": "Oder senden Sie dem Bot:",
+      "devMode": "Entwicklungsmodus: Es gibt keinen echten Bot. Verknüpfen Sie das Konto mit der Schaltfläche unten.",
+      "devConfirm": "Verknüpfen (dev)",
+      "done": "Erledigt",
+      "connected": "Telegram ist verbunden.",
+      "disconnect": "Trennen",
+      "disconnected": "Telegram getrennt.",
+      "failed": "Telegram konnte nicht verbunden werden. Bitte erneut versuchen."
     }
   },
   "checklist": {
@@ -579,7 +601,8 @@
       "documents": "Dokumente",
       "chat": "Chat",
       "forms": "Formulare",
-      "payments": "Zahlungen"
+      "payments": "Zahlungen",
+      "requests": "Anfragen"
     },
     "overview": {
       "email": "E-Mail",
@@ -737,6 +760,252 @@
       "with": "Ihre Betreuung: {name}",
       "unassigned": "Eine Betreuung wird innerhalb von 1 Werktag zugewiesen.",
       "open": "Chat öffnen"
+    }
+  },
+  "forms": {
+    "noCase": "Ihr Fall ist noch nicht angelegt. Füllen Sie zuerst Ihr Profil aus.",
+    "intro": "Wir füllen Ihre Formulare aus Ihrem Profil und den geprüften Dokumenten vor. Prüfen Sie jedes Feld, schicken Sie das Formular zur Prüfung und reichen Sie es dann selbst auf der offiziellen Website ein.",
+    "none": "Noch keine Formulare",
+    "noneHint": "Formulare erscheinen hier, sobald Ihre Checkliste sie braucht.",
+    "noneStaff": "Dieser Fall hat noch keine Formulare. Sie entstehen aus der Checkliste.",
+    "kinds": {
+      "UNI_APPLICATION": "Bewerbung an der Universität",
+      "RESIDENCE_PERMIT": "Aufenthaltsbewilligung Student",
+      "ERASMUS_HOME_APPLICATION": "Erasmus+-Bewerbung an der Heimatuni",
+      "HOST_APPLICATION": "Bewerbung an der Gastuniversität",
+      "LEARNING_AGREEMENT": "Learning Agreement"
+    },
+    "kindHints": {
+      "UNI_APPLICATION": "Die Angaben für die Online-Bewerbung der Universität.",
+      "RESIDENCE_PERMIT": "Die Angaben für den Antrag auf Aufenthaltsbewilligung, mit Rechner für die Finanzierungsnachweise.",
+      "ERASMUS_HOME_APPLICATION": "Die Angaben für die Erasmus+-Ausschreibung Ihrer Heimatuni.",
+      "HOST_APPLICATION": "Die Angaben für die Online-Bewerbung an der Gastuni nach der Nominierung.",
+      "LEARNING_AGREEMENT": "Ihre Kurse und ECTS an der Gastuni."
+    },
+    "open": {
+      "DRAFT": "Ausfüllen",
+      "READY_FOR_REVIEW": "Ansehen",
+      "APPROVED": "Einreichen",
+      "RETURNED": "Korrigieren",
+      "SUBMITTED_BY_STUDENT": "Ansehen"
+    },
+    "statusHint": {
+      "DRAFT": "Prüfen Sie die vorausgefüllten Felder, ergänzen Sie den Rest und schicken Sie das Formular zur Prüfung.",
+      "READY_FOR_REVIEW": "Ihre Betreuerin oder Ihr Betreuer prüft das Formular. Sie werden benachrichtigt, sobald die Prüfung fertig ist.",
+      "APPROVED": "Freigegeben. Reichen Sie es selbst auf der offiziellen Website ein, wie unten beschrieben.",
+      "RETURNED": "Das Formular wurde zurückgegeben. Korrigieren Sie die genannten Felder und schicken Sie es erneut.",
+      "SUBMITTED_BY_STUDENT": "Sie haben das Formular eingereicht. Bewahren Sie die Bestätigung auf."
+    },
+    "statusHintStaff": {
+      "DRAFT": "Die Person füllt das Formular noch aus.",
+      "READY_FOR_REVIEW": "Wartet auf Prüfung.",
+      "APPROVED": "Freigegeben. Wartet auf die Einreichung durch die Person.",
+      "RETURNED": "Zur Überarbeitung zurückgegeben.",
+      "SUBMITTED_BY_STUDENT": "Die Person hat die Einreichung bestätigt."
+    },
+    "fields": {
+      "surname": "Nachname (wie im Reisepass)",
+      "givenNames": "Vornamen (wie im Reisepass)",
+      "dateOfBirth": "Geburtsdatum",
+      "citizenship": "Staatsangehörigkeit",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "university": "Universität",
+      "program": "Studium",
+      "semester": "Semester",
+      "educationLevel": "Höchster Abschluss",
+      "qualificationDate": "Ausstellungsdatum des Abschlusszeugnisses",
+      "germanLevel": "Deutschniveau",
+      "englishLevel": "Englischniveau",
+      "homeAddress": "Heimatadresse",
+      "passportExpiry": "Reisepass gültig bis",
+      "addressInAustria": "Adresse in Österreich (falls bekannt)",
+      "monthlyRent": "Monatliche Miete in Österreich (EUR)",
+      "insurance": "Krankenversicherung",
+      "requiredFunds": "Benötigte Mittel für 12 Monate (EUR)",
+      "availableFunds": "Nachweisbare Mittel (EUR)",
+      "homeUniversity": "Heimatuniversität",
+      "programAtHome": "Studium an der Heimatuni",
+      "ectsCompleted": "Absolvierte ECTS",
+      "hostUniversity": "Gastuniversität",
+      "languageOfInstruction": "Unterrichtssprache",
+      "languageLevel": "Niveau in dieser Sprache",
+      "motivation": "Motivation",
+      "accommodationNeeded": "Brauchen Sie Hilfe bei der Unterkunft?",
+      "courses": "Kurse (einer pro Zeile: Code, Titel, ECTS)",
+      "totalEcts": "ECTS gesamt"
+    },
+    "options": {
+      "SCHOOL_11Y": "Schule (11 Jahre)",
+      "COLLEGE_SPO": "College (SPO)",
+      "BACHELOR": "Bachelor",
+      "SPECIALIST": "Specialist-Abschluss",
+      "MASTER": "Master",
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "OEGK_SELF": "ÖGK-Selbstversicherung für Studierende",
+      "PRIVATE": "Private Versicherung",
+      "EN": "Englisch",
+      "DE": "Deutsch",
+      "OTHER": "Andere",
+      "YES": "Ja",
+      "NO": "Nein"
+    },
+    "sources": {
+      "profile": "Ihr Profil",
+      "document": "ein geprüftes Dokument",
+      "account": "Ihr Konto",
+      "case": "Ihr Fall",
+      "calculator": "der Rechner",
+      "student": "Sie"
+    },
+    "funds": {
+      "title": "Finanzierungsnachweis",
+      "explain": "Monatsbetrag nach Alter × 12, plus der Teil der Miete über dem Schwellenwert × 12.",
+      "enough": "Ihre angegebenen Mittel decken diesen Betrag.",
+      "notEnough": "Ihre angegebenen Mittel liegen unter diesem Betrag.",
+      "updates": "Wird beim Speichern von Geburtsdatum, Semester oder Miete neu berechnet.",
+      "verify": "wird geprüft",
+      "checked": "geprüft am {date}",
+      "disclaimer": "Nur zur Orientierung: Welcher Betrag und welche Nachweise gelten, entscheidet die Behörde.",
+      "keys": {
+        "funds_monthly_under24": "Monatlich unter 24",
+        "funds_monthly_age24plus": "Monatlich ab 24",
+        "funds_rentThreshold": "Mietschwelle pro Monat"
+      }
+    },
+    "guides": {
+      "UNI_APPLICATION": {
+        "s1": "Öffnen Sie die Online-Bewerbung der Universität, legen Sie ein Konto an und wählen Sie Studium und Semester.",
+        "s2": "Übernehmen Sie die Angaben aus dieser Übersicht. Schreiben Sie Ihren Namen genau wie im Reisepass.",
+        "s3": "Laden Sie die verlangten Dokumente hoch. Ihre freigegebenen Dateien finden Sie in Ihrem Dokumentenbereich.",
+        "s4": "Reichen Sie ein, speichern Sie die Bestätigung und geben Sie uns unten Bescheid."
+      },
+      "RESIDENCE_PERMIT": {
+        "s1": "Vereinbaren Sie einen Termin bei der für Sie zuständigen österreichischen Botschaft oder dem Konsulat.",
+        "s2": "Füllen Sie das offizielle Antragsformular mit diesen Angaben aus und unterschreiben Sie es selbst.",
+        "s3": "Bringen Sie die Originale und Kopien laut Checkliste mit, wo nötig mit beglaubigten Übersetzungen.",
+        "s4": "Bewahren Sie die Bestätigung auf und geben Sie uns unten Bescheid. Die Bearbeitung kann mehrere Wochen dauern."
+      },
+      "ERASMUS_HOME_APPLICATION": {
+        "s1": "Prüfen Sie die Erasmus+-Ausschreibung Ihrer Heimatuni und deren interne Frist.",
+        "s2": "Füllen Sie die Bewerbung im System Ihrer Uni mit diesen Angaben aus.",
+        "s3": "Fügen Sie die verlangten Dokumente bei, reichen Sie vor der Frist ein und geben Sie uns unten Bescheid."
+      },
+      "HOST_APPLICATION": {
+        "s1": "Nach der Nominierung schickt Ihnen die Gastuni einen Link zur Online-Bewerbung.",
+        "s2": "Füllen Sie sie mit diesen Angaben aus.",
+        "s3": "Reichen Sie vor der Frist der Gastuni ein und geben Sie uns unten Bescheid."
+      },
+      "LEARNING_AGREEMENT": {
+        "s1": "Wählen Sie Kurse aus dem Vorlesungsverzeichnis der Gastuni gemeinsam mit Ihrer Koordination zu Hause.",
+        "s2": "Tragen Sie Kurse und ECTS in das Online Learning Agreement oder das Formular Ihrer Uni ein.",
+        "s3": "Unterschreiben Sie es, holen Sie die Unterschriften beider Koordinationen ein und geben Sie uns unten Bescheid."
+      }
+    },
+    "review": {
+      "note": "Hinweis an die Person (Pflicht beim Zurückgeben)",
+      "noteRequired": "Schreiben Sie einen Hinweis, was zu korrigieren ist.",
+      "approve": "Freigeben",
+      "return": "Zur Überarbeitung zurückgeben",
+      "approved": "Formular freigegeben.",
+      "returned": "Formular zurückgegeben."
+    },
+    "diff": {
+      "field": "Feld",
+      "prefilled": "Vorausgefüllt",
+      "current": "Aktuell",
+      "edited": "von der Person geändert",
+      "byStudent": "von der Person eingetragen",
+      "computed": "berechnet"
+    },
+    "errors": {
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "missing": "Füllen Sie zuerst die Pflichtfelder aus."
+    },
+    "dueBy": "Fällig bis {date}",
+    "back": "Alle Formulare",
+    "returnedNote": "Hinweis:",
+    "summary": "Ihre Angaben für das offizielle Formular",
+    "print": "Drucken",
+    "guideTitle": "So reichen Sie ein",
+    "selfSubmit": "Sie reichen das selbst ein und unterschreiben selbst. Wir reichen nichts in Ihrem Namen ein.",
+    "submitted": "Ich habe es eingereicht",
+    "submittedConfirm": "Bestätigen Sie, dass Sie das Formular auf der offiziellen Website eingereicht haben. Ihr Fall geht in die nächste Phase.",
+    "confirmSubmitted": "Ja, eingereicht",
+    "submittedDone": "Vermerkt. Gut gemacht!",
+    "submittedOn": "Eingereicht am {date}",
+    "cancel": "Abbrechen",
+    "saved": "Gespeichert.",
+    "sentForReview": "Zur Prüfung geschickt.",
+    "prefillHint": "Vorausgefüllte Felder stammen aus Ihrem Profil oder geprüften Dokumenten. Bitte prüfen Sie sie.",
+    "choose": "Bitte wählen…",
+    "prefilledCheck": "Vorausgefüllt aus: {source}. Bitte prüfen.",
+    "required": "Pflichtfeld",
+    "saveDraft": "Entwurf speichern",
+    "sendForReview": "Zur Prüfung schicken"
+  },
+  "requests": {
+    "title": "Anfragen",
+    "intro": "Bitten Sie Ihr Team um etwas Konkretes: eine Dokumentprüfung, ein Gespräch, eine Übersetzung, eine Frage zu einer Frist.",
+    "noCase": "Ihr Fall ist noch nicht angelegt. Füllen Sie zuerst Ihr Profil aus.",
+    "list": "Ihre Anfragen",
+    "empty": "Noch keine Anfragen",
+    "emptyHint": "Senden Sie Ihre erste Anfrage mit dem Formular.",
+    "emptyStaff": "Die Person hat noch keine Anfragen gesendet.",
+    "new": "Neue Anfrage",
+    "type": "Was brauchen Sie?",
+    "types": {
+      "DOCUMENT_REVIEW": "Dokument prüfen",
+      "BOOK_CALL": "Gespräch buchen",
+      "TRANSLATION_ORDER": "Übersetzung bestellen",
+      "DEADLINE_QUESTION": "Frage zu einer Frist",
+      "CHANGE_PROGRAM": "Studium oder Uni wechseln",
+      "REFUND": "Rückerstattung",
+      "OTHER": "Etwas anderes"
+    },
+    "typeHints": {
+      "DOCUMENT_REVIEW": "Hängen Sie das Dokument an und schreiben Sie, worauf wir achten sollen.",
+      "BOOK_CALL": "Wählen Sie einen freien Termin. Sie erhalten eine Bestätigung.",
+      "TRANSLATION_ORDER": "Hängen Sie die Dokumente an. Wir antworten mit Möglichkeiten und Preis.",
+      "DEADLINE_QUESTION": "Fragen Sie zu einem Datum auf Ihrer Checkliste.",
+      "CHANGE_PROGRAM": "Schreiben Sie, was Sie ändern möchten. Ihre Checkliste kann sich ändern.",
+      "REFUND": "Rückerstattungen bearbeitet eine leitende Person, Antwort binnen zwei Werktagen.",
+      "OTHER": "Beschreiben Sie, was Sie brauchen."
+    },
+    "pickSlot": "Termin wählen (Wiener Zeit)",
+    "noSlots": "In den nächsten zwei Wochen ist nichts frei. Senden Sie eine Anfrage, wir schlagen einen Termin vor.",
+    "callWith": "mit {name}",
+    "callQuestion": "Worüber möchten Sie sprechen? (optional)",
+    "body": "Ihre Nachricht",
+    "attach": "Aus Ihren Dokumenten anhängen",
+    "send": "Anfrage senden",
+    "created": "Anfrage gesendet.",
+    "back": "Alle Anfragen",
+    "handledBy": "Bearbeitet von {name}",
+    "assignedTo": "Zugewiesen an {name}",
+    "seniorOnly": "Nur eine leitende Person kann diese Anfrage beantworten.",
+    "you": "Sie",
+    "callBooked": "Gespräch gebucht: {when}",
+    "reply": "Antwort",
+    "setStatus": "Status danach",
+    "statuses": {
+      "IN_PROGRESS": "In Bearbeitung",
+      "WAITING_STUDENT": "Wartet auf die Person",
+      "RESOLVED": "Erledigt"
+    },
+    "sendReply": "Senden",
+    "errors": {
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "slotRequired": "Wählen Sie einen Termin.",
+      "slot": "Dieser Termin wurde gerade vergeben. Bitte wählen Sie einen anderen.",
+      "empty": "Schreiben Sie zuerst eine Nachricht.",
+      "forbidden": "Dazu fehlt Ihnen die Berechtigung.",
+      "rateLimited": "Zu viele Anfragen. Bitte warten Sie eine Minute."
     }
   }
 }

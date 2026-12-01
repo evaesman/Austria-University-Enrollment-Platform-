@@ -20,6 +20,12 @@ Mailpit (all local email): http://localhost:8025
 
 **Chat with agent.** Live over Server-Sent Events fed by Postgres `LISTEN/NOTIFY` (no extra services; polling fallback). A senior agent picks who answers per case (Human, AI-assisted drafts, AI autonomous) on the case's Chat tab; the global flag `chat.ai_autoreply` forces AI autonomous everywhere. Without an API key the mock assistant answers "What's my next step?" and "When is my deadline?" from the case and hands everything else to a person. Questions about refusals, appeals, legal status, criminal records, sanctions or banking always go to a person, with links to ÖH, OeAD and the migration portal (DECISIONS D-027 to D-032).
 
+**Forms, requests, reminders (M5).** Forms are pre-filled from the profile, the case and approved document readings, with a proof-of-funds calculator for the residence permit; the student sends a form for review, the agent approves or returns it, the student submits it on the official site and taps "I've submitted it", which moves the case stage. Requests cover document checks, call booking (free slots of the assigned agent), translations and more; refunds go to a senior agent. Deadline reminders go out 14, 7, 3 and 1 days before each internal target date by email, or Telegram when connected.
+
+**Jobs.** `/api/cron/{reminders,rules-review,retention}` with `Authorization: Bearer $CRON_SECRET`. Locally run `pnpm jobs:dev` next to `pnpm dev`.
+
+**Telegram.** Set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` and `TELEGRAM_WEBHOOK_SECRET`, then register `https://<host>/api/webhooks/telegram` with `setWebhook` and that secret. Without a token Telegram is hidden; `TELEGRAM_DEV=1` gives a local stand-in (messages in the server log, linking with a button).
+
 Seed documents: Ivan's passport (waiting for review), Oksana's passport (approved) and her school certificate with a deliberate name mismatch.
 
 ## Seed logins (password `Demo1234!demo`)
