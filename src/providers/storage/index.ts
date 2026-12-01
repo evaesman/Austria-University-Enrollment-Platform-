@@ -34,7 +34,13 @@ class S3StorageProvider implements StorageProvider {
     try {
       await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }));
     } catch {
-      await this.client.send(new CreateBucketCommand({ Bucket: this.bucket }));
+      try {
+        await this.client.send(new CreateBucketCommand({ Bucket: this.bucket }));
+      } catch (e) {
+        // Another request (or a storage restart) created it meanwhile.
+        const name = (e as { name?: string }).name;
+        if (name !== "BucketAlreadyOwnedByYou" && name !== "BucketAlreadyExists") throw e;
+      }
     }
     this.ensured = true;
   }

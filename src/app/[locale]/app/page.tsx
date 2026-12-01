@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
-import { MessageCircle } from "lucide-react";
+import { CreditCard, MessageCircle } from "lucide-react";
+import { ensureOrder } from "@/server/payments/service";
 import { PageHeader } from "@/components/app/states";
 import { LiveCount } from "@/components/app/live-badges";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { getStudentCase } from "@/server/cases/student-case";
-import { tr } from "@/lib/utils";
+import { formatEur, tr } from "@/lib/utils";
 
 // Interim dashboard (greeting + case line). Full dashboard cards land in M8.
 export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,6 +22,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const target = c?.track === "B" ? c?.targetErasmusPartner?.hostUniversityName : c?.targetProgram?.university.name;
   const unread = c?.conversation?.unreadForStudent ?? 0;
   const tc = await getTranslations("chat");
+  const tb = await getTranslations("billing");
+  const order = c ? await ensureOrder(c.id) : null;
+  const due = order?.payments.find((p) => ["DUE", "PENDING", "FAILED"].includes(p.status));
+  // Net amount paid: payments made (also those later refunded) plus refunds, which are negative.
+  const paid = order?.payments.filter((p) => p.kind === "REFUND" || p.status === "PAID" || p.status === "REFUNDED").reduce((n, p) => n + p.amountCents, 0) ?? 0;
   return (
     <>
     <PageHeader
@@ -38,7 +44,8 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
       }
     />
     {c && (
-      <Card className="max-w-md" data-testid="dashboard-chat-card">
+      <div className="grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">
+      <Card data-testid="dashboard-chat-card">
         <CardContent className="flex items-center gap-4 p-4">
           <span className="relative flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
             <MessageCircle className="size-5" aria-hidden />
@@ -53,6 +60,25 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           </Button>
         </CardContent>
       </Card>
+      {order && (
+        <Card data-testid="dashboard-package-card">
+          <CardContent className="flex items-center gap-4 p-4">
+            <span className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <CreditCard className="size-5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{tr(order.package.name, locale)}</p>
+              <p className="text-sm text-muted-foreground">
+                {due ? tb("dashboardDue", { amount: formatEur(due.amountCents, locale) }) : tb("dashboardPaid", { paid: formatEur(paid, locale), total: formatEur(order.totalCents, locale) })}
+              </p>
+            </div>
+            <Button asChild size="sm" variant={due ? "default" : "outline"}>
+              <Link href="/app/billing">{due ? tb("payNow") : tb("open")}</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+      </div>
     )}
     </>
   );

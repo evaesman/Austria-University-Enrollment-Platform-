@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { StatusChip } from "@/components/app/status-chip";
 import { PageHeader, EmptyState } from "@/components/app/states";
-import { SectionPlaceholder } from "@/components/app/section-placeholder";
 import { FindingsList } from "@/components/documents/findings-list";
 import { DocumentPreview } from "@/components/documents/preview";
 import { ReviewPanel } from "@/components/documents/review-panel";
@@ -17,7 +16,7 @@ import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
 import { can } from "@/lib/permissions";
 import { db } from "@/lib/db";
-import { cn, tr } from "@/lib/utils";
+import { cn, formatEur, tr } from "@/lib/utils";
 import { semesterLabel } from "@/lib/semester";
 import { getOfficeCase } from "@/server/cases/office-cases";
 import { getCaseDocuments, latestChecks } from "@/server/documents/queries";
@@ -36,6 +35,10 @@ import { RequestThread } from "@/components/requests/thread";
 import { RequestReply } from "@/components/requests/request-reply";
 import { getTicket } from "@/server/requests/service";
 import type { RequestType } from "@prisma/client";
+import { StageControl } from "@/components/cases/stage-control";
+import { TRACK_STAGES } from "@/lib/stages";
+import { RefundForm } from "@/components/billing/refund-form";
+import { ensureOrder } from "@/server/payments/service";
 
 const TABS = ["overview", "checklist", "documents", "chat", "forms", "requests", "payments"] as const;
 type Tab = (typeof TABS)[number];
@@ -98,12 +101,13 @@ export default async function CaseViewPage({
       {tab === "chat" && <ChatTab caseId={c.id} studentName={c.student.name} user={user} />}
       {tab === "forms" && <FormsTab caseId={c.id} selected={sp.form} canReview={can(user, "form:review", c)} />}
       {tab === "requests" && <RequestsTab caseId={c.id} selected={sp.req} user={user} canAnswer={(type) => can(user, "request:answer", { studentId: c.studentId, assignedAgentId: c.assignedAgentId, kind: type })} />}
-      {tab === "payments" && <SectionPlaceholder title={t("tabs.payments")} milestone="M6" />}
+      {tab === "payments" && <PaymentsTab caseId={c.id} locale={locale} canRefund={can(user, "refund:approve")} />}
     </>
   );
 
   async function Overview({ c, locale }: { c: NonNullable<Awaited<ReturnType<typeof getOfficeCase>>>; locale: string }) {
     const tp = await getTranslations("profile");
+    const canStage = can(user, "case:update", c);
     const p = c.student.profile;
     const rows: [string, React.ReactNode][] = [
       [t("overview.email"), c.student.email],
@@ -119,7 +123,8 @@ export default async function CaseViewPage({
     ];
     return (
       <Card>
-        <CardContent className="p-4 sm:p-6">
+        <CardContent className="flex flex-col gap-6 p-4 sm:p-6">
+          {canStage && <StageControl caseId={c.id} stage={c.stage} stages={TRACK_STAGES[c.track]} />}
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {rows.map(([k, v]) => (
               <div key={k} className="flex flex-col">
@@ -424,6 +429,67 @@ async function RequestsTab({ caseId, selected, user, canAnswer }: { caseId: stri
             <RequestReply requestId={ticket.id} staff currentStatus={ticket.status} />
           ) : (
             <p className="text-sm text-muted-foreground">{t("seniorOnly")}</p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+async function PaymentsTab({ caseId, locale, canRefund }: { caseId: string; locale: string; canRefund: boolean }) {
+  const t = await getTranslations("billing");
+  const format = await getFormatter();
+  const order = await ensureOrder(caseId);
+  if (!order) return <EmptyState title={t("noPackage")} body={t("noPackageStaff")} />;
+  const eur = (c: number) => formatEur(c, locale);
+  const refundable = order.payments.filter((p) => p.status === "PAID" && p.kind !== "REFUND");
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_22rem]">
+      <Card data-testid="office-payments" data-order-status={order.status}>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+          <CardTitle>{tr(order.package.name, locale)} · {eur(order.totalCents)}</CardTitle>
+          <StatusChip status={order.status} />
+        </CardHeader>
+        <CardContent>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-left text-xs text-muted-foreground">
+                <th className="py-2 pr-3 font-medium">{t("payment")}</th>
+                <th className="py-2 pr-3 font-medium">{t("amount")}</th>
+                <th className="py-2 pr-3 font-medium">{t("status")}</th>
+                <th className="py-2 font-medium">{t("invoice")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {order.payments.map((p) => (
+                <tr key={p.id} className="border-b last:border-0" data-testid="office-payment-row" data-kind={p.kind} data-status={p.status}>
+                  <td className="py-2 pr-3">
+                    {t(`kinds.${p.kind}`)}
+                    {p.kind === "REFUND" && p.description && <span className="block text-xs text-muted-foreground">{p.description.split(":").slice(2).join(":")}</span>}
+                  </td>
+                  <td className="py-2 pr-3 whitespace-nowrap">{eur(p.amountCents)}</td>
+                  <td className="py-2 pr-3">
+                    <StatusChip status={p.status} />
+                    {p.paidAt && <span className="block text-xs text-muted-foreground">{format.dateTime(p.paidAt, { dateStyle: "medium" })}{p.provider ? ` · ${p.provider}` : ""}</span>}
+                  </td>
+                  <td className="py-2">
+                    {p.invoice ? <a href={`/api/invoices/${p.invoice.id}`} className="text-primary hover:underline" download>{p.invoice.number}</a> : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
+      <Card className="h-fit">
+        <CardHeader><CardTitle className="text-base">{t("refund.title")}</CardTitle></CardHeader>
+        <CardContent>
+          {!canRefund ? (
+            <p className="text-sm text-muted-foreground">{t("refund.seniorOnly")}</p>
+          ) : refundable.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("refund.nothing")}</p>
+          ) : (
+            <RefundForm key={refundable.map((p) => p.id).join()} payments={refundable.map((p) => ({ id: p.id, label: `${t(`kinds.${p.kind}`)} · ${eur(p.amountCents)}`, amountCents: p.amountCents }))} />
           )}
         </CardContent>
       </Card>

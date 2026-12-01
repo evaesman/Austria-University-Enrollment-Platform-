@@ -4,6 +4,7 @@ import { audit } from "@/lib/audit";
 import type { Actor } from "@/lib/permissions";
 import { isValidStage, stageIndex } from "@/lib/stages";
 import { trackEvent } from "@/server/analytics/track";
+import { onStageChanged } from "@/server/payments/service";
 
 /**
  * Move a case to another stage of its track. `forwardOnly` ignores moves backwards (used when a
@@ -19,6 +20,7 @@ export async function moveStage(caseId: string, to: CaseStage, actor: Actor | nu
   ]);
   await trackEvent("case_stage_changed", { userId: actor?.id, caseId, track: c.track, props: { from: c.stage, to } });
   await audit(actor, "case.stage", "Case", caseId, { from: c.stage, to });
-  // TODO(mvp): M6 makes Part 2 of the package fee due when the stage reaches PART2_TRIGGER_STAGE.
+  // Part 2 of the package fee becomes due at ADMITTED (Track A) / NOMINATED (Track B).
+  await onStageChanged(caseId, to).catch((e) => console.error("[payments] part 2 trigger failed", e));
   return true;
 }

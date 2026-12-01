@@ -171,7 +171,9 @@
     "requestUpdatedStaff": "A student replied to a request.",
     "telegramConnected": "Telegram is connected. You'll get your notifications here.",
     "telegramBadCode": "This link has expired or was already used. Create a new one in your profile.",
-    "telegramHelp": "To connect, open your profile on the website and press \"Connect Telegram\"."
+    "telegramHelp": "To connect, open your profile on the website and press \"Connect Telegram\".",
+    "paymentReceived": "Payment received. Your invoice is in Package & payments.",
+    "refundIssued": "A refund was issued. The credit note is in Package & payments."
   },
   "status": {
     "TODO": "Not started",
@@ -200,7 +202,10 @@
     "FAILED": "Failed",
     "REFUNDED": "Refunded",
     "PUBLISHED": "Published",
-    "ARCHIVED": "Archived"
+    "ARCHIVED": "Archived",
+    "ACTIVE": "Active",
+    "COMPLETED": "Paid in full",
+    "CANCELLED": "Cancelled"
   },
   "profile": {
     "title": "Profile",
@@ -633,6 +638,12 @@
         "documentNumberPresent": "Number present (not stored)",
         "confidence": "Confidence"
       }
+    },
+    "stageControl": {
+      "label": "Stage",
+      "save": "Change stage",
+      "saved": "Stage changed.",
+      "failed": "Couldn't change the stage."
     }
   },
   "chat": {
@@ -1007,5 +1018,165 @@
       "forbidden": "You can't do this.",
       "rateLimited": "Too many requests. Please wait a minute."
     }
+  },
+  "packages": {
+    "features": {
+      "checklist": "Personal checklist from official rules",
+      "documents": "Document vault",
+      "doc_check": "Document check by AI and a person",
+      "chat": "Chat with your agent",
+      "form_prefill": "Pre-filled forms, checked by an agent",
+      "program_ranking": "Program shortlist and ranking",
+      "call_30": "30-minute video call",
+      "letter_review": "Review of your motivation letter",
+      "permit_support": "Residence permit preparation",
+      "arrival_support": "Arrival help (registration, insurance)",
+      "learning_agreement_review": "Learning Agreement review"
+    }
+  },
+  "billing": {
+    "intro": "Your package, payments and invoices.",
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "noPackage": "No package chosen",
+    "noPackageStaff": "This case has no package, so there is nothing to pay.",
+    "cancelled": "Payment cancelled. Nothing was charged.",
+    "mockNote": "Test mode: payments are simulated and no money moves.",
+    "upgradeTitle": "Upgrade",
+    "upgradeDiff": "you pay the difference, {amount}",
+    "upgrade": "Upgrade",
+    "upgradeHint": "Before Part 1 is paid, your package simply changes. Afterwards you pay the difference now and Part 2 stays the same.",
+    "schedule": "Payment schedule",
+    "kinds": {
+      "PART_1": "Part 1",
+      "PART_2": "Part 2",
+      "ADDON": "Upgrade",
+      "REFUND": "Refund"
+    },
+    "paidOn": "Paid on {date}",
+    "part2When": "Due when your case reaches \"{stage}\"",
+    "dueBy": "Due by {date}",
+    "payNow": "Pay now",
+    "open": "Open",
+    "twoParts": "You pay in two parts: Part 1 now, Part 2 when your case reaches \"{stage}\". We'll let you know.",
+    "invoices": "Invoices",
+    "noInvoices": "No invoices yet. You get one for every payment.",
+    "invoice": "Invoice",
+    "creditNote": "Credit note",
+    "downloadInvoice": "Download invoice {number}",
+    "refundHint": "Need a refund? Send a request of type \"Refund\". A senior agent answers within two working days.",
+    "dashboardDue": "Payment due: {amount}",
+    "dashboardPaid": "Paid {paid} of {total}",
+    "payment": "Payment",
+    "amount": "Amount",
+    "status": "Status",
+    "success": {
+      "title": "Payment received",
+      "body": "Thank you. Your invoice is ready.",
+      "pending": "Confirming your payment…",
+      "pendingBody": "This usually takes a few seconds. You can leave this page; we'll email you when it's done.",
+      "back": "Back to payments"
+    },
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "notPayable": "This payment can't be paid right now.",
+      "forbidden": "You can't do this.",
+      "rateLimited": "Too many attempts. Please wait a minute."
+    },
+    "thirdParty": {
+      "title": "Third-party costs",
+      "intro": "Not included in our packages. You pay them directly to the institution; we never charge or mark them up.",
+      "what": "What",
+      "amount": "Approx. amount",
+      "source": "Official source",
+      "varies": "varies",
+      "note": "Amounts are guidance and change; the official source decides.",
+      "items": {
+        "tuition": "Tuition fee (non-EU)",
+        "oeh": "Students' union fee (ÖH)",
+        "permitFee": "Residence permit fee",
+        "insurance": "Health insurance (ÖGK student)",
+        "apostille": "Apostille",
+        "translation": "Certified translation",
+        "travel": "Travel to Austria"
+      },
+      "per": {
+        "semester": "per semester",
+        "month": "per month",
+        "once": "once",
+        "document": "per document",
+        "page": "per page"
+      }
+    },
+    "refund": {
+      "title": "Record a refund",
+      "seniorOnly": "Only a senior agent can record refunds.",
+      "nothing": "No paid payments to refund.",
+      "payment": "Payment",
+      "amount": "Amount (EUR)",
+      "reason": "Reason (shown on the credit note)",
+      "hint": "Answer the student's refund request first. The money goes back the way it was paid, and a credit note is issued.",
+      "submit": "Refund",
+      "done": "Refund recorded.",
+      "badAmount": "Check the amount: it can't be more than what's left to refund.",
+      "failed": "The refund failed. Nothing was recorded."
+    }
+  },
+  "pricing": {
+    "metaTitle": "Packages and prices",
+    "metaDescription": "Guidance packages for studying in Austria, paid in two parts. Third-party costs shown separately.",
+    "title": "Packages and prices",
+    "subtitle": "One-off fees, paid in two parts. Official fees, translations and tuition are not included and are never marked up.",
+    "trackTabs": "Choose your track",
+    "tracks": {
+      "A": "Degree in Austria (RU, UA)",
+      "B": "Erasmus+"
+    },
+    "tiersTitle": "Packages",
+    "popular": "Recommended",
+    "split": "Part 1 {part1} now, Part 2 {part2} later",
+    "tierHints": {
+      "STARTER": "You do the work, we check it.",
+      "GUIDED": "We walk you through every step.",
+      "FULL": "Everything, up to your arrival."
+    },
+    "cta": "Choose this package",
+    "compareTitle": "Compare packages",
+    "feature": "Included",
+    "included": "included",
+    "notIncluded": "not included",
+    "howTitle": "How paying works",
+    "how": {
+      "A": "Part 1 when you start. Part 2 only once you're admitted, so you don't pay the second half before the university says yes. Every payment gets an invoice.",
+      "B": "Part 1 when you start. Part 2 once your home university nominates you. Every payment gets an invoice."
+    },
+    "thirdPartyTitle": "Third-party costs (not included)",
+    "faqTitle": "Questions",
+    "faq": {
+      "guarantee": {
+        "q": "Do you guarantee admission?",
+        "a": "No. Universities and authorities decide. We help you prepare complete, correct applications; you submit and sign them yourself."
+      },
+      "parts": {
+        "q": "Why two payments?",
+        "a": "So you pay the second half only when the first big step worked: admission for degree applicants, nomination for Erasmus."
+      },
+      "thirdParty": {
+        "q": "What isn't included?",
+        "a": "Official fees, tuition, insurance, apostilles and translations. You pay them directly; we show the official amounts and links."
+      },
+      "upgrade": {
+        "q": "Can I upgrade later?",
+        "a": "Yes, any time. You only pay the price difference."
+      },
+      "refund": {
+        "q": "Can I get a refund?",
+        "a": "Send a refund request from your account. A senior agent reviews it; our terms say when a refund applies."
+      },
+      "russia": {
+        "q": "Can I pay from Russia?",
+        "a": "We are still checking which payment methods we can lawfully accept from Russia. Please write to us before you buy."
+      }
+    },
+    "noGuarantee": "No guarantee of admission, a visa or an Erasmus place."
   }
 }

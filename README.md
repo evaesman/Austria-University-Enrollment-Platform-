@@ -22,9 +22,15 @@ Mailpit (all local email): http://localhost:8025
 
 **Forms, requests, reminders (M5).** Forms are pre-filled from the profile, the case and approved document readings, with a proof-of-funds calculator for the residence permit; the student sends a form for review, the agent approves or returns it, the student submits it on the official site and taps "I've submitted it", which moves the case stage. Requests cover document checks, call booking (free slots of the assigned agent), translations and more; refunds go to a senior agent. Deadline reminders go out 14, 7, 3 and 1 days before each internal target date by email, or Telegram when connected.
 
+**Payments (M6).** Packages are paid in two parts: Part 1 at the start, Part 2 when the case reaches Admitted (Track A) or Nominated (Track B). With `STRIPE_SECRET_KEY` (test mode) and `STRIPE_WEBHOOK_SECRET` set, students pay with Stripe Checkout and `/api/webhooks/stripe` confirms the payment (locally: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`). Without a key a mock provider marks payments as paid instantly (shown as "test mode"). Every payment gets an Austrian-style invoice PDF; refunds get a credit note. Company data on invoices are placeholders in `src/lib/company.ts` (or `COMPANY_*` env vars). Upgrades pay the price difference. Refunds are recorded by a senior agent on the case's Payments tab.
+
+> **Before launch:** payment methods for students from Russia need a legal check (sanctions). The app has no workaround for this and must not get one.
+
 **Jobs.** `/api/cron/{reminders,rules-review,retention}` with `Authorization: Bearer $CRON_SECRET`. Locally run `pnpm jobs:dev` next to `pnpm dev`.
 
 **Telegram.** Set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` and `TELEGRAM_WEBHOOK_SECRET`, then register `https://<host>/api/webhooks/telegram` with `setWebhook` and that secret. Without a token Telegram is hidden; `TELEGRAM_DEV=1` gives a local stand-in (messages in the server log, linking with a button).
+
+Seed payments: Ivan has Part 1 due; Olga, Oksana and Lena have paid Part 1 (mock, with invoices).
 
 Seed documents: Ivan's passport (waiting for review), Oksana's passport (approved) and her school certificate with a deliberate name mismatch.
 

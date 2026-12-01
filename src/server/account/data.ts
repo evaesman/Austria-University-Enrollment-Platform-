@@ -29,7 +29,7 @@ export async function collectUserData(userId: string) {
     },
   });
   const caseIds = cases.map((c) => c.id);
-  const [notifications, quizResults, analytics, chat, forms, requests, bookings] = await Promise.all([
+  const [notifications, quizResults, analytics, chat, forms, requests, bookings, orders] = await Promise.all([
     db.notification.findMany({ where: { userId }, select: { kind: true, title: true, href: true, readAt: true, createdAt: true } }),
     db.quizResult.findMany({ where: { userId } }),
     db.analyticsEvent.count({ where: { userId } }),
@@ -45,9 +45,15 @@ export async function collectUserData(userId: string) {
       select: { type: true, status: true, body: true, createdAt: true, messages: { select: { body: true, attachments: true, createdAt: true, author: { select: { name: true, role: true } } }, orderBy: { createdAt: "asc" } } },
     }),
     db.booking.findMany({ where: { userId }, select: { status: true, question: true, createdAt: true, slot: { select: { startsAt: true, endsAt: true } } } }),
+    db.order.findMany({
+      where: { caseId: { in: caseIds } },
+      select: {
+        totalCents: true, currency: true, status: true, createdAt: true, package: { select: { track: true, tier: true } },
+        payments: { select: { kind: true, amountCents: true, status: true, dueAt: true, paidAt: true, invoice: { select: { number: true, issuedAt: true } } } },
+      },
+    }),
   ]);
-  // TODO(mvp): payments and invoices (M6) are added when they land.
-  return { exportedAt: new Date().toISOString(), user, cases, notifications, quizResults, analyticsEventCount: analytics, chat, forms, requests, bookings };
+  return { exportedAt: new Date().toISOString(), user, cases, notifications, quizResults, analyticsEventCount: analytics, chat, forms, requests, bookings, orders };
 }
 
 /** ZIP stream: data.json plus every uploaded file version under documents/. */
@@ -89,8 +95,8 @@ export async function buildExportZip(userId: string): Promise<ReadableStream<Uin
 /**
  * Deletes accounts whose grace period has passed: files are removed from storage, documents and the profile
  * are deleted, the user row is anonymised (kept so audit logs and invoices stay consistent).
- * Chat, form and request content is deleted too. Called by the daily `retention` cron job.
- * TODO(mvp): invoices are kept for the legal retention period (M6).
+ * Chat, form and request content is deleted too. Orders, payments and invoices are kept (the case is only
+ * soft-deleted): Austrian law requires keeping invoices for 7 years. Called by the daily `retention` cron job.
  */
 export async function purgeDueAccountDeletions(now = new Date()) {
   const cutoff = new Date(now.getTime() - DELETION_GRACE_DAYS * 86_400_000);

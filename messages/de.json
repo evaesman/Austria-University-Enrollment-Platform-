@@ -171,7 +171,9 @@
     "requestUpdatedStaff": "Antwort auf eine Anfrage.",
     "telegramConnected": "Telegram ist verbunden. Ihre Benachrichtigungen kommen jetzt hierher.",
     "telegramBadCode": "Dieser Link ist abgelaufen oder wurde schon verwendet. Erstellen Sie im Profil einen neuen.",
-    "telegramHelp": "Zum Verbinden öffnen Sie Ihr Profil auf der Website und tippen auf „Telegram verbinden“."
+    "telegramHelp": "Zum Verbinden öffnen Sie Ihr Profil auf der Website und tippen auf „Telegram verbinden“.",
+    "paymentReceived": "Zahlung erhalten. Die Rechnung finden Sie unter Paket & Zahlungen.",
+    "refundIssued": "Eine Rückerstattung wurde veranlasst. Die Gutschrift finden Sie unter Paket & Zahlungen."
   },
   "status": {
     "TODO": "Offen",
@@ -200,7 +202,10 @@
     "FAILED": "Fehlgeschlagen",
     "REFUNDED": "Erstattet",
     "PUBLISHED": "Veröffentlicht",
-    "ARCHIVED": "Archiviert"
+    "ARCHIVED": "Archiviert",
+    "ACTIVE": "Aktiv",
+    "COMPLETED": "Vollständig bezahlt",
+    "CANCELLED": "Storniert"
   },
   "profile": {
     "title": "Profil",
@@ -633,6 +638,12 @@
         "documentNumberPresent": "Nummer vorhanden (nicht gespeichert)",
         "confidence": "Sicherheit"
       }
+    },
+    "stageControl": {
+      "label": "Phase",
+      "save": "Phase ändern",
+      "saved": "Phase geändert.",
+      "failed": "Phase konnte nicht geändert werden."
     }
   },
   "chat": {
@@ -1007,5 +1018,165 @@
       "forbidden": "Dazu fehlt Ihnen die Berechtigung.",
       "rateLimited": "Zu viele Anfragen. Bitte warten Sie eine Minute."
     }
+  },
+  "packages": {
+    "features": {
+      "checklist": "Persönliche Checkliste nach offiziellen Regeln",
+      "documents": "Dokumentenablage",
+      "doc_check": "Dokumentprüfung durch KI und Mensch",
+      "chat": "Chat mit Ihrer Betreuung",
+      "form_prefill": "Vorausgefüllte Formulare, von der Betreuung geprüft",
+      "program_ranking": "Studienauswahl und Vergleich",
+      "call_30": "30-Minuten-Videogespräch",
+      "letter_review": "Prüfung Ihres Motivationsschreibens",
+      "permit_support": "Vorbereitung der Aufenthaltsbewilligung",
+      "arrival_support": "Hilfe bei der Ankunft (Meldezettel, Versicherung)",
+      "learning_agreement_review": "Prüfung des Learning Agreements"
+    }
+  },
+  "billing": {
+    "intro": "Ihr Paket, Zahlungen und Rechnungen.",
+    "noCase": "Ihr Fall ist noch nicht angelegt. Füllen Sie zuerst Ihr Profil aus.",
+    "noPackage": "Kein Paket gewählt",
+    "noPackageStaff": "Dieser Fall hat kein Paket, es gibt nichts zu bezahlen.",
+    "cancelled": "Zahlung abgebrochen. Es wurde nichts abgebucht.",
+    "mockNote": "Testmodus: Zahlungen werden simuliert, es fließt kein Geld.",
+    "upgradeTitle": "Upgrade",
+    "upgradeDiff": "Sie zahlen die Differenz, {amount}",
+    "upgrade": "Upgraden",
+    "upgradeHint": "Vor der Zahlung von Teil 1 wird das Paket einfach gewechselt. Danach zahlen Sie die Differenz sofort, Teil 2 bleibt gleich.",
+    "schedule": "Zahlungsplan",
+    "kinds": {
+      "PART_1": "Teil 1",
+      "PART_2": "Teil 2",
+      "ADDON": "Upgrade",
+      "REFUND": "Rückerstattung"
+    },
+    "paidOn": "Bezahlt am {date}",
+    "part2When": "Fällig, sobald Ihr Fall „{stage}“ erreicht",
+    "dueBy": "Fällig bis {date}",
+    "payNow": "Jetzt bezahlen",
+    "open": "Öffnen",
+    "twoParts": "Sie zahlen in zwei Teilen: Teil 1 jetzt, Teil 2, sobald Ihr Fall „{stage}“ erreicht. Wir sagen Ihnen Bescheid.",
+    "invoices": "Rechnungen",
+    "noInvoices": "Noch keine Rechnungen. Für jede Zahlung erhalten Sie eine.",
+    "invoice": "Rechnung",
+    "creditNote": "Gutschrift",
+    "downloadInvoice": "Rechnung {number} herunterladen",
+    "refundHint": "Sie möchten eine Rückerstattung? Senden Sie eine Anfrage „Rückerstattung“. Eine leitende Person antwortet binnen zwei Werktagen.",
+    "dashboardDue": "Fällige Zahlung: {amount}",
+    "dashboardPaid": "{paid} von {total} bezahlt",
+    "payment": "Zahlung",
+    "amount": "Betrag",
+    "status": "Status",
+    "success": {
+      "title": "Zahlung erhalten",
+      "body": "Danke. Ihre Rechnung ist fertig.",
+      "pending": "Zahlung wird bestätigt…",
+      "pendingBody": "Das dauert meist ein paar Sekunden. Sie können die Seite verlassen; wir schicken Ihnen eine E-Mail.",
+      "back": "Zu den Zahlungen"
+    },
+    "errors": {
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "notPayable": "Diese Zahlung ist gerade nicht möglich.",
+      "forbidden": "Dazu fehlt Ihnen die Berechtigung.",
+      "rateLimited": "Zu viele Versuche. Bitte warten Sie eine Minute."
+    },
+    "thirdParty": {
+      "title": "Kosten Dritter",
+      "intro": "Nicht in unseren Paketen enthalten. Sie zahlen sie direkt an die Stelle; wir verrechnen nichts und schlagen nichts auf.",
+      "what": "Was",
+      "amount": "Ca. Betrag",
+      "source": "Offizielle Quelle",
+      "varies": "unterschiedlich",
+      "note": "Beträge sind Richtwerte und ändern sich; maßgeblich ist die offizielle Quelle.",
+      "items": {
+        "tuition": "Studienbeitrag (Nicht-EU)",
+        "oeh": "ÖH-Beitrag",
+        "permitFee": "Gebühr Aufenthaltsbewilligung",
+        "insurance": "Krankenversicherung (ÖGK Studierende)",
+        "apostille": "Apostille",
+        "translation": "Beglaubigte Übersetzung",
+        "travel": "Anreise nach Österreich"
+      },
+      "per": {
+        "semester": "pro Semester",
+        "month": "pro Monat",
+        "once": "einmalig",
+        "document": "pro Dokument",
+        "page": "pro Seite"
+      }
+    },
+    "refund": {
+      "title": "Rückerstattung erfassen",
+      "seniorOnly": "Nur eine leitende Person kann Rückerstattungen erfassen.",
+      "nothing": "Keine bezahlten Zahlungen zum Erstatten.",
+      "payment": "Zahlung",
+      "amount": "Betrag (EUR)",
+      "reason": "Grund (steht auf der Gutschrift)",
+      "hint": "Beantworten Sie zuerst die Anfrage. Das Geld geht auf demselben Weg zurück, eine Gutschrift wird erstellt.",
+      "submit": "Erstatten",
+      "done": "Rückerstattung erfasst.",
+      "badAmount": "Prüfen Sie den Betrag: höchstens der noch offene Betrag.",
+      "failed": "Die Rückerstattung ist fehlgeschlagen. Nichts wurde erfasst."
+    }
+  },
+  "pricing": {
+    "metaTitle": "Pakete und Preise",
+    "metaDescription": "Begleitpakete für das Studium in Österreich, in zwei Teilen bezahlt. Kosten Dritter separat.",
+    "title": "Pakete und Preise",
+    "subtitle": "Einmalige Gebühr in zwei Teilen. Behördengebühren, Übersetzungen und Studienbeitrag sind nicht enthalten und werden nicht aufgeschlagen.",
+    "trackTabs": "Wählen Sie Ihren Weg",
+    "tracks": {
+      "A": "Studium in Österreich (RU, UA)",
+      "B": "Erasmus+"
+    },
+    "tiersTitle": "Pakete",
+    "popular": "Empfohlen",
+    "split": "Teil 1 {part1} jetzt, Teil 2 {part2} später",
+    "tierHints": {
+      "STARTER": "Sie erledigen es, wir prüfen.",
+      "GUIDED": "Wir begleiten Sie bei jedem Schritt.",
+      "FULL": "Alles, bis zur Ankunft."
+    },
+    "cta": "Paket wählen",
+    "compareTitle": "Pakete vergleichen",
+    "feature": "Enthalten",
+    "included": "enthalten",
+    "notIncluded": "nicht enthalten",
+    "howTitle": "So funktioniert die Zahlung",
+    "how": {
+      "A": "Teil 1 zum Start. Teil 2 erst nach der Zulassung, also nicht bevor die Universität zusagt. Für jede Zahlung gibt es eine Rechnung.",
+      "B": "Teil 1 zum Start. Teil 2 nach der Nominierung durch Ihre Heimatuni. Für jede Zahlung gibt es eine Rechnung."
+    },
+    "thirdPartyTitle": "Kosten Dritter (nicht enthalten)",
+    "faqTitle": "Fragen",
+    "faq": {
+      "guarantee": {
+        "q": "Garantieren Sie die Zulassung?",
+        "a": "Nein. Universitäten und Behörden entscheiden. Wir helfen bei vollständigen, korrekten Unterlagen; einreichen und unterschreiben Sie selbst."
+      },
+      "parts": {
+        "q": "Warum zwei Zahlungen?",
+        "a": "Damit Sie die zweite Hälfte erst zahlen, wenn der erste große Schritt geklappt hat: Zulassung bzw. Erasmus-Nominierung."
+      },
+      "thirdParty": {
+        "q": "Was ist nicht enthalten?",
+        "a": "Behördengebühren, Studienbeitrag, Versicherung, Apostillen und Übersetzungen. Sie zahlen direkt; wir zeigen offizielle Beträge und Links."
+      },
+      "upgrade": {
+        "q": "Kann ich später upgraden?",
+        "a": "Ja, jederzeit. Sie zahlen nur die Differenz."
+      },
+      "refund": {
+        "q": "Kann ich eine Rückerstattung bekommen?",
+        "a": "Senden Sie eine Anfrage aus Ihrem Konto. Eine leitende Person prüft sie; wann erstattet wird, regeln unsere AGB."
+      },
+      "russia": {
+        "q": "Kann ich aus Russland bezahlen?",
+        "a": "Wir prüfen noch, welche Zahlungswege aus Russland wir rechtlich annehmen dürfen. Bitte schreiben Sie uns vor dem Kauf."
+      }
+    },
+    "noGuarantee": "Keine Garantie für Zulassung, Visum oder Erasmus-Platz."
   }
 }
