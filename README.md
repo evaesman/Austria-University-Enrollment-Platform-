@@ -18,7 +18,7 @@ Mailpit (all local email): http://localhost:8025
 
 **AI document check.** Without `ANTHROPIC_API_KEY` a deterministic mock runs: it reads the `[DEV SAMPLE]` PDFs from the seed and tests, and sends anything else to a person. With a key, Claude checks PDFs, JPGs and PNGs; passports and ID cards stay with people unless `AI_SEND_ID_DOCUMENTS=true` (see DECISIONS D-020). e2e tests always use the mock (`AI_PROVIDER=mock`).
 
-Seed documents: Olga's passport (approved), Ivan's passport (waiting for review), Oksana's passport (approved) and her school certificate with a deliberate name mismatch.
+Seed documents: Ivan's passport (waiting for review), Oksana's passport (approved) and her school certificate with a deliberate name mismatch.
 
 ## Seed logins (password `Demo1234!demo`)
 

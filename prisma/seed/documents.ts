@@ -9,13 +9,6 @@ type Sample = { email: string; type: DocumentType; title: string; data: Partial<
 /** [DEV SAMPLE] documents. The seed always uses the mock AI (no API calls, no real documents). */
 const SAMPLES: Sample[] = [
   {
-    email: "olga.ru.master@demo.local",
-    type: "PASSPORT",
-    title: "Passport",
-    data: { fullNameLatin: "IVANOVA-PETROVA OLGA", dateOfBirth: "1999-09-03", issueDate: "2021-05-10", expiryDate: "2031-05-10", issuingCountry: "RU", documentNumberPresent: true },
-    approveBy: "max",
-  },
-  {
     email: "ivan.ru.bachelor@demo.local",
     type: "PASSPORT",
     title: "Passport",

@@ -28,9 +28,21 @@ async function openDoc(page: Page, type: string) {
 test("name mismatch: flag → return → name-change certificate → approve", async ({ page }) => {
   test.setTimeout(150_000);
 
-  // 1. Olga uploads her bachelor's diploma, issued under her maiden name.
+  // 1. Olga uploads her passport, then her bachelor's diploma, issued under her maiden name.
   await signIn(page, OLGA, "en");
   await page.goto("/en/app/documents");
+  const passport = await buildSamplePdf("Passport", {
+    detectedType: "PASSPORT",
+    fullNameLatin: "IVANOVA-PETROVA OLGA",
+    dateOfBirth: "1999-09-03",
+    issueDate: "2021-05-10",
+    expiryDate: "2031-05-10",
+    issuingCountry: "RU",
+    documentNumberPresent: true,
+  });
+  await upload(page, "PASSPORT", { name: "passport.pdf", buffer: passport });
+  await expect(row(page, "PASSPORT")).toHaveAttribute("data-status", "IN_HUMAN_REVIEW", { timeout: 30_000 });
+
   const diploma = await buildSamplePdf("Bachelor's diploma", {
     detectedType: "DIPLOMA",
     fullNameLatin: "IVANOVA OLGA",
