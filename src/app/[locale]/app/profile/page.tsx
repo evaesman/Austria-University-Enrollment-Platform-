@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/app/states";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { AccountSettings } from "@/components/profile/account-settings";
+import { DataSettings } from "@/components/profile/data-settings";
+import { DELETION_GRACE_DAYS } from "@/server/account/data";
 import { getCurrentUser } from "@/lib/session";
 import { getStudentCase } from "@/server/cases/student-case";
 import { db } from "@/lib/db";
@@ -22,6 +24,8 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const t = await getTranslations("profile");
   const profile = await db.studentProfile.findUnique({ where: { userId: user.id } });
   const onboarding = !profile?.onboardingCompletedAt || sp.onboarding === "1";
+  const account = await db.user.findUniqueOrThrow({ where: { id: user.id }, select: { deletionRequestedAt: true } });
+  const deletionDate = account.deletionRequestedAt ? new Date(account.deletionRequestedAt.getTime() + DELETION_GRACE_DAYS * 86_400_000).toISOString() : null;
 
   const [programs, partners, universities, telegramEnabled] = await Promise.all([
     db.program.findMany({ include: { university: true }, orderBy: [{ university: { name: "asc" } }, { degree: "asc" }] }),
@@ -34,6 +38,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const defaults: Partial<ProfileInput> = {
     citizenship: profile?.citizenship ?? undefined,
     dateOfBirth: profile?.dateOfBirth?.toISOString().slice(0, 10),
+    passportName: profile?.passportName ?? undefined,
     protectionStatus: profile?.protectionStatus ?? "NONE",
     currentCountry: (profile?.currentCountry as ProfileInput["currentCountry"]) ?? undefined,
     educationLevel: profile?.educationLevel ?? undefined,
@@ -64,7 +69,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
           universities={universities.map((u) => ({ id: u.id, label: u.name }))}
           semesters={semesters.map((s) => ({ id: s, label: semesterLabel(s, locale) }))}
         />
-        {!onboarding && <AccountSettings />}
+        {!onboarding && <AccountSettings extra={<DataSettings deletionDate={deletionDate} />} />}
       </div>
     </>
   );

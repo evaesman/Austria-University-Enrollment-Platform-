@@ -22,6 +22,7 @@ function profileData(input: ProfileInput) {
   return {
     citizenship: input.citizenship,
     dateOfBirth: new Date(`${input.dateOfBirth}T00:00:00Z`),
+    passportName: input.passportName ?? null,
     protectionStatus: input.citizenship === "UA" ? input.protectionStatus : "NONE",
     currentCountry: input.currentCountry,
     educationLevel: input.educationLevel,

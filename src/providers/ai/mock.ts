@@ -1,0 +1,61 @@
+import { PDFDocument } from "pdf-lib";
+import type { AIProvider, DocCheckInput, DocCheckOutput } from "./types";
+
+/**
+ * Deterministic stand-in for the Claude document check, used when ANTHROPIC_API_KEY is not set.
+ * It cannot read pixels. Seed and test PDFs carry what a reader would see in the PDF "Keywords"
+ * metadata as `doccheck:{json}` (see `src/server/documents/sample-pdf.ts`). Anything else gets an
+ * honest "could not read automatically" result so a person reviews it.
+ */
+export const MOCK_MARKER = "doccheck:";
+
+export async function readEmbeddedDocData(data: Buffer, mimeType: string): Promise<Partial<DocCheckOutput> | null> {
+  if (mimeType !== "application/pdf") return null;
+  try {
+    const pdf = await PDFDocument.load(data, { updateMetadata: false, ignoreEncryption: true });
+    const kw = pdf.getKeywords();
+    if (!kw?.startsWith(MOCK_MARKER)) return null;
+    return JSON.parse(kw.slice(MOCK_MARKER.length));
+  } catch {
+    return null;
+  }
+}
+
+export class MockAIProvider implements AIProvider {
+  name = "mock" as const;
+  model = "mock-doc-check-v1";
+  external = false;
+
+  async documentCheck(input: DocCheckInput) {
+    const started = Date.now();
+    const embedded = await readEmbeddedDocData(input.file.data, input.file.mimeType);
+    const base: DocCheckOutput = {
+      detectedType: input.expectedType,
+      matchesExpectedType: true,
+      readable: true,
+      fullNameLatin: null,
+      fullNameNative: null,
+      dateOfBirth: null,
+      issueDate: null,
+      expiryDate: null,
+      issuingCountry: null,
+      documentLanguage: null,
+      hasApostille: null,
+      isTranslation: false,
+      documentNumberPresent: false,
+      findings: [],
+      confidence: 0.9,
+    };
+    const data: DocCheckOutput = embedded
+      ? { ...base, ...embedded, findings: embedded.findings ?? [] }
+      : {
+          ...base,
+          confidence: 0.3,
+          findings: [{ code: "NOT_READ_AUTOMATICALLY", severity: "INFO", message: "The automatic check could not read this file. A person will check it." }],
+        };
+    if (embedded && embedded.detectedType && embedded.matchesExpectedType === undefined) {
+      data.matchesExpectedType = embedded.detectedType === input.expectedType;
+    }
+    return { data, usage: { inputTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, model: this.model };
+  }
+}

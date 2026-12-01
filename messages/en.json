@@ -161,7 +161,9 @@
     "ruleChanged": "A rule that affects your case changed. Your checklist was updated.",
     "newStudentMessage": "New chat message from {name}.",
     "caseAssigned": "A case was assigned to you.",
-    "rulesDueReview": "{count} rules are due for review."
+    "rulesDueReview": "{count} rules are due for review.",
+    "deletionScheduled": "Your account will be deleted on {date}. You can cancel this in your profile.",
+    "deletionCancelled": "Account deletion was cancelled."
   },
   "status": {
     "TODO": "Not started",
@@ -280,7 +282,27 @@
     "changePassword": "Change password",
     "passwordChanged": "Password changed.",
     "wrongPassword": "Current password is incorrect.",
-    "passwordTooShort": "The new password needs at least 10 characters."
+    "passwordTooShort": "The new password needs at least 10 characters.",
+    "passportName": "Name as in your passport (Latin letters)",
+    "passportNameHint": "Surname first, exactly as printed. We use it to spot name differences between your documents.",
+    "data": {
+      "exportTitle": "Export my data",
+      "exportBody": "A ZIP file with your profile, case, checklist, check results and all uploaded files.",
+      "exportButton": "Download ZIP",
+      "deleteTitle": "Delete my account",
+      "deleteBody": "Your account and documents are deleted 7 days after you confirm. You can cancel until then.",
+      "deleteButton": "Delete my account",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "Enter your password to confirm. Deletion happens in 7 days; download your data first if you need it.",
+      "password": "Password",
+      "keep": "Keep my account",
+      "confirmButton": "Delete in 7 days",
+      "wrongPassword": "The password is not correct.",
+      "requested": "Your account will be deleted in 7 days.",
+      "scheduled": "Your account will be deleted on {date}.",
+      "cancel": "Cancel deletion",
+      "cancelled": "Deletion cancelled. Your account stays."
+    }
   },
   "checklist": {
     "title": "Checklist",
@@ -395,6 +417,197 @@
         "gte": "≥",
         "lte": "≤",
         "exists": "is set"
+      }
+    }
+  },
+  "documents": {
+    "types": {
+      "PASSPORT": "Passport",
+      "SCHOOL_CERTIFICATE": "School-leaving certificate",
+      "SCHOOL_TRANSCRIPT": "School transcript (grades)",
+      "DIPLOMA": "University diploma",
+      "DIPLOMA_SUPPLEMENT": "Diploma supplement",
+      "APOSTILLE": "Apostille",
+      "CERTIFIED_TRANSLATION": "Certified translation",
+      "CRIMINAL_RECORD": "Police clearance certificate",
+      "BIRTH_CERTIFICATE": "Birth certificate",
+      "NAME_CHANGE": "Name-change certificate",
+      "LANGUAGE_CERT": "Language certificate",
+      "CV": "CV",
+      "MOTIVATION_LETTER": "Motivation letter",
+      "LEARNING_AGREEMENT": "Learning agreement",
+      "PROOF_OF_FUNDS": "Proof of funds",
+      "INSURANCE": "Health insurance",
+      "ACCOMMODATION": "Proof of accommodation",
+      "DISPLACED_ID": "Displaced person ID (blue card)",
+      "OTHER": "Other document"
+    },
+    "title": "Documents",
+    "subtitle": "Upload your documents here. We check each file automatically, then a person reviews it.",
+    "noCase": "You don't have an active case yet.",
+    "missingTitle": "Still needed ({count})",
+    "due": "Due {date}",
+    "uploadThis": "Upload",
+    "yourDocuments": "Your documents",
+    "empty": "No documents yet",
+    "emptyBody": "Start with your passport. Use the upload box on this page.",
+    "upload": {
+      "title": "Upload a document",
+      "hint": "PDF, JPG, PNG or HEIC, up to 20 MB. A clear scan of every page works best.",
+      "type": "Document type",
+      "pickType": "Choose the document type",
+      "drop": "Drag a file here",
+      "limits": "PDF, JPG, PNG, HEIC · max. 20 MB",
+      "choose": "Choose file",
+      "camera": "Take a photo",
+      "uploading": "Uploading… {pct}%",
+      "done": "Uploaded. The automatic check is running."
+    },
+    "errors": {
+      "tooLarge": "The file is larger than 20 MB.",
+      "badFormat": "Only PDF, JPG, PNG and HEIC files can be uploaded.",
+      "rateLimited": "Too many uploads. Please wait a minute.",
+      "forbidden": "You can't upload to this case.",
+      "infected": "This file was blocked by the security scan.",
+      "network": "Connection lost. Please try again.",
+      "unknown": "Upload failed. Please try again."
+    },
+    "detail": {
+      "back": "All documents",
+      "download": "Download",
+      "checkTitle": "Check result",
+      "checking": "Checking your document…",
+      "noProblems": "The automatic check found no problems. A person will confirm.",
+      "approvedBy": "Approved by your agent",
+      "returnedBy": "Returned by your agent",
+      "disclaimer": "This check is guidance, not legal advice. The university decides what it accepts.",
+      "replace": "Upload a new version",
+      "history": "Version history",
+      "version": "Version {n}",
+      "open": "Open",
+      "delete": "Delete document",
+      "deleteTitle": "Delete this document?",
+      "deleteBody": "The document and its versions will be removed from your list. You can upload it again later.",
+      "cancel": "Cancel",
+      "deleted": "Document deleted.",
+      "deleteFailed": "This document can't be deleted."
+    },
+    "findings": {
+      "UNREADABLE": "The file is hard to read. Please upload a sharper scan or photo of the whole page.",
+      "WRONG_TYPE": "This looks like a different document ({detected}). Please check you picked the right type.",
+      "NAME_MISMATCH": "The name on this document ({name}) is different from your passport name ({reference}). You may need a name-change certificate.",
+      "TRANSLITERATION_VARIANT": "The name is spelled differently ({name} vs. {reference}). This is often fine; your agent will check.",
+      "DATE_MISMATCH": "The date of birth on this document ({found}) does not match your profile ({expected}).",
+      "PASSPORT_EXPIRES": "Your passport expires on {date}, before the end of your first semester. Plan to renew it before applying for a residence permit.",
+      "LOW_CONFIDENCE": "The automatic check was not fully sure. A person will look at it.",
+      "AI_UNAVAILABLE": "The automatic check is not available right now. A person will check it.",
+      "PERSON_ONLY": "For your privacy, identity documents are checked by a person only.",
+      "NOT_READ_AUTOMATICALLY": "The automatic check could not read this file. A person will check it."
+    },
+    "review": {
+      "comment": "Comment to the student (in {lang})",
+      "commentPlaceholder": "Required when returning. Say what to fix.",
+      "templates": "Comment templates",
+      "approve": "Approve",
+      "return": "Return to student",
+      "noteRequired": "Add a comment so the student knows what to fix.",
+      "approved": "Document approved.",
+      "returned": "Document returned to the student.",
+      "errors": {
+        "notReviewable": "This document was already reviewed.",
+        "noteRequired": "Add a comment so the student knows what to fix.",
+        "unknown": "Something went wrong. Please try again."
+      }
+    },
+    "templateLabels": {
+      "blurry": "Blurry",
+      "missingPages": "Pages missing",
+      "apostille": "Needs apostille",
+      "translation": "Needs translation",
+      "nameMismatch": "Name differs",
+      "wrongDocument": "Wrong document"
+    },
+    "templates": {
+      "blurry": "The scan is not sharp enough. Please upload a clear scan of every page (no photos at an angle).",
+      "missingPages": "Some pages are missing. Please upload all pages in one PDF, including the back side.",
+      "apostille": "This document needs an apostille. Please upload it together with the apostille.",
+      "translation": "Please add a certified German or English translation of this document.",
+      "nameMismatch": "The name differs from your passport. Please upload a name-change certificate (for example a marriage certificate) with apostille and translation.",
+      "wrongDocument": "This is not the document we need here. Please check the checklist item and upload the right one."
+    }
+  },
+  "stages": {
+    "DOCUMENTS": "Documents",
+    "APPLIED": "Applied",
+    "ADMITTED": "Admitted",
+    "PERMIT": "Residence permit",
+    "ARRIVED": "Arrived",
+    "NOMINATED": "Nominated",
+    "ACCEPTED": "Accepted by host",
+    "LEARNING_AGREEMENT": "Learning agreement",
+    "DEPARTED": "Departed",
+    "CLOSED": "Closed"
+  },
+  "cases": {
+    "title": "Case queue",
+    "subtitle": "Your cases. Documents waiting for review are counted per case.",
+    "filters": {
+      "all": "All",
+      "needsReview": "Documents to review",
+      "trackA": "Track A",
+      "trackB": "Track B"
+    },
+    "empty": "No cases match.",
+    "cols": {
+      "student": "Student",
+      "track": "Track",
+      "target": "Target",
+      "stage": "Stage",
+      "toReview": "To review",
+      "agent": "Agent",
+      "updated": "Updated"
+    },
+    "exception": "Exception",
+    "unassigned": "Unassigned",
+    "back": "Case queue",
+    "trackLabel": "Track {track}",
+    "tabsLabel": "Case sections",
+    "tabs": {
+      "overview": "Overview",
+      "checklist": "Checklist",
+      "documents": "Documents",
+      "chat": "Chat",
+      "forms": "Forms",
+      "payments": "Payments"
+    },
+    "overview": {
+      "email": "Email",
+      "language": "Language",
+      "package": "Package",
+      "agent": "Agent",
+      "handlerMode": "Chat mode"
+    },
+    "documents": {
+      "empty": "No documents uploaded yet.",
+      "viewsAudited": "Views are logged.",
+      "aiCheck": "Automatic check",
+      "aiResult": "AI result: {result}",
+      "extracted": "Read from the document",
+      "approvedBy": "Approved by {name}",
+      "returnedBy": "Returned by {name}",
+      "decision": "Decision",
+      "fields": {
+        "fullNameLatin": "Name (Latin)",
+        "fullNameNative": "Name (Cyrillic)",
+        "dateOfBirth": "Date of birth",
+        "issueDate": "Issued",
+        "expiryDate": "Expires",
+        "issuingCountry": "Country",
+        "documentLanguage": "Language",
+        "hasApostille": "Apostille",
+        "isTranslation": "Translation",
+        "documentNumberPresent": "Number present (not stored)",
+        "confidence": "Confidence"
       }
     }
   }

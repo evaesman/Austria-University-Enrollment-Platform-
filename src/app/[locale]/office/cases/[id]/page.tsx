@@ -1,0 +1,264 @@
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Download, FileText } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { StatusChip } from "@/components/app/status-chip";
+import { PageHeader, EmptyState } from "@/components/app/states";
+import { SectionPlaceholder } from "@/components/app/section-placeholder";
+import { FindingsList } from "@/components/documents/findings-list";
+import { DocumentPreview } from "@/components/documents/preview";
+import { ReviewPanel } from "@/components/documents/review-panel";
+import { Uploader } from "@/components/documents/uploader";
+import { AutoRefresh } from "@/components/documents/auto-refresh";
+import { docsSignature } from "@/server/documents/signature";
+import { Link } from "@/i18n/navigation";
+import { requireUser } from "@/lib/session";
+import { can } from "@/lib/permissions";
+import { db } from "@/lib/db";
+import { cn, tr } from "@/lib/utils";
+import { semesterLabel } from "@/lib/semester";
+import { getOfficeCase } from "@/server/cases/office-cases";
+import { getCaseDocuments, latestChecks } from "@/server/documents/queries";
+import type { DocCheckOutput } from "@/providers/ai";
+import type { Finding } from "@/server/documents/service";
+
+const TABS = ["overview", "checklist", "documents", "chat", "forms", "payments"] as const;
+type Tab = (typeof TABS)[number];
+const TEMPLATE_KEYS = ["blurry", "missingPages", "apostille", "translation", "nameMismatch", "wrongDocument"] as const;
+const EXTRACTED_FIELDS = ["fullNameLatin", "fullNameNative", "dateOfBirth", "issueDate", "expiryDate", "issuingCountry", "documentLanguage", "hasApostille", "isTranslation", "documentNumberPresent", "confidence"] as const;
+
+export default async function CaseViewPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ tab?: string; doc?: string }>;
+}) {
+  const { locale, id } = await params;
+  const sp = await searchParams;
+  setRequestLocale(locale);
+  const user = await requireUser();
+  const c = await getOfficeCase(user, id);
+  if (!c) notFound();
+  const t = await getTranslations("cases");
+  const ts = await getTranslations("stages");
+  const format = await getFormatter();
+  const tab: Tab = (TABS as readonly string[]).includes(sp.tab ?? "") ? (sp.tab as Tab) : "documents";
+  const target = c.targetProgram ? `${tr(c.targetProgram.name, locale)} · ${c.targetProgram.university.name}` : c.targetErasmusPartner?.hostUniversityName;
+
+  return (
+    <>
+      <Button asChild variant="ghost" size="sm" className="mb-2 -ml-2 w-fit">
+        <Link href="/office/cases"><ArrowLeft />{t("back")}</Link>
+      </Button>
+      <PageHeader
+        title={c.student.name || c.student.email}
+        description={
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Badge variant="grey">{t("trackLabel", { track: c.track })}</Badge>
+            <span>{ts(c.stage)}</span>
+            <span aria-hidden>·</span>
+            <span>{target ?? "—"}</span>
+            <span aria-hidden>·</span>
+            <span>{semesterLabel(c.targetSemester, locale)}</span>
+          </span>
+        }
+      />
+      <nav aria-label={t("tabsLabel")} className="mb-6 flex gap-1 overflow-x-auto rounded-md bg-muted p-1">
+        {TABS.map((k) => (
+          <Link
+            key={k}
+            href={`/office/cases/${c.id}?tab=${k}`}
+            aria-current={tab === k ? "page" : undefined}
+            className={cn("whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium", tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+          >
+            {t(`tabs.${k}`)}
+          </Link>
+        ))}
+      </nav>
+
+      {tab === "overview" && <Overview c={c} locale={locale} />}
+      {tab === "checklist" && <ChecklistTab caseId={c.id} locale={locale} />}
+      {tab === "documents" && <DocumentsTab c={c} selected={sp.doc} canReview={can(user, "document:review", c)} />}
+      {tab === "chat" && <SectionPlaceholder title={t("tabs.chat")} milestone="M4" />}
+      {tab === "forms" && <SectionPlaceholder title={t("tabs.forms")} milestone="M5" />}
+      {tab === "payments" && <SectionPlaceholder title={t("tabs.payments")} milestone="M6" />}
+    </>
+  );
+
+  async function Overview({ c, locale }: { c: NonNullable<Awaited<ReturnType<typeof getOfficeCase>>>; locale: string }) {
+    const tp = await getTranslations("profile");
+    const p = c.student.profile;
+    const rows: [string, React.ReactNode][] = [
+      [t("overview.email"), c.student.email],
+      [t("overview.language"), c.student.locale.toUpperCase()],
+      [tp("fields.citizenship"), p?.citizenship ?? "—"],
+      [tp("fields.protectionStatus"), p?.protectionStatus ?? "—"],
+      [tp("fields.passportName"), p?.passportName ?? "—"],
+      [tp("fields.dateOfBirth"), p?.dateOfBirth ? format.dateTime(p.dateOfBirth, { dateStyle: "medium", timeZone: "UTC" }) : "—"],
+      [tp("fields.educationLevel"), p?.educationLevel ?? "—"],
+      [t("overview.package"), c.package ? `${tr(c.package.name, locale)} (${c.package.tier})` : "—"],
+      [t("overview.agent"), c.assignedAgent?.name ?? t("unassigned")],
+      [t("overview.handlerMode"), c.handlerMode],
+    ];
+    return (
+      <Card>
+        <CardContent className="p-4 sm:p-6">
+          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex flex-col">
+                <dt className="text-xs text-muted-foreground">{k}</dt>
+                <dd className="text-sm">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </CardContent>
+      </Card>
+    );
+  }
+}
+
+async function ChecklistTab({ caseId, locale }: { caseId: string; locale: string }) {
+  const t = await getTranslations("checklist");
+  const format = await getFormatter();
+  const items = await db.checklistItem.findMany({ where: { caseId, deletedAt: null }, orderBy: [{ order: "asc" }, { createdAt: "asc" }] });
+  return (
+    <Card>
+      <ul className="divide-y">
+        {items.map((i) => (
+          <li key={i.id} className={cn("flex flex-wrap items-center justify-between gap-2 p-3 text-sm", i.status === "NOT_APPLICABLE" && "opacity-60")} data-rule={i.ruleKey}>
+            <span>
+              <span className="font-medium">{tr(i.title, locale)}</span>
+              <span className="ml-2 text-xs text-muted-foreground">{t(`category.${i.category}`)}{i.ruleKey ? ` · ${i.ruleKey}` : ""}</span>
+            </span>
+            <span className="flex items-center gap-2">
+              {i.dueAt && <span className="text-xs text-muted-foreground">{format.dateTime(i.dueAt, { dateStyle: "medium" })}</span>}
+              <StatusChip status={i.status} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+async function DocumentsTab({
+  c,
+  selected,
+  canReview,
+}: {
+  c: NonNullable<Awaited<ReturnType<typeof getOfficeCase>>>;
+  selected?: string;
+  canReview: boolean;
+}) {
+  const t = await getTranslations("cases.documents");
+  const td = await getTranslations("documents");
+  const format = await getFormatter();
+  const docs = await getCaseDocuments(c.id);
+  const order = { AI_FLAGGED: 0, IN_HUMAN_REVIEW: 1, AI_CHECKING: 2, UPLOADED: 2, RETURNED: 3, APPROVED: 4 } as const;
+  docs.sort((a, b) => order[a.status] - order[b.status]);
+  const doc = docs.find((d) => d.id === selected) ?? docs[0];
+  const checking = docs.some((d) => d.status === "AI_CHECKING" || d.status === "UPLOADED");
+  const studentT = await getTranslations({ locale: c.student.locale, namespace: "documents.templates" });
+  const templates = TEMPLATE_KEYS.map((k) => ({ key: k, label: (td as unknown as (k: string) => string)(`templateLabels.${k}`), text: studentT(k) }));
+
+  if (!docs.length) {
+    return (
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <EmptyState icon={FileText} title={t("empty")} />
+        <Card><CardContent className="p-4"><Uploader types={["PASSPORT", "DIPLOMA", "SCHOOL_CERTIFICATE", "OTHER"]} caseId={c.id} /></CardContent></Card>
+      </div>
+    );
+  }
+  const { ai, human, aiFindings } = latestChecks(doc!);
+  const extracted = ai?.extracted as DocCheckOutput | null;
+  const version = doc!.currentVersion;
+
+  return (
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)_22rem]">
+      <AutoRefresh active={checking} signature={docsSignature(docs)} caseId={c.id} />
+      <Card className="h-fit">
+        <ul className="divide-y" data-testid="office-doc-list">
+          {docs.map((d) => (
+            <li key={d.id}>
+              <Link
+                href={`/office/cases/${c.id}?tab=documents&doc=${d.id}`}
+                aria-current={d.id === doc!.id ? "true" : undefined}
+                className={cn("flex flex-col items-start gap-1 p-3 text-sm hover:bg-muted/50", d.id === doc!.id && "bg-muted")}
+                data-type={d.type}
+              >
+                <span className="font-medium">{td(`types.${d.type}`)}</span>
+                <StatusChip status={d.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <div className="flex min-w-0 flex-col gap-3">
+        {version ? (
+          <>
+            <DocumentPreview versionId={version.id} mimeType={version.mimeType} title={td(`types.${doc!.type}`)} />
+            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+              <span>{version.fileName}</span>
+              <span>{format.dateTime(version.createdAt, { dateStyle: "medium", timeStyle: "short" })}</span>
+              <a href={`/api/documents/${version.id}/view?download=1`} className="inline-flex items-center gap-1 text-primary hover:underline"><Download className="size-3" />{td("detail.download")}</a>
+              <span>{t("viewsAudited")}</span>
+            </div>
+          </>
+        ) : null}
+      </div>
+
+      <div className="flex flex-col gap-4" data-testid="doc-review" data-doc-type={doc!.type} data-status={doc!.status}>
+        <Card>
+          <CardHeader><CardTitle className="flex items-center justify-between gap-2 text-base">{t("aiCheck")}<StatusChip status={doc!.status} /></CardTitle></CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            {ai ? (
+              <>
+                <FindingsList findings={aiFindings} emptyText={td("detail.noProblems")} />
+                <p className="text-xs text-muted-foreground">{t("aiResult", { result: ai.result })}</p>
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">{td("detail.checking")}</p>
+            )}
+          </CardContent>
+        </Card>
+        {extracted && (
+          <Card>
+            <CardHeader><CardTitle className="text-base">{t("extracted")}</CardTitle></CardHeader>
+            <CardContent>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm" data-testid="extracted">
+                {EXTRACTED_FIELDS.map((f) => {
+                  const v = extracted[f];
+                  if (v === null || v === undefined) return null;
+                  return (
+                    <div key={f} className="contents">
+                      <dt className="text-muted-foreground">{t(`fields.${f}`)}</dt>
+                      <dd className="break-words">{typeof v === "boolean" ? (v ? "✓" : "✗") : String(v)}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </CardContent>
+          </Card>
+        )}
+        {human && (
+          <Card>
+            <CardContent className="p-4 text-sm">
+              <p className="font-medium">{human.result === "PASS" ? t("approvedBy", { name: human.reviewer?.name ?? "—" }) : t("returnedBy", { name: human.reviewer?.name ?? "—" })}</p>
+              {(human.findings as Finding[]).map((f, i) => <p key={i} className="mt-1 whitespace-pre-line">{f.message}</p>)}
+            </CardContent>
+          </Card>
+        )}
+        {canReview && ["AI_FLAGGED", "IN_HUMAN_REVIEW"].includes(doc!.status) && (
+          <Card>
+            <CardHeader><CardTitle className="text-base">{t("decision")}</CardTitle></CardHeader>
+            <CardContent><ReviewPanel key={doc!.id} documentId={doc!.id} templates={templates} studentLocale={c.student.locale} /></CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}

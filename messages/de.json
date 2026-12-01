@@ -161,7 +161,9 @@
     "ruleChanged": "Eine Regel, die Ihren Fall betrifft, hat sich geändert. Ihre Checkliste wurde aktualisiert.",
     "newStudentMessage": "Neue Chat-Nachricht von {name}.",
     "caseAssigned": "Ihnen wurde ein Fall zugewiesen.",
-    "rulesDueReview": "{count} Regeln sind zur Prüfung fällig."
+    "rulesDueReview": "{count} Regeln sind zur Prüfung fällig.",
+    "deletionScheduled": "Ihr Konto wird am {date} gelöscht. Sie können das im Profil abbrechen.",
+    "deletionCancelled": "Die Kontolöschung wurde abgebrochen."
   },
   "status": {
     "TODO": "Offen",
@@ -280,7 +282,27 @@
     "changePassword": "Passwort ändern",
     "passwordChanged": "Passwort geändert.",
     "wrongPassword": "Das aktuelle Passwort ist falsch.",
-    "passwordTooShort": "Das neue Passwort braucht mindestens 10 Zeichen."
+    "passwordTooShort": "Das neue Passwort braucht mindestens 10 Zeichen.",
+    "passportName": "Name wie im Reisepass (lateinische Buchstaben)",
+    "passportNameHint": "Nachname zuerst, genau wie gedruckt. So erkennen wir Namensunterschiede zwischen Ihren Dokumenten.",
+    "data": {
+      "exportTitle": "Meine Daten exportieren",
+      "exportBody": "Eine ZIP-Datei mit Profil, Fall, Checkliste, Prüfergebnissen und allen hochgeladenen Dateien.",
+      "exportButton": "ZIP herunterladen",
+      "deleteTitle": "Konto löschen",
+      "deleteBody": "Konto und Dokumente werden 7 Tage nach Ihrer Bestätigung gelöscht. Bis dahin können Sie das abbrechen.",
+      "deleteButton": "Konto löschen",
+      "confirmTitle": "Konto wirklich löschen?",
+      "confirmBody": "Geben Sie zur Bestätigung Ihr Passwort ein. Die Löschung erfolgt in 7 Tagen; laden Sie Ihre Daten vorher herunter, falls nötig.",
+      "password": "Passwort",
+      "keep": "Konto behalten",
+      "confirmButton": "In 7 Tagen löschen",
+      "wrongPassword": "Das Passwort ist falsch.",
+      "requested": "Ihr Konto wird in 7 Tagen gelöscht.",
+      "scheduled": "Ihr Konto wird am {date} gelöscht.",
+      "cancel": "Löschung abbrechen",
+      "cancelled": "Löschung abgebrochen. Ihr Konto bleibt bestehen."
+    }
   },
   "checklist": {
     "title": "Checkliste",
@@ -395,6 +417,197 @@
         "gte": "≥",
         "lte": "≤",
         "exists": "ist gesetzt"
+      }
+    }
+  },
+  "documents": {
+    "types": {
+      "PASSPORT": "Reisepass",
+      "SCHOOL_CERTIFICATE": "Schulabschlusszeugnis",
+      "SCHOOL_TRANSCRIPT": "Notenübersicht (Schule)",
+      "DIPLOMA": "Hochschuldiplom",
+      "DIPLOMA_SUPPLEMENT": "Diploma Supplement",
+      "APOSTILLE": "Apostille",
+      "CERTIFIED_TRANSLATION": "Beglaubigte Übersetzung",
+      "CRIMINAL_RECORD": "Strafregisterauszug",
+      "BIRTH_CERTIFICATE": "Geburtsurkunde",
+      "NAME_CHANGE": "Nachweis der Namensänderung",
+      "LANGUAGE_CERT": "Sprachzertifikat",
+      "CV": "Lebenslauf",
+      "MOTIVATION_LETTER": "Motivationsschreiben",
+      "LEARNING_AGREEMENT": "Learning Agreement",
+      "PROOF_OF_FUNDS": "Finanzierungsnachweis",
+      "INSURANCE": "Krankenversicherung",
+      "ACCOMMODATION": "Wohnnachweis",
+      "DISPLACED_ID": "Ausweis für Vertriebene (blaue Karte)",
+      "OTHER": "Anderes Dokument"
+    },
+    "title": "Dokumente",
+    "subtitle": "Laden Sie hier Ihre Dokumente hoch. Jede Datei wird automatisch geprüft und dann von einer Person kontrolliert.",
+    "noCase": "Sie haben noch keinen aktiven Fall.",
+    "missingTitle": "Noch benötigt ({count})",
+    "due": "Fällig am {date}",
+    "uploadThis": "Hochladen",
+    "yourDocuments": "Ihre Dokumente",
+    "empty": "Noch keine Dokumente",
+    "emptyBody": "Beginnen Sie mit Ihrem Reisepass. Nutzen Sie das Upload-Feld auf dieser Seite.",
+    "upload": {
+      "title": "Dokument hochladen",
+      "hint": "PDF, JPG, PNG oder HEIC, bis 20 MB. Am besten ein klarer Scan aller Seiten.",
+      "type": "Dokumenttyp",
+      "pickType": "Dokumenttyp wählen",
+      "drop": "Datei hierher ziehen",
+      "limits": "PDF, JPG, PNG, HEIC · max. 20 MB",
+      "choose": "Datei auswählen",
+      "camera": "Foto aufnehmen",
+      "uploading": "Wird hochgeladen… {pct}%",
+      "done": "Hochgeladen. Die automatische Prüfung läuft."
+    },
+    "errors": {
+      "tooLarge": "Die Datei ist größer als 20 MB.",
+      "badFormat": "Nur PDF-, JPG-, PNG- und HEIC-Dateien sind erlaubt.",
+      "rateLimited": "Zu viele Uploads. Bitte warten Sie eine Minute.",
+      "forbidden": "Sie können in diesen Fall nichts hochladen.",
+      "infected": "Die Datei wurde von der Sicherheitsprüfung blockiert.",
+      "network": "Verbindung unterbrochen. Bitte erneut versuchen.",
+      "unknown": "Upload fehlgeschlagen. Bitte erneut versuchen."
+    },
+    "detail": {
+      "back": "Alle Dokumente",
+      "download": "Herunterladen",
+      "checkTitle": "Prüfergebnis",
+      "checking": "Dokument wird geprüft…",
+      "noProblems": "Die automatische Prüfung hat keine Probleme gefunden. Eine Person bestätigt das.",
+      "approvedBy": "Von Ihrer Betreuung freigegeben",
+      "returnedBy": "Von Ihrer Betreuung zurückgegeben",
+      "disclaimer": "Diese Prüfung ist eine Orientierung, keine Rechtsberatung. Die Universität entscheidet.",
+      "replace": "Neue Version hochladen",
+      "history": "Versionsverlauf",
+      "version": "Version {n}",
+      "open": "Öffnen",
+      "delete": "Dokument löschen",
+      "deleteTitle": "Dieses Dokument löschen?",
+      "deleteBody": "Das Dokument und seine Versionen werden aus Ihrer Liste entfernt. Sie können es später erneut hochladen.",
+      "cancel": "Abbrechen",
+      "deleted": "Dokument gelöscht.",
+      "deleteFailed": "Dieses Dokument kann nicht gelöscht werden."
+    },
+    "findings": {
+      "UNREADABLE": "Die Datei ist schwer lesbar. Bitte laden Sie einen schärferen Scan oder ein Foto der ganzen Seite hoch.",
+      "WRONG_TYPE": "Das sieht nach einem anderen Dokument aus ({detected}). Bitte prüfen Sie den gewählten Typ.",
+      "NAME_MISMATCH": "Der Name auf diesem Dokument ({name}) weicht vom Namen im Pass ab ({reference}). Eventuell brauchen Sie einen Nachweis der Namensänderung.",
+      "TRANSLITERATION_VARIANT": "Der Name ist anders geschrieben ({name} statt {reference}). Das ist oft in Ordnung; Ihre Betreuung prüft es.",
+      "DATE_MISMATCH": "Das Geburtsdatum auf dem Dokument ({found}) stimmt nicht mit Ihrem Profil überein ({expected}).",
+      "PASSPORT_EXPIRES": "Ihr Pass läuft am {date} ab, vor dem Ende des ersten Semesters. Planen Sie die Verlängerung vor dem Antrag auf den Aufenthaltstitel.",
+      "LOW_CONFIDENCE": "Die automatische Prüfung war sich nicht ganz sicher. Eine Person sieht es sich an.",
+      "AI_UNAVAILABLE": "Die automatische Prüfung ist gerade nicht verfügbar. Eine Person prüft das Dokument.",
+      "PERSON_ONLY": "Zum Schutz Ihrer Daten werden Ausweisdokumente nur von einer Person geprüft.",
+      "NOT_READ_AUTOMATICALLY": "Die automatische Prüfung konnte die Datei nicht lesen. Eine Person prüft sie."
+    },
+    "review": {
+      "comment": "Kommentar an die Person ({lang})",
+      "commentPlaceholder": "Pflicht bei Rückgabe. Schreiben Sie, was zu korrigieren ist.",
+      "templates": "Kommentarvorlagen",
+      "approve": "Freigeben",
+      "return": "Zurückgeben",
+      "noteRequired": "Fügen Sie einen Kommentar hinzu, damit klar ist, was zu korrigieren ist.",
+      "approved": "Dokument freigegeben.",
+      "returned": "Dokument zurückgegeben.",
+      "errors": {
+        "notReviewable": "Dieses Dokument wurde bereits geprüft.",
+        "noteRequired": "Fügen Sie einen Kommentar hinzu, damit klar ist, was zu korrigieren ist.",
+        "unknown": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+      }
+    },
+    "templateLabels": {
+      "blurry": "Unscharf",
+      "missingPages": "Seiten fehlen",
+      "apostille": "Apostille fehlt",
+      "translation": "Übersetzung fehlt",
+      "nameMismatch": "Name weicht ab",
+      "wrongDocument": "Falsches Dokument"
+    },
+    "templates": {
+      "blurry": "Der Scan ist nicht scharf genug. Bitte laden Sie einen klaren Scan jeder Seite hoch (keine schrägen Fotos).",
+      "missingPages": "Es fehlen Seiten. Bitte laden Sie alle Seiten in einem PDF hoch, auch die Rückseite.",
+      "apostille": "Für dieses Dokument wird eine Apostille benötigt. Bitte laden Sie es zusammen mit der Apostille hoch.",
+      "translation": "Bitte ergänzen Sie eine beglaubigte Übersetzung ins Deutsche oder Englische.",
+      "nameMismatch": "Der Name weicht vom Pass ab. Bitte laden Sie einen Nachweis der Namensänderung (z. B. Heiratsurkunde) mit Apostille und Übersetzung hoch.",
+      "wrongDocument": "Das ist nicht das benötigte Dokument. Bitte prüfen Sie den Checklistenpunkt und laden Sie das richtige hoch."
+    }
+  },
+  "stages": {
+    "DOCUMENTS": "Dokumente",
+    "APPLIED": "Beworben",
+    "ADMITTED": "Zugelassen",
+    "PERMIT": "Aufenthaltstitel",
+    "ARRIVED": "Angekommen",
+    "NOMINATED": "Nominiert",
+    "ACCEPTED": "Von Gastuni angenommen",
+    "LEARNING_AGREEMENT": "Learning Agreement",
+    "DEPARTED": "Abgereist",
+    "CLOSED": "Abgeschlossen"
+  },
+  "cases": {
+    "title": "Fallliste",
+    "subtitle": "Ihre Fälle. Pro Fall sehen Sie, wie viele Dokumente auf Prüfung warten.",
+    "filters": {
+      "all": "Alle",
+      "needsReview": "Dokumente zu prüfen",
+      "trackA": "Track A",
+      "trackB": "Track B"
+    },
+    "empty": "Keine passenden Fälle.",
+    "cols": {
+      "student": "Person",
+      "track": "Track",
+      "target": "Ziel",
+      "stage": "Phase",
+      "toReview": "Zu prüfen",
+      "agent": "Betreuung",
+      "updated": "Aktualisiert"
+    },
+    "exception": "Ausnahme",
+    "unassigned": "Nicht zugewiesen",
+    "back": "Fallliste",
+    "trackLabel": "Track {track}",
+    "tabsLabel": "Fallbereiche",
+    "tabs": {
+      "overview": "Überblick",
+      "checklist": "Checkliste",
+      "documents": "Dokumente",
+      "chat": "Chat",
+      "forms": "Formulare",
+      "payments": "Zahlungen"
+    },
+    "overview": {
+      "email": "E-Mail",
+      "language": "Sprache",
+      "package": "Paket",
+      "agent": "Betreuung",
+      "handlerMode": "Chat-Modus"
+    },
+    "documents": {
+      "empty": "Noch keine Dokumente hochgeladen.",
+      "viewsAudited": "Ansichten werden protokolliert.",
+      "aiCheck": "Automatische Prüfung",
+      "aiResult": "KI-Ergebnis: {result}",
+      "extracted": "Aus dem Dokument gelesen",
+      "approvedBy": "Freigegeben von {name}",
+      "returnedBy": "Zurückgegeben von {name}",
+      "decision": "Entscheidung",
+      "fields": {
+        "fullNameLatin": "Name (lateinisch)",
+        "fullNameNative": "Name (kyrillisch)",
+        "dateOfBirth": "Geburtsdatum",
+        "issueDate": "Ausgestellt",
+        "expiryDate": "Gültig bis",
+        "issuingCountry": "Land",
+        "documentLanguage": "Sprache",
+        "hasApostille": "Apostille",
+        "isTranslation": "Übersetzung",
+        "documentNumberPresent": "Nummer vorhanden (nicht gespeichert)",
+        "confidence": "Sicherheit"
       }
     }
   }

@@ -19,7 +19,7 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "pnpm start",
+        command: "AI_PROVIDER=mock DISABLE_RATE_LIMIT=1 pnpm start",
         url: "http://localhost:3000/en",
         reuseExistingServer: true,
         timeout: 120_000,

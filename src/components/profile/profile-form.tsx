@@ -64,7 +64,7 @@ export function ProfileForm({
   const err = (k: keyof ProfileInput) => (errors[k] ? t("fieldError") : undefined);
 
   const STEPS: { key: string; fields: (keyof ProfileInput)[] }[] = [
-    { key: "stepAbout", fields: ["citizenship", "dateOfBirth", "protectionStatus", "currentCountry"] },
+    { key: "stepAbout", fields: ["citizenship", "passportName", "dateOfBirth", "protectionStatus", "currentCountry"] },
     { key: "stepEducation", fields: track === "B" ? ["educationLevel", "yearsOfUniversityStudy", "homeUniversityId", "programAtHome", "ectsCompleted"] : ["educationLevel", "yearsOfUniversityStudy"] },
     { key: "stepLanguages", fields: ["germanLevel", "englishLevel", "budgetMonthlyEur"] },
     { key: "stepTarget", fields: track === "A" ? ["targetProgramId", "targetSemester"] : ["targetErasmusPartnerId", "targetSemester"] },
@@ -111,6 +111,9 @@ export function ProfileForm({
         </div>
         {errors.citizenship && <p className="text-xs text-destructive">{t("fieldError")}</p>}
       </fieldset>
+      <FormField id="passportName" label={t("passportName")} hint={t("passportNameHint")} error={err("passportName")} className="sm:col-span-2">
+        <Input autoComplete="off" spellCheck={false} placeholder="IVANOVA OLGA" className="uppercase" {...register("passportName")} />
+      </FormField>
       <FormField id="dateOfBirth" label={t("dateOfBirth")} error={err("dateOfBirth")}>
         <Input type="date" {...register("dateOfBirth")} />
       </FormField>

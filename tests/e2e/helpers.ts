@@ -11,5 +11,7 @@ export async function signIn(page: Page, email: string, locale = "en") {
 }
 
 export async function signOut(page: Page) {
+  // Leave the app first so no in-flight request can re-set the session cookie after we clear it.
+  await page.goto("about:blank");
   await page.context().clearCookies();
 }

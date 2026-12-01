@@ -11,6 +11,11 @@ const optionalInt = (min: number, max: number) =>
 export const profileSchema = z.object({
   citizenship: z.enum(["RU", "UA"]),
   dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** Name exactly as in the passport (Latin letters, surname first). Used to cross-check documents. */
+  passportName: z.preprocess(
+    (v) => (typeof v === "string" ? v.trim().toUpperCase() || undefined : v ?? undefined),
+    z.string().max(120).regex(/^[A-Z' -]+$/).optional(),
+  ),
   protectionStatus: z.enum(["NONE", "UA_DISPLACED_BLUE_CARD", "OTHER"]),
   currentCountry: z.enum(COUNTRIES),
   educationLevel: z.enum(EDUCATION_LEVELS),

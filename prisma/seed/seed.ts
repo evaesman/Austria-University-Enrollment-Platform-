@@ -1,6 +1,7 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { hash } from "@node-rs/argon2";
 import { seedRules } from "./rules";
+import { seedDocuments } from "./documents";
 import { universities, programs, programWindows, erasmusPartners, packages, configValues, CHECKED_AT } from "./catalogue";
 
 const db = new PrismaClient();
@@ -185,6 +186,7 @@ async function main() {
 
   const ctx: SeedCtx = { db, uni, prog, partner, pkg, staff: { admin, rulesOwner, senior, anna, max }, students: seeded, passwordHash };
   await seedRules(ctx);
+  await seedDocuments(ctx);
 
   console.log("\nSeed complete. Logins (password for all: %s)\n", DEMO_PASSWORD);
   console.table([
