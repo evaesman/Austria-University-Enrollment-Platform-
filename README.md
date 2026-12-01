@@ -1,0 +1,38 @@
+# Study Austria: enrollment platform (MVP)
+
+Guidance and document preparation for (A) degree applicants from Russia and Ukraine to Austrian public universities and (B) Erasmus+ students at Austrian universities. Guidance only: students submit and sign everything themselves.
+
+> Work in progress. Built milestone by milestone, see [PLAN.md](PLAN.md). The full README (architecture, provider switching, pre-launch checklist) is completed in M9.
+
+## Quick start
+
+```bash
+cp .env.example .env            # then set AUTH_SECRET (openssl rand -base64 32)
+docker compose up -d            # postgres 16, minio, mailpit
+pnpm install
+pnpm db:migrate && pnpm db:seed # prints the seed logins
+pnpm dev                        # http://localhost:3000
+```
+
+Mailpit (all local email): http://localhost:8025
+
+## Seed logins (password `Demo1234!demo`)
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@demo.local |
+| Rules owner | rules@demo.local |
+| Senior agent | senior@demo.local |
+| Agent | agent.anna@demo.local, agent.max@demo.local |
+| Student, RU bachelor's | ivan.ru.bachelor@demo.local |
+| Student, RU master's | olga.ru.master@demo.local |
+| Student, UA displaced bachelor's | oksana.ua.displaced@demo.local |
+| Student, Erasmus at Uni Wien | lena.erasmus@demo.local |
+
+## Scripts
+
+`pnpm dev` · `pnpm db:migrate` · `pnpm db:seed` · `pnpm test` · `pnpm test:e2e` · `pnpm jobs:dev` · `pnpm lint` · `pnpm typecheck`
+
+## Hosting
+
+Designed for EU-region hosting (database, storage, email). The only data leaving the EU is calls to the AI provider, listed on the privacy page.
