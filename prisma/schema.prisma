@@ -929,6 +929,8 @@ model HumanStepLog {
   actorId      String
   action       String
   humanSeconds Int
+  /// Set when the person acted on an AI output; that step is already counted in AiStepLog.
+  aiStepLogId  String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

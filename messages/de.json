@@ -146,7 +146,47 @@
     "greeting": "Hallo, {name}",
     "trackA": "Studium in Österreich",
     "trackB": "Erasmus-Semester",
-    "noCase": "Sie haben noch keinen aktiven Fall."
+    "noCase": "Sie haben noch keinen aktiven Fall.",
+    "stepper": "Ihr Fortschritt",
+    "seeAll": "Alle",
+    "next": {
+      "title": "Nächster Schritt",
+      "blocked": "Etwas wurde zurückgegeben. Bitte lesen Sie den Kommentar und korrigieren Sie es.",
+      "due": "Erledigen bis {date}",
+      "noDate": "Kein festes Datum",
+      "allDone": "Im Moment ist nichts zu tun. Wir melden uns, sobald es einen nächsten Schritt gibt.",
+      "none": "Ihre Checkliste ist noch nicht fertig. Vervollständigen Sie Ihr Profil, um sie zu erhalten.",
+      "progress": "{done} von {total} Schritten erledigt",
+      "openChecklist": "Checkliste öffnen",
+      "actions": {
+        "upload": "Hochladen",
+        "form": "Formular ausfüllen",
+        "pay": "Bezahlen",
+        "book": "So buchen Sie",
+        "open": "Öffnen"
+      },
+      "overdue": "Das war am {date} fällig. Bitte erledigen Sie es so bald wie möglich oder fragen Sie Ihren Agenten."
+    },
+    "deadlines": {
+      "title": "Fristen",
+      "none": "Keine anstehenden Fristen.",
+      "buffer": "Am besten bis {date} erledigen ({days} Tage vor der Frist).",
+      "inBuffer": "Die Frist ist nah. Bitte erledigen Sie das bald."
+    },
+    "documents": {
+      "title": "Dokumente",
+      "approved": "freigegeben",
+      "inReview": "in Prüfung",
+      "returned": "zurückgegeben",
+      "missing": "noch hochzuladen"
+    },
+    "shortlist": {
+      "title": "Merkliste",
+      "open": "Orientierung öffnen",
+      "empty": "Sie haben noch keine Programme gespeichert.",
+      "target": "Ihr Ziel",
+      "more": "und {count} weitere"
+    }
   },
   "notify": {
     "docApproved": "Ihr Dokument „{doc}“ wurde freigegeben.",
@@ -173,7 +213,9 @@
     "telegramBadCode": "Dieser Link ist abgelaufen oder wurde schon verwendet. Erstellen Sie im Profil einen neuen.",
     "telegramHelp": "Zum Verbinden öffnen Sie Ihr Profil auf der Website und tippen auf „Telegram verbinden“.",
     "paymentReceived": "Zahlung erhalten. Die Rechnung finden Sie unter Paket & Zahlungen.",
-    "refundIssued": "Eine Rückerstattung wurde veranlasst. Die Gutschrift finden Sie unter Paket & Zahlungen."
+    "refundIssued": "Eine Rückerstattung wurde veranlasst. Die Gutschrift finden Sie unter Paket & Zahlungen.",
+    "casesAssigned": "{count, plural, one {# Fall wurde} other {# Fälle wurden}} Ihnen zugewiesen.",
+    "caseException": "Ein Agent hat einen Fall als Ausnahme markiert."
   },
   "status": {
     "TODO": "Offen",
@@ -578,7 +620,7 @@
   },
   "cases": {
     "title": "Fallliste",
-    "subtitle": "Ihre Fälle. Pro Fall sehen Sie, wie viele Dokumente auf Prüfung warten.",
+    "subtitle": "Ihnen zugewiesene Fälle. Niedrigster Risikowert zuerst: die wenigsten Tage bis zur nächsten Frist.",
     "filters": {
       "all": "Alle",
       "needsReview": "Dokumente zu prüfen",
@@ -593,7 +635,12 @@
       "stage": "Phase",
       "toReview": "Zu prüfen",
       "agent": "Betreuung",
-      "updated": "Aktualisiert"
+      "updated": "Aktualisiert",
+      "deadline": "Nächste Frist",
+      "risk": "Risiko",
+      "aiFlags": "KI-Hinweise",
+      "unread": "Ungelesen",
+      "mode": "Chat-Modus"
     },
     "exception": "Ausnahme",
     "unassigned": "Nicht zugewiesen",
@@ -644,6 +691,49 @@
       "save": "Phase ändern",
       "saved": "Phase geändert.",
       "failed": "Phase konnte nicht geändert werden."
+    },
+    "subtitleAll": "Alle Fälle. Niedrigster Risikowert zuerst: die wenigsten Tage bis zur nächsten Frist.",
+    "escalated": "Chat an Mensch übergeben",
+    "queue": {
+      "search": "Suche",
+      "searchPlaceholder": "Name oder E-Mail",
+      "track": "Track",
+      "stage": "Phase",
+      "mode": "Chat-Modus",
+      "agent": "Agent",
+      "all": "Alle",
+      "allAgents": "Alle Agenten",
+      "me": "Ich",
+      "sort": "Sortieren nach",
+      "sorts": {
+        "risk": "Risikowert",
+        "deadline": "Nächste Frist",
+        "updated": "Letzte Änderung",
+        "student": "Name"
+      },
+      "needsReview": "Dokumente zu prüfen",
+      "exceptionsOnly": "Ausnahmen",
+      "views": "Gespeicherte Ansichten:",
+      "noViews": "noch keine",
+      "deleteView": "Ansicht {name} löschen",
+      "saveView": "Ansicht speichern",
+      "saveHint": "Wählen Sie zuerst einen Filter",
+      "viewName": "Name der Ansicht",
+      "viewActive": "Gespeicherte Ansicht „{name}“ wird angezeigt.",
+      "editFilters": "Filter ändern",
+      "save": "Speichern",
+      "selected": "{count, plural, =0 {Keine Fälle ausgewählt} one {# Fall ausgewählt} other {# Fälle ausgewählt}}",
+      "assignTo": "Zuweisen an …",
+      "unassign": "Niemand (Zuweisung entfernen)",
+      "assign": "Zuweisen",
+      "assigned": "{count, plural, =0 {Nichts geändert} one {# Fall neu zugewiesen} other {# Fälle neu zugewiesen}}",
+      "selectAll": "Alle Fälle auswählen",
+      "selectCase": "{name} auswählen",
+      "riskHelp": "Tage bis zur nächsten Frist minus offene blockierende Checklistenpunkte. Je niedriger, desto dringender.",
+      "errors": {
+        "tooMany": "Sie können bis zu 20 Ansichten speichern. Löschen Sie zuerst eine.",
+        "unknown": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+      }
     }
   },
   "chat": {
@@ -1178,5 +1268,242 @@
       }
     },
     "noGuarantee": "Keine Garantie für Zulassung, Visum oder Erasmus-Platz."
+  },
+  "exceptions": {
+    "title": "Ausnahmefälle",
+    "subtitle": "Als Ausnahme markierte Fälle und Chats, die auf einen Menschen warten. Älteste zuerst.",
+    "empty": "Keine Ausnahmen. Alles läuft im normalen Ablauf.",
+    "cols": {
+      "kind": "Art",
+      "reason": "Grund",
+      "owner": "Zuständig",
+      "age": "Wartet seit",
+      "actions": "Aktionen"
+    },
+    "kinds": {
+      "EXCEPTION": "Ausnahme",
+      "ESCALATION": "Chat-Übergabe"
+    },
+    "chatReason": "Chat: {reason}",
+    "escalationReasons": {
+      "student_request": "die Person hat nach einem Menschen gefragt",
+      "ai": "die KI hat übergeben",
+      "needs_human": "die KI meinte, ein Mensch soll antworten",
+      "low_confidence": "die KI war nicht sicher genug",
+      "post_check": "die KI-Antwort hat die Faktenprüfung nicht bestanden",
+      "ai_unavailable": "die KI war nicht verfügbar",
+      "api_error": "die KI war nicht verfügbar",
+      "refusalAppeal": "heikles Thema: Ablehnung oder Einspruch",
+      "legalStatus": "heikles Thema: Aufenthaltsstatus",
+      "criminalRecord": "heikles Thema: Vorstrafen",
+      "sanctions": "heikles Thema: Sanktionen",
+      "banking": "heikles Thema: Bankgeschäfte"
+    },
+    "openChat": "Chat öffnen",
+    "banner": "Ausnahme seit {date}",
+    "mark": {
+      "button": "Als Ausnahme markieren",
+      "title": "Diesen Fall als Ausnahme markieren",
+      "description": "Der Fall kommt in die Ausnahme-Warteschlange für Senior-Agenten. Beschreiben Sie, was ungewöhnlich ist.",
+      "reason": "Grund",
+      "submit": "Als Ausnahme markieren",
+      "done": "Der Fall ist jetzt in der Ausnahme-Warteschlange.",
+      "reasonRequired": "Bitte geben Sie einen Grund an.",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    },
+    "close": {
+      "resolve": "Erledigt",
+      "returnToFlow": "Zurück in den normalen Ablauf",
+      "resolveTitle": "Ausnahme abschließen",
+      "resolveDescription": "Der Fall verlässt die Ausnahme-Warteschlange. Ihre Notiz bleibt im Fallverlauf.",
+      "returnTitle": "Zurück in den normalen Ablauf",
+      "returnDescription": "Der Fall verlässt die Ausnahme-Warteschlange, und ein übergebener Chat geht zurück an den KI-Assistenten.",
+      "note": "Was wurde getan",
+      "submit": "Bestätigen",
+      "done": "Erledigt. Der Fall hat die Ausnahme-Warteschlange verlassen.",
+      "noteRequired": "Bitte schreiben Sie eine kurze Notiz.",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Eigene Zahlen der Plattform. Keine personenbezogenen Daten.",
+    "from": "Von",
+    "to": "Bis",
+    "track": "Track",
+    "allTracks": "Alle Tracks",
+    "trackA": "Track A (Studium)",
+    "trackB": "Track B (Erasmus)",
+    "apply": "Anwenden",
+    "csv": "CSV exportieren",
+    "empty": "Keine Daten in diesem Zeitraum.",
+    "devSample": "[DEV SAMPLE] Diese Datenbank enthält erzeugten Beispielverlauf, damit die Diagramme etwas zeigen. Das ist keine echte Nutzung. Eine Produktionsdatenbank enthält ihn nicht.",
+    "otherReason": "Sonstiges (eigener Kommentar)",
+    "table": {
+      "show": "Als Tabelle anzeigen",
+      "week": "Woche",
+      "value": "Wert",
+      "detail": "Details"
+    },
+    "aiShare": {
+      "title": "KI-Anteil an Fallschritten",
+      "help": "Unverändert übernommene KI-Schritte geteilt durch alle abgeschlossenen Fallschritte, pro Woche.",
+      "total": "{accepted} von {total} Schritten im Zeitraum",
+      "point": "{accepted} von {total} Schritten",
+      "target": "Ziel {pct}"
+    },
+    "funnel": {
+      "title": "Funnel",
+      "trackNote": "Besucher und Quiz zählen über alle Tracks: Sie kommen vor der Wahl des Tracks.",
+      "conversion": "{pct} der vorigen Stufe",
+      "steps": {
+        "visitors": "Besucher",
+        "quiz": "Quiz abgeschlossen",
+        "signup": "Registriert",
+        "part1": "Teil 1 bezahlt",
+        "submitted": "Bewerbung eingereicht",
+        "admitted": "Zugelassen oder nominiert"
+      }
+    },
+    "humanMinutes": {
+      "title": "Personalminuten pro Fall",
+      "help": "Zeit der Agenten für Prüfungen und Antworten, geteilt durch die Fälle, an denen sie in der Woche gearbeitet haben.",
+      "value": "{minutes} Min.",
+      "point": "{minutes} Min. für {cases} Fälle"
+    },
+    "returnReasons": {
+      "title": "Häufigste Gründe für Dokumentrückgaben"
+    },
+    "stageTime": {
+      "title": "Zeit pro Phase",
+      "help": "Durchschnittliche Tage in einer Phase, für Phasen, die in diesem Zeitraum verlassen wurden.",
+      "days": "{days} Tage",
+      "n": "{n} Fälle"
+    },
+    "revenue": {
+      "title": "Umsatz pro Track",
+      "detail": "{gross} bezahlt in {count} Zahlungen, {refunds} erstattet"
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "subtitle": "Benutzer, Pakete, Feature-Flags, Verfügbarkeit der Agenten und Konfiguration. Jede Änderung wird protokolliert.",
+    "tabsLabel": "Admin-Bereiche",
+    "tabs": {
+      "users": "Benutzer und Rollen",
+      "packages": "Pakete und Preise",
+      "flags": "Feature-Flags",
+      "agents": "Verfügbarkeit der Agenten",
+      "config": "Konfiguration"
+    },
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "errors": {
+      "self": "Ihr eigenes Konto können Sie hier nicht ändern.",
+      "role": "Diese Rolle ist nicht erlaubt.",
+      "notStaff": "Hier lassen sich nur Mitarbeiterkonten ändern.",
+      "exists": "Ein Konto mit dieser E-Mail-Adresse gibt es bereits.",
+      "price": "Bitte einen gültigen Preis eingeben.",
+      "percent": "Teil 1 muss zwischen 0 und 100 % liegen.",
+      "number": "Bitte eine Zahl eingeben.",
+      "boolean": "Bitte true oder false wählen.",
+      "empty": "Der Wert darf nicht leer sein.",
+      "url": "Die Quelle muss ein https://-Link sein.",
+      "hours": "Bitte Arbeitszeiten prüfen: Beginn vor Ende, mindestens ein Tag.",
+      "slot": "Bitte Tag und Uhrzeiten prüfen. Höchstens 48 Termine auf einmal, nur in der Zukunft.",
+      "booked": "Dieser Termin ist gebucht. Bitte zuerst die Buchung stornieren.",
+      "notAgent": "Diese Person ist kein Agent.",
+      "notFound": "Nicht gefunden. Bitte Seite neu laden.",
+      "invalid": "Bitte das Formular prüfen.",
+      "unknown": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    },
+    "users": {
+      "staff": "Mitarbeitende ({count})",
+      "students": "Studierende ({count})",
+      "studentsHelp": "Studierende verwalten ihre Konten selbst. Ihre Daten sind über den Fall sichtbar.",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "language": "Sprache",
+      "cases": "Fälle",
+      "lastSeen": "Zuletzt aktiv",
+      "joined": "Registriert",
+      "status": "Status",
+      "actions": "Aktionen",
+      "active": "Aktiv",
+      "inactive": "Deaktiviert",
+      "invited": "Eingeladen",
+      "deleted": "Gelöscht",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "invite": "Mitarbeitende einladen",
+      "inviteTitle": "Mitarbeiterin oder Mitarbeiter einladen",
+      "inviteHelp": "Die Person erhält eine E-Mail mit einem Link, um ein Passwort festzulegen. Der Link ist 7 Tage gültig.",
+      "sendInvite": "Einladung senden",
+      "invitedToast": "Einladung an {email} gesendet."
+    },
+    "packages": {
+      "help": "Neue Preise gelten für ab jetzt erstellte Bestellungen. Wer schon eine Bestellung hat, behält seinen Preis.",
+      "trackA": "Track A: Studium",
+      "trackB": "Track B: Erasmus+",
+      "current": "Aktuell {price}, Teil 1 {pct} %, {orders} Bestellungen",
+      "price": "Preis (€)",
+      "part1": "Teil 1 (%)",
+      "active": "Im Verkauf",
+      "inactive": "Nicht im Verkauf"
+    },
+    "flags": {
+      "on": "{key} ist an.",
+      "off": "{key} ist aus.",
+      "descriptions": {
+        "chat_ai_autoreply": "Globale Übersteuerung: Der Chat jedes Falls läuft im KI-Modus (autonom).",
+        "ai_doc_check": "Die KI prüft hochgeladene Dokumente, bevor ein Mensch sie prüft.",
+        "telegram": "Studierende können Telegram für Benachrichtigungen verbinden.",
+        "analytics_cookies": "Die Einwilligung zu Analyse-Cookies im Cookie-Banner anzeigen."
+      }
+    },
+    "agents": {
+      "help": "Die Arbeitszeiten werden im Chat angezeigt. Gesprächstermine können Studierende und Besucher buchen (Wiener Zeit).",
+      "slotSummary": "{total} kommende Gesprächstermine, {free} frei",
+      "days": "Arbeitstage",
+      "dayNames": {
+        "1": "Mo",
+        "2": "Di",
+        "3": "Mi",
+        "4": "Do",
+        "5": "Fr",
+        "6": "Sa",
+        "7": "So"
+      },
+      "start": "Von",
+      "end": "Bis",
+      "replyMins": "Übliche Antwortzeit (Min.)",
+      "languages": "Sprachen",
+      "slots": "Gesprächstermine",
+      "day": "Tag",
+      "from": "Von",
+      "to": "Bis",
+      "length": "Dauer",
+      "minutes": "{n} Min.",
+      "addSlots": "Termine hinzufügen",
+      "slotsAdded": "{count, plural, =0 {Keine neuen Termine (sie existieren schon)} one {# Termin hinzugefügt} other {# Termine hinzugefügt}}",
+      "noSlots": "Keine kommenden Termine.",
+      "showSlots": "{count} Termine anzeigen",
+      "booked": "gebucht",
+      "deleteSlot": "Termin {time} löschen"
+    },
+    "config": {
+      "help": "Werte für Checklisten, den Finanzierungsrechner und Kosten. Jeder braucht eine Quelle und ein Prüfdatum. Markieren Sie „Muss geprüft werden“, wenn Quellen sich widersprechen.",
+      "value": "Wert",
+      "source": "Quelle",
+      "validFrom": "Gültig ab",
+      "note": "Notiz",
+      "verify": "Muss geprüft werden",
+      "verifyBadge": "PRÜFEN",
+      "markChecked": "Heute als geprüft markieren",
+      "checked": "Heute als geprüft markiert.",
+      "lastChecked": "Geprüft am {date}",
+      "openSource": "Quelle"
+    }
   }
 }

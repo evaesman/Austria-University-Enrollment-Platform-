@@ -18,7 +18,7 @@ import { can } from "@/lib/permissions";
 import { db } from "@/lib/db";
 import { cn, formatEur, tr } from "@/lib/utils";
 import { semesterLabel } from "@/lib/semester";
-import { getOfficeCase } from "@/server/cases/office-cases";
+import { getOfficeCase, listAssignableAgents } from "@/server/cases/office-cases";
 import { getCaseDocuments, latestChecks } from "@/server/documents/queries";
 import type { DocCheckOutput } from "@/providers/ai";
 import type { Finding } from "@/server/documents/service";
@@ -36,6 +36,7 @@ import { RequestReply } from "@/components/requests/request-reply";
 import { getTicket } from "@/server/requests/service";
 import type { RequestType } from "@prisma/client";
 import { StageControl } from "@/components/cases/stage-control";
+import { AssignCase, CloseException, MarkException } from "@/components/cases/exception-controls";
 import { TRACK_STAGES } from "@/lib/stages";
 import { RefundForm } from "@/components/billing/refund-form";
 import { ensureOrder } from "@/server/payments/service";
@@ -121,10 +122,23 @@ export default async function CaseViewPage({
       [t("overview.agent"), c.assignedAgent?.name ?? t("unassigned")],
       [t("overview.handlerMode"), c.handlerMode],
     ];
+    const te = await getTranslations("exceptions");
+    const agents = can(user, "case:assign") ? await listAssignableAgents() : null;
     return (
       <Card>
         <CardContent className="flex flex-col gap-6 p-4 sm:p-6">
-          {canStage && <StageControl caseId={c.id} stage={c.stage} stages={TRACK_STAGES[c.track]} />}
+          {c.isException && (
+            <div className="flex flex-col gap-2 rounded-md border border-status-red/30 bg-status-red-bg p-3" data-testid="exception-banner">
+              <p className="text-sm font-medium text-status-red">{te("banner", { date: format.dateTime(c.exceptionAt ?? c.updatedAt, { dateStyle: "medium" }) })}</p>
+              <p className="text-sm">{c.exceptionReason}</p>
+              {can(user, "exceptions:read") && <CloseException caseId={c.id} canReturn={c.handlerMode !== "HUMAN"} />}
+            </div>
+          )}
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+            {canStage && <StageControl caseId={c.id} stage={c.stage} stages={TRACK_STAGES[c.track]} />}
+            {agents && <AssignCase caseId={c.id} current={c.assignedAgentId} agents={agents.map((a) => ({ value: a.id, label: a.name }))} />}
+            {!c.isException && can(user, "case:exception", c) && <MarkException caseId={c.id} />}
+          </div>
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {rows.map(([k, v]) => (
               <div key={k} className="flex flex-col">

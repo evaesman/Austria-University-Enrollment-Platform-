@@ -24,6 +24,10 @@ Mailpit (all local email): http://localhost:8025
 
 **Payments (M6).** Packages are paid in two parts: Part 1 at the start, Part 2 when the case reaches Admitted (Track A) or Nominated (Track B). With `STRIPE_SECRET_KEY` (test mode) and `STRIPE_WEBHOOK_SECRET` set, students pay with Stripe Checkout and `/api/webhooks/stripe` confirms the payment (locally: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`). Without a key a mock provider marks payments as paid instantly (shown as "test mode"). Every payment gets an Austrian-style invoice PDF; refunds get a credit note. Company data on invoices are placeholders in `src/lib/company.ts` (or `COMPANY_*` env vars). Upgrades pay the price difference. Refunds are recorded by a senior agent on the case's Payments tab.
 
+**Office (M8).** The case queue sorts by risk score (days to the next deadline minus open blocking items), with filters in the URL, saved views and bulk assign for senior agents. Agents mark a case as an exception with a reason; senior agents resolve it or return it to the normal flow on `/office/exceptions`, which also lists chats waiting for a person. `/office/analytics` (admins) shows the funnel, the weekly AI share against the 80% target, human minutes per case, return reasons, time per stage and revenue per track, with a CSV export. `/office/admin` covers staff (invite, roles, deactivate), package prices, feature flags, agent hours and call slots, and the configuration values with their sources. All admin changes are audited (DECISIONS D-046 to D-054).
+
+Seed analytics: 12 weeks of generated history labelled `[DEV SAMPLE]`, so the charts have data in development; the analytics page says so while it exists.
+
 > **Before launch:** payment methods for students from Russia need a legal check (sanctions). The app has no workaround for this and must not get one.
 
 **Jobs.** `/api/cron/{reminders,rules-review,retention}` with `Authorization: Bearer $CRON_SECRET`. Locally run `pnpm jobs:dev` next to `pnpm dev`.

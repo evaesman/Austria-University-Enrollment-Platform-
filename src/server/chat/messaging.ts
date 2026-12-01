@@ -50,12 +50,14 @@ export async function sendStaffMessage(
   if (!body && !attachments.length) throw new Error("Empty message");
 
   let aiMeta: Prisma.InputJsonValue | undefined;
+  let usedAiLog: string | null = null;
   if (input.draftId && !input.internal) {
     const draft = await db.aiDraft.findFirst({ where: { id: input.draftId, conversationId: conv.id, status: "PENDING" } });
     if (draft) {
       const asIs = draft.body.trim() === body;
       await db.aiDraft.update({ where: { id: draft.id }, data: { status: asIs ? "SENT" : "EDITED" } });
       if (draft.aiStepLogId) {
+        usedAiLog = draft.aiStepLogId;
         await db.aiStepLog.update({ where: { id: draft.aiStepLogId }, data: { outcome: asIs ? "ACCEPTED_AS_IS" : "EDITED_BY_HUMAN", humanSeconds: input.humanSeconds } });
       }
       const meta = draft.aiMeta as { sources?: unknown };
@@ -66,7 +68,7 @@ export async function sendStaffMessage(
   if (!input.internal) {
     // A reply answers every pending draft for the earlier questions.
     await discardPendingDrafts(conv.id);
-    await db.humanStepLog.create({ data: { caseId: conv.caseId, actorId: user.id, action: "chat.reply", humanSeconds: input.humanSeconds ?? 0 } });
+    await db.humanStepLog.create({ data: { caseId: conv.caseId, actorId: user.id, action: "chat.reply", humanSeconds: input.humanSeconds ?? 0, aiStepLogId: usedAiLog } });
     await trackEvent("chat_message_sent", { userId: user.id, caseId: conv.caseId, track: conv.case.track, props: { sender: "AGENT", fromDraft: !!aiMeta } });
     const student = await db.user.findUnique({ where: { id: conv.case.studentId }, select: { lastSeenAt: true } });
     if (!isOnline(student?.lastSeenAt, STUDENT_ONLINE_MS)) {

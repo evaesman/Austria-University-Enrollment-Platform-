@@ -146,7 +146,47 @@
     "greeting": "Hello, {name}",
     "trackA": "Degree in Austria",
     "trackB": "Erasmus semester",
-    "noCase": "You don't have an active case yet."
+    "noCase": "You don't have an active case yet.",
+    "stepper": "Your progress",
+    "seeAll": "See all",
+    "next": {
+      "title": "Next step",
+      "blocked": "Something was returned. Please check the comment and fix it.",
+      "due": "Finish by {date}",
+      "noDate": "No fixed date",
+      "allDone": "Nothing to do right now. We'll let you know when there's a next step.",
+      "none": "Your checklist isn't ready yet. Complete your profile to get it.",
+      "progress": "{done} of {total} steps done",
+      "openChecklist": "Open checklist",
+      "actions": {
+        "upload": "Upload",
+        "form": "Fill in form",
+        "pay": "Pay",
+        "book": "See how to book",
+        "open": "Open"
+      },
+      "overdue": "This was due on {date}. Please do it as soon as you can, or ask your agent."
+    },
+    "deadlines": {
+      "title": "Deadlines",
+      "none": "No upcoming deadlines.",
+      "buffer": "Aim to finish by {date} ({days} days before the deadline).",
+      "inBuffer": "The deadline is close. Please finish this soon."
+    },
+    "documents": {
+      "title": "Documents",
+      "approved": "approved",
+      "inReview": "being checked",
+      "returned": "returned",
+      "missing": "still to upload"
+    },
+    "shortlist": {
+      "title": "Shortlist",
+      "open": "Open orientation",
+      "empty": "You haven't saved any programs yet.",
+      "target": "Your target",
+      "more": "and {count} more"
+    }
   },
   "notify": {
     "docApproved": "Your document \"{doc}\" was approved.",
@@ -173,7 +213,9 @@
     "telegramBadCode": "This link has expired or was already used. Create a new one in your profile.",
     "telegramHelp": "To connect, open your profile on the website and press \"Connect Telegram\".",
     "paymentReceived": "Payment received. Your invoice is in Package & payments.",
-    "refundIssued": "A refund was issued. The credit note is in Package & payments."
+    "refundIssued": "A refund was issued. The credit note is in Package & payments.",
+    "casesAssigned": "{count, plural, one {# case was} other {# cases were}} assigned to you.",
+    "caseException": "An agent marked a case as an exception."
   },
   "status": {
     "TODO": "Not started",
@@ -578,7 +620,7 @@
   },
   "cases": {
     "title": "Case queue",
-    "subtitle": "Your cases. Documents waiting for review are counted per case.",
+    "subtitle": "Cases assigned to you. Lowest risk score first: fewest days left before the next deadline.",
     "filters": {
       "all": "All",
       "needsReview": "Documents to review",
@@ -593,7 +635,12 @@
       "stage": "Stage",
       "toReview": "To review",
       "agent": "Agent",
-      "updated": "Updated"
+      "updated": "Updated",
+      "deadline": "Next deadline",
+      "risk": "Risk",
+      "aiFlags": "AI flags",
+      "unread": "Unread",
+      "mode": "Chat mode"
     },
     "exception": "Exception",
     "unassigned": "Unassigned",
@@ -644,6 +691,49 @@
       "save": "Change stage",
       "saved": "Stage changed.",
       "failed": "Couldn't change the stage."
+    },
+    "subtitleAll": "All cases. Lowest risk score first: fewest days left before the next deadline.",
+    "escalated": "Chat escalated",
+    "queue": {
+      "search": "Search",
+      "searchPlaceholder": "Name or email",
+      "track": "Track",
+      "stage": "Stage",
+      "mode": "Chat mode",
+      "agent": "Agent",
+      "all": "All",
+      "allAgents": "All agents",
+      "me": "Me",
+      "sort": "Sort by",
+      "sorts": {
+        "risk": "Risk score",
+        "deadline": "Next deadline",
+        "updated": "Last update",
+        "student": "Student name"
+      },
+      "needsReview": "Documents to review",
+      "exceptionsOnly": "Exceptions",
+      "views": "Saved views:",
+      "noViews": "none yet",
+      "deleteView": "Delete view {name}",
+      "saveView": "Save view",
+      "saveHint": "Choose a filter first",
+      "viewName": "Name of the view",
+      "viewActive": "Showing saved view \"{name}\".",
+      "editFilters": "Change the filters",
+      "save": "Save",
+      "selected": "{count, plural, =0 {No cases selected} one {# case selected} other {# cases selected}}",
+      "assignTo": "Assign to…",
+      "unassign": "Nobody (unassign)",
+      "assign": "Assign",
+      "assigned": "{count, plural, =0 {Nothing changed} one {# case reassigned} other {# cases reassigned}}",
+      "selectAll": "Select all cases",
+      "selectCase": "Select {name}",
+      "riskHelp": "Days to the nearest deadline minus open blocking checklist items. Lower is more urgent.",
+      "errors": {
+        "tooMany": "You can keep up to 20 views. Delete one first.",
+        "unknown": "That didn't work. Please try again."
+      }
     }
   },
   "chat": {
@@ -1178,5 +1268,242 @@
       }
     },
     "noGuarantee": "No guarantee of admission, a visa or an Erasmus place."
+  },
+  "exceptions": {
+    "title": "Exception cases",
+    "subtitle": "Cases marked as exceptions and chats waiting for a person. Oldest first.",
+    "empty": "No exceptions. Everything runs in the normal flow.",
+    "cols": {
+      "kind": "Type",
+      "reason": "Reason",
+      "owner": "Owner",
+      "age": "Waiting since",
+      "actions": "Actions"
+    },
+    "kinds": {
+      "EXCEPTION": "Exception",
+      "ESCALATION": "Chat escalation"
+    },
+    "chatReason": "Chat: {reason}",
+    "escalationReasons": {
+      "student_request": "the student asked for a person",
+      "ai": "the AI handed over",
+      "needs_human": "the AI said a person should answer",
+      "low_confidence": "the AI wasn't sure enough",
+      "post_check": "the AI reply failed the fact check",
+      "ai_unavailable": "the AI wasn't available",
+      "api_error": "the AI wasn't available",
+      "refusalAppeal": "sensitive topic: refusal or appeal",
+      "legalStatus": "sensitive topic: legal status",
+      "criminalRecord": "sensitive topic: criminal record",
+      "sanctions": "sensitive topic: sanctions",
+      "banking": "sensitive topic: banking"
+    },
+    "openChat": "Open chat",
+    "banner": "Exception since {date}",
+    "mark": {
+      "button": "Mark as exception",
+      "title": "Mark this case as an exception",
+      "description": "The case goes to the exception queue for a senior agent. Say what makes it unusual.",
+      "reason": "Reason",
+      "submit": "Mark as exception",
+      "done": "The case is now in the exception queue.",
+      "reasonRequired": "Please give a reason.",
+      "failed": "That didn't work. Please try again."
+    },
+    "close": {
+      "resolve": "Resolve",
+      "returnToFlow": "Return to normal flow",
+      "resolveTitle": "Resolve the exception",
+      "resolveDescription": "The case leaves the exception queue. Your note is kept in the case history.",
+      "returnTitle": "Return to the normal flow",
+      "returnDescription": "The case leaves the exception queue and an escalated chat goes back to the AI assistant.",
+      "note": "What was done",
+      "submit": "Confirm",
+      "done": "Done. The case left the exception queue.",
+      "noteRequired": "Please add a short note.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "First-party figures from the platform. No personal data.",
+    "from": "From",
+    "to": "To",
+    "track": "Track",
+    "allTracks": "All tracks",
+    "trackA": "Track A (degree)",
+    "trackB": "Track B (Erasmus)",
+    "apply": "Apply",
+    "csv": "Export CSV",
+    "empty": "No data in this period.",
+    "devSample": "[DEV SAMPLE] This database contains generated sample history so the charts have something to show. It is not real usage. A production database has none.",
+    "otherReason": "Other (own comment)",
+    "table": {
+      "show": "Show as table",
+      "week": "Week",
+      "value": "Value",
+      "detail": "Detail"
+    },
+    "aiShare": {
+      "title": "AI share of case steps",
+      "help": "AI steps accepted as is, divided by all completed case steps, per week.",
+      "total": "{accepted} of {total} steps in this period",
+      "point": "{accepted} of {total} steps",
+      "target": "Target {pct}"
+    },
+    "funnel": {
+      "title": "Funnel",
+      "trackNote": "Visitors and quiz count all tracks: they come before a track is chosen.",
+      "conversion": "{pct} of previous",
+      "steps": {
+        "visitors": "Visitors",
+        "quiz": "Finished the quiz",
+        "signup": "Signed up",
+        "part1": "Paid Part 1",
+        "submitted": "Application submitted",
+        "admitted": "Admitted or nominated"
+      }
+    },
+    "humanMinutes": {
+      "title": "Human minutes per case",
+      "help": "Time agents spent on review and replies, divided by the cases they worked on that week.",
+      "value": "{minutes} min",
+      "point": "{minutes} min on {cases} cases"
+    },
+    "returnReasons": {
+      "title": "Top document return reasons"
+    },
+    "stageTime": {
+      "title": "Time per stage",
+      "help": "Average days a case spent in a stage, for stages left in this period.",
+      "days": "{days} days",
+      "n": "{n} cases"
+    },
+    "revenue": {
+      "title": "Revenue per track",
+      "detail": "{gross} paid in {count} payments, {refunds} refunded"
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "subtitle": "Users, packages, feature flags, agent availability and configuration. Every change is logged.",
+    "tabsLabel": "Admin sections",
+    "tabs": {
+      "users": "Users and roles",
+      "packages": "Packages and prices",
+      "flags": "Feature flags",
+      "agents": "Agent availability",
+      "config": "Configuration"
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "errors": {
+      "self": "You can't change your own account here.",
+      "role": "That role isn't allowed.",
+      "notStaff": "Only staff accounts can be changed here.",
+      "exists": "An account with this email already exists.",
+      "price": "Enter a valid price.",
+      "percent": "Part 1 must be between 0 and 100%.",
+      "number": "Enter a number.",
+      "boolean": "Choose true or false.",
+      "empty": "The value can't be empty.",
+      "url": "The source must be an https:// link.",
+      "hours": "Check the working hours: start before end, at least one day.",
+      "slot": "Check the day and times. At most 48 slots at once, in the future.",
+      "booked": "This slot is booked. Cancel the booking first.",
+      "notAgent": "This person isn't an agent.",
+      "notFound": "Not found. Reload the page.",
+      "invalid": "Please check the form.",
+      "unknown": "That didn't work. Please try again."
+    },
+    "users": {
+      "staff": "Staff ({count})",
+      "students": "Students ({count})",
+      "studentsHelp": "Students manage their own accounts. Their data is visible through their case.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "language": "Language",
+      "cases": "Cases",
+      "lastSeen": "Last seen",
+      "joined": "Joined",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "invited": "Invited",
+      "deleted": "Deleted",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "invite": "Invite staff",
+      "inviteTitle": "Invite a staff member",
+      "inviteHelp": "They get an email with a link to choose a password. The link is valid for 7 days.",
+      "sendInvite": "Send invitation",
+      "invitedToast": "Invitation sent to {email}."
+    },
+    "packages": {
+      "help": "New prices apply to orders created from now on. Students who already have an order keep their price.",
+      "trackA": "Track A: degree",
+      "trackB": "Track B: Erasmus+",
+      "current": "Now {price}, Part 1 {pct}%, {orders} orders",
+      "price": "Price (€)",
+      "part1": "Part 1 (%)",
+      "active": "On sale",
+      "inactive": "Not on sale"
+    },
+    "flags": {
+      "on": "{key} is on.",
+      "off": "{key} is off.",
+      "descriptions": {
+        "chat_ai_autoreply": "Global override: every case's chat runs in AI (autonomous) mode.",
+        "ai_doc_check": "AI checks uploaded documents before a person reviews them.",
+        "telegram": "Students can connect Telegram for notifications.",
+        "analytics_cookies": "Show the analytics opt-in in the cookie banner."
+      }
+    },
+    "agents": {
+      "help": "Working hours show in the chat. Call slots are what students and visitors can book (Vienna time).",
+      "slotSummary": "{total} upcoming call slots, {free} free",
+      "days": "Working days",
+      "dayNames": {
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat",
+        "7": "Sun"
+      },
+      "start": "From",
+      "end": "To",
+      "replyMins": "Typical reply (min)",
+      "languages": "Languages",
+      "slots": "Call slots",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "length": "Length",
+      "minutes": "{n} min",
+      "addSlots": "Add slots",
+      "slotsAdded": "{count, plural, =0 {No new slots (they already exist)} one {# slot added} other {# slots added}}",
+      "noSlots": "No upcoming slots.",
+      "showSlots": "Show {count} slots",
+      "booked": "booked",
+      "deleteSlot": "Delete slot {time}"
+    },
+    "config": {
+      "help": "Values used in checklists, the funds calculator and costs. Each needs a source and a check date. Mark \"verify\" when sources disagree.",
+      "value": "Value",
+      "source": "Source",
+      "validFrom": "Valid from",
+      "note": "Note",
+      "verify": "Needs verification",
+      "verifyBadge": "VERIFY",
+      "markChecked": "Mark as checked today",
+      "checked": "Marked as checked today.",
+      "lastChecked": "Checked {date}",
+      "openSource": "Source"
+    }
   }
 }

@@ -192,7 +192,7 @@ export async function reviewForm(user: Actor, formId: string, decision: "APPROVE
   if (ai?.aiStepLogId) {
     await db.aiStepLog.update({ where: { id: ai.aiStepLogId }, data: { outcome: approve ? (edited ? "EDITED_BY_HUMAN" : "ACCEPTED_AS_IS") : "REJECTED", humanSeconds } }).catch(() => null);
   }
-  await db.humanStepLog.create({ data: { caseId: f.caseId, actorId: user.id, action: approve ? "form.approve" : "form.return", humanSeconds } });
+  await db.humanStepLog.create({ data: { caseId: f.caseId, actorId: user.id, action: approve ? "form.approve" : "form.return", humanSeconds, aiStepLogId: ai?.aiStepLogId ?? null } });
   await audit(user, approve ? "form.approve" : "form.return", "FormDraft", f.id, { note });
   if (approve) await trackEvent("form_approved", { userId: user.id, caseId: f.caseId, track: f.case.track, props: { kind: f.kind } });
   const student = await db.user.findUnique({ where: { id: f.case.studentId }, select: { locale: true } });

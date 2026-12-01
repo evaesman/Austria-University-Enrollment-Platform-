@@ -5,5 +5,5 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("app.nav");
-  return <SectionPlaceholder title={t("choice")} milestone="M8" />;
+  return <SectionPlaceholder title={t("choice")} milestone="M7" />;
 }

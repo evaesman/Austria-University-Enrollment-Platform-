@@ -66,7 +66,7 @@ test("chat: AI autonomous mode answers, escalates sensitive questions", async ({
   // 4. Logged in AiStepLog: one answered, one escalated by the guardrail; referrals recorded.
   await expect
     .poll(async () => db.aiStepLog.findMany({ where: { caseId: c.id, step: "CHAT_REPLY" }, orderBy: { createdAt: "asc" }, skip: logsBefore }))
-    .toEqual(expect.arrayContaining([expect.objectContaining({ outcome: null, provider: "mock" }), expect.objectContaining({ outcome: "ESCALATED", provider: "guardrail" })]));
+    .toEqual(expect.arrayContaining([expect.objectContaining({ outcome: "ACCEPTED_AS_IS", provider: "mock" }), expect.objectContaining({ outcome: "ESCALATED", provider: "guardrail" })]));
   expect(await db.referral.count({ where: { caseId: c.id } })).toBeGreaterThanOrEqual(3);
 
   // 5. The conversation is at the top of the inbox, marked as waiting for a person.

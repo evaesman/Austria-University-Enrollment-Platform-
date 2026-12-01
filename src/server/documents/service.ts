@@ -250,12 +250,17 @@ export async function runDocumentCheck(versionId: string) {
 
 // ───────────────────────────── Human review ─────────────────────────────
 
+/** Return reasons = the comment templates in the review panel, plus "other" for free text. */
+export const RETURN_REASONS = ["blurry", "missingPages", "apostille", "translation", "nameMismatch", "wrongDocument", "other"] as const;
+export type ReturnReason = (typeof RETURN_REASONS)[number];
+
 export async function reviewDocument(args: {
   documentId: string;
   decision: "APPROVE" | "RETURN";
   note: string | null;
   actor: Actor;
   humanSeconds?: number;
+  reasons?: ReturnReason[];
 }) {
   const { documentId, decision, note, actor } = args;
   const doc = await db.document.findUniqueOrThrow({
@@ -266,6 +271,7 @@ export async function reviewDocument(args: {
   const versionId = doc.currentVersion.id;
   const aiCheck = doc.currentVersion.checks[0];
   const approve = decision === "APPROVE";
+  const reasons: ReturnReason[] = approve ? [] : args.reasons?.length ? [...new Set(args.reasons)] : ["other"];
 
   await db.$transaction([
     db.documentCheck.create({
@@ -273,7 +279,7 @@ export async function reviewDocument(args: {
         documentVersionId: versionId,
         source: "HUMAN",
         result: approve ? "PASS" : "FAIL",
-        findings: (note ? [{ code: approve ? "APPROVED_NOTE" : "RETURNED", severity: approve ? "INFO" : "FAIL", message: note }] : []) as Prisma.InputJsonValue,
+        findings: (note ? [{ code: approve ? "APPROVED_NOTE" : "RETURNED", severity: approve ? "INFO" : "FAIL", message: note, ...(approve ? {} : { reasons }) }] : []) as Prisma.InputJsonValue,
         reviewerId: actor.id,
       },
     }),
@@ -297,12 +303,12 @@ export async function reviewDocument(args: {
     await db.aiStepLog.update({ where: { id: log.id }, data: { humanSeconds: args.humanSeconds ?? null } });
   }
   if (args.humanSeconds) {
-    await db.humanStepLog.create({ data: { caseId: doc.caseId, actorId: actor.id, action: approve ? "document.approve" : "document.return", humanSeconds: args.humanSeconds } });
+    await db.humanStepLog.create({ data: { caseId: doc.caseId, actorId: actor.id, action: approve ? "document.approve" : "document.return", humanSeconds: args.humanSeconds, aiStepLogId: log?.id ?? null } });
   }
 
   const c = await db.case.findUniqueOrThrow({ where: { id: doc.caseId }, select: { studentId: true, track: true } });
   await audit(actor, approve ? "document.approve" : "document.return", "Document", documentId, { versionId, note });
-  await trackEvent(approve ? "document_approved" : "document_returned", { userId: c.studentId, caseId: doc.caseId, track: c.track, props: { type: doc.type } });
+  await trackEvent(approve ? "document_approved" : "document_returned", { userId: c.studentId, caseId: doc.caseId, track: c.track, props: approve ? { type: doc.type } : { type: doc.type, reasons } });
   await notify(
     c.studentId,
     approve ? "DOC_APPROVED" : "DOC_RETURNED",

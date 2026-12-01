@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { assertCan, can } from "@/lib/permissions";
 import { audit } from "@/lib/audit";
-import { reviewDocument } from "./service";
+import { reviewDocument, RETURN_REASONS } from "./service";
 
 /** Students may remove a document unless it is approved (the history stays for staff). */
 export async function deleteDocumentAction(documentId: string) {
@@ -30,6 +30,8 @@ const reviewSchema = z.object({
   decision: z.enum(["APPROVE", "RETURN"]),
   note: z.string().trim().max(2000).optional(),
   humanSeconds: z.number().int().min(0).max(86_400).optional(),
+  /** Comment templates used for a return (analytics: top return reasons). */
+  reasons: z.array(z.enum(RETURN_REASONS)).max(10).optional(),
 });
 
 export async function reviewDocumentAction(raw: z.input<typeof reviewSchema>) {
@@ -40,7 +42,7 @@ export async function reviewDocumentAction(raw: z.input<typeof reviewSchema>) {
   assertCan(user, "document:review", doc.case);
   if (input.decision === "RETURN" && !input.note) return { ok: false as const, error: "noteRequired" };
   if (!["AI_FLAGGED", "IN_HUMAN_REVIEW", "UPLOADED", "AI_CHECKING"].includes(doc.status)) return { ok: false as const, error: "notReviewable" };
-  await reviewDocument({ documentId: doc.id, decision: input.decision, note: input.note || null, actor: user, humanSeconds: input.humanSeconds });
+  await reviewDocument({ documentId: doc.id, decision: input.decision, note: input.note || null, actor: user, humanSeconds: input.humanSeconds, reasons: input.reasons });
   revalidatePath("/[locale]/office", "layout");
   return { ok: true as const };
 }

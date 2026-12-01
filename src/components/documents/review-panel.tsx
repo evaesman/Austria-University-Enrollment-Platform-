@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { reviewDocumentAction } from "@/server/documents/actions";
+import type { ReturnReason } from "@/server/documents/service";
 
 /** Approve / return with a comment. Comment templates come in the student's language. */
 export function ReviewPanel({ documentId, templates, studentLocale }: { documentId: string; templates: { key: string; label: string; text: string }[]; studentLocale: string }) {
@@ -22,7 +23,9 @@ export function ReviewPanel({ documentId, templates, studentLocale }: { document
     if (decision === "RETURN" && !note.trim()) return toast.error(t("noteRequired"));
     start(async () => {
       const humanSeconds = Math.round((Date.now() - openedAt.current) / 1000);
-      const r = await reviewDocumentAction({ documentId, decision, note: note.trim() || undefined, humanSeconds });
+      // A template counts as a reason when its text is still in the comment.
+      const reasons = templates.filter((tpl) => note.includes(tpl.text.trim())).map((tpl) => tpl.key) as ReturnReason[];
+      const r = await reviewDocumentAction({ documentId, decision, note: note.trim() || undefined, humanSeconds, reasons });
       if (r.ok) {
         toast.success(decision === "APPROVE" ? t("approved") : t("returned"));
         setNote("");

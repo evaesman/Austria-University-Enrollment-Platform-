@@ -34,3 +34,12 @@ export async function sendVerifyEmail(email: string, url: string) {
     ...renderEmail({ subject: s.verifySubject, heading: s.verifyHeading, paragraphs: [s.verifyBody], cta: { label: s.verifyCta, url }, footer: s.footer }),
   });
 }
+
+export async function sendStaffInviteEmail(email: string, url: string) {
+  const l = await localeFor(email);
+  const s = emailStrings[l];
+  await sendEmail({
+    to: email,
+    ...renderEmail({ subject: s.inviteSubject, heading: s.inviteHeading, paragraphs: [s.inviteBody], cta: { label: s.inviteCta, url }, footer: s.footer }),
+  });
+}

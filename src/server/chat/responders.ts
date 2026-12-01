@@ -191,7 +191,8 @@ export const AutonomousResponder: ChatResponder = {
       body: r.out.reply,
       aiMeta: { confidence: r.out.confidence, sources, aiStepLogId: r.log.id } as Prisma.InputJsonValue,
     });
-    await db.aiStepLog.update({ where: { id: r.log.id }, data: { meta: { ...(await logMeta(r.log.id)), autoSent: true, sentMessageId: sent.id } } });
+    // Sent without a person in between: counts as accepted as is for the AI share.
+    await db.aiStepLog.update({ where: { id: r.log.id }, data: { outcome: "ACCEPTED_AS_IS", meta: { ...(await logMeta(r.log.id)), autoSent: true, sentMessageId: sent.id } } });
     return { action: "replied" };
   },
 };
