@@ -38,8 +38,8 @@ export async function storeUpload(args: {
   await getStorage().put(key, file.buffer, file.mime);
 
   // One Document per (case, type); a new upload becomes a new version. Approved documents are replaced by a new version too,
-  // which sends them back through review (the old version stays in the history).
-  const existing = await db.document.findFirst({ where: { caseId, type, deletedAt: null }, orderBy: { createdAt: "asc" } });
+  // which sends them back through review (the old version stays in the history). OTHER files (e.g. sent in the chat) are each their own document.
+  const existing = type === "OTHER" ? null : await db.document.findFirst({ where: { caseId, type, deletedAt: null }, orderBy: { createdAt: "asc" } });
   const result = await db.$transaction(async (tx) => {
     const doc = existing ?? (await tx.document.create({ data: { caseId, type, status: "AI_CHECKING" } }));
     const version = await tx.documentVersion.create({

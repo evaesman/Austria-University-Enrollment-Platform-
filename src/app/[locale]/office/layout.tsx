@@ -4,6 +4,8 @@ import { Shell, type NavItem } from "@/components/app/shell";
 import { LocaleSwitcher } from "@/components/app/locale-switcher";
 import { NotificationBell } from "@/components/app/notification-bell";
 import { UserMenu } from "@/components/app/user-menu";
+import { LiveUpdates } from "@/components/app/live-badges";
+import { officeChatBadge } from "@/server/chat/queries";
 import { getCurrentUser } from "@/lib/session";
 import { canEnterPath, isStaff } from "@/lib/permissions";
 import { fetchNotifications } from "@/server/notifications/actions";
@@ -24,7 +26,7 @@ export default async function OfficeLayout({ children, params }: { children: Rea
 
   const all: NavItem[] = [
     { key: "cases", href: "/office/cases", label: t("cases"), icon: "cases" },
-    { key: "chat", href: "/office/chat", label: t("chat"), icon: "chat" },
+    { key: "chat", href: "/office/chat", label: t("chat"), icon: "chat", badge: canEnterPath(user.role, "/office/chat") ? await officeChatBadge(user) : 0 },
     { key: "exceptions", href: "/office/exceptions", label: t("exceptions"), icon: "exceptions" },
     { key: "rules", href: "/office/rules", label: t("rules"), icon: "rules" },
     { key: "analytics", href: "/office/analytics", label: t("analytics"), icon: "analytics" },
@@ -44,6 +46,7 @@ export default async function OfficeLayout({ children, params }: { children: Rea
           <LocaleSwitcher persist />
           <NotificationBell initial={notifications} />
           <UserMenu name={user.name} roleLabel={tr(user.role)} signOutLabel={tc("signOut")} />
+          <LiveUpdates />
         </>
       }
     >

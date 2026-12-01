@@ -16,13 +16,8 @@ async function upload(page: Page, type: string, file: { name: string; buffer: Bu
 
 const row = (page: Page, type: string) => page.locator(`[data-testid=document-row][data-type=${type}]`);
 async function openDoc(page: Page, type: string) {
-  // TODO(mvp): in e2e runs a client-side navigation is occasionally dropped right after a refresh
-  // (could not reproduce by hand; see TODO.md). Retry the click instead of failing the flow.
-  await page.waitForLoadState("networkidle");
-  await expect(async () => {
-    if (!/\/app\/documents\/[a-z0-9]+$/.test(page.url())) await row(page, type).getByRole("link").click();
-    await expect(page).toHaveURL(/\/app\/documents\/[a-z0-9]+$/, { timeout: 3000 });
-  }).toPass({ timeout: 20_000 });
+  await row(page, type).getByRole("link").click();
+  await expect(page).toHaveURL(/\/app\/documents\/[a-z0-9]+$/);
 }
 
 test("name mismatch: flag → return → name-change certificate → approve", async ({ page }) => {

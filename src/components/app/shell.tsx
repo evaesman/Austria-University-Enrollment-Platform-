@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard, User, Compass, ListChecks, FileText, FileSignature, LifeBuoy, MessageCircle, CreditCard,
   Inbox, AlertTriangle, BookOpen, BarChart3, Settings, MoreHorizontal, GraduationCap, type LucideIcon,
@@ -34,7 +34,7 @@ function BadgeDot({ n, attention }: { n?: number; attention?: boolean }) {
 export function Shell({
   homeHref,
   brand,
-  items,
+  items: itemsInput,
   mobileKeys,
   topRight,
   footerNote,
@@ -52,6 +52,19 @@ export function Shell({
 }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
+  // Live badge counts (from LiveUpdates) override the server-rendered ones until the next render.
+  const [live, setLive] = useState<Record<string, number | boolean>>({});
+  useEffect(() => {
+    const h = (e: Event) => setLive((e as CustomEvent<Record<string, number | boolean>>).detail);
+    window.addEventListener("badges:update", h);
+    return () => window.removeEventListener("badges:update", h);
+  }, []);
+  useEffect(() => setLive({}), [itemsInput]);
+  const items = itemsInput.map((i) => ({
+    ...i,
+    badge: typeof live[i.key] === "number" ? (live[i.key] as number) : i.badge,
+    attention: typeof live[i.key] === "boolean" ? (live[i.key] as boolean) : i.attention,
+  }));
   const primary = mobileKeys.map((k) => items.find((i) => i.key === k)).filter(Boolean) as NavItem[];
   const rest = items.filter((i) => !mobileKeys.includes(i.key));
   const restBadge = rest.reduce((s, i) => s + (i.badge ?? 0), 0);

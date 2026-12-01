@@ -23,6 +23,12 @@ import { getOfficeCase } from "@/server/cases/office-cases";
 import { getCaseDocuments, latestChecks } from "@/server/documents/queries";
 import type { DocCheckOutput } from "@/providers/ai";
 import type { Finding } from "@/server/documents/service";
+import { StaffChat } from "@/components/chat/chat-view";
+import { conversationForCase, convResource, markRead, slaHours } from "@/server/chat/service";
+import { listMessages, pendingDrafts } from "@/server/chat/queries";
+import { conversationState } from "@/server/chat/state";
+import { vaultDocsForCase } from "@/server/chat/vault";
+import type { SessionUser } from "@/lib/session";
 
 const TABS = ["overview", "checklist", "documents", "chat", "forms", "payments"] as const;
 type Tab = (typeof TABS)[number];
@@ -82,7 +88,7 @@ export default async function CaseViewPage({
       {tab === "overview" && <Overview c={c} locale={locale} />}
       {tab === "checklist" && <ChecklistTab caseId={c.id} locale={locale} />}
       {tab === "documents" && <DocumentsTab c={c} selected={sp.doc} canReview={can(user, "document:review", c)} />}
-      {tab === "chat" && <SectionPlaceholder title={t("tabs.chat")} milestone="M4" />}
+      {tab === "chat" && <ChatTab caseId={c.id} studentName={c.student.name} user={user} />}
       {tab === "forms" && <SectionPlaceholder title={t("tabs.forms")} milestone="M5" />}
       {tab === "payments" && <SectionPlaceholder title={t("tabs.payments")} milestone="M6" />}
     </>
@@ -260,5 +266,33 @@ async function DocumentsTab({
         )}
       </div>
     </div>
+  );
+}
+
+async function ChatTab({ caseId, studentName, user }: { caseId: string; studentName: string; user: SessionUser }) {
+  const conv = await conversationForCase(caseId);
+  const [{ messages, hasMore }, state, drafts, vaultDocs, sla] = await Promise.all([
+    listMessages(conv, user),
+    conversationState(conv),
+    pendingDrafts(conv.id),
+    vaultDocsForCase(caseId),
+    slaHours(),
+  ]);
+  if (conv.unreadForAgent > 0) await markRead(user, conv);
+  return (
+    <StaffChat
+      caseId={caseId}
+      studentName={studentName}
+      conversationId={conv.id}
+      initialMessages={messages}
+      initialHasMore={hasMore}
+      initialState={state}
+      initialDrafts={drafts}
+      vaultDocs={vaultDocs}
+      docHref={{ prefix: `/office/cases/${caseId}?tab=documents&doc=` }}
+      slaHours={sla}
+      canInternal={can(user, "chat:internalNote", convResource(conv))}
+      canSetMode={can(user, "case:handlerMode", convResource(conv))}
+    />
   );
 }

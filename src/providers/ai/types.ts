@@ -46,11 +46,46 @@ export class AIUnavailableError extends Error {
   }
 }
 
+// ───────────────────────────── Chat reply (section 7.4) ─────────────────────────────
+
+export const chatReplyOutputSchema = z.object({
+  reply: z.string().describe("The answer to the student, in their language, markdown-lite (bold, lists, links). Empty if needsHuman."),
+  confidence: z.number().describe("0 to 1: how sure you are that the reply is correct and fully supported by the context"),
+  usedSources: z.array(z.string()).describe("ids of the context sources the reply relies on, e.g. rule:A.apostille_school"),
+  needsHuman: z.boolean().describe("true when a person should answer instead (out of scope, sensitive, or not in the context)"),
+  reason: z.string().describe("One short sentence for staff: why this answer, or why a person is needed"),
+});
+export type ChatReplyOutput = z.infer<typeof chatReplyOutputSchema>;
+
+export type ChatSourceKind = "rule" | "checklist" | "deadline" | "document" | "guide" | "case";
+export type ChatSource = { id: string; kind: ChatSourceKind; label: string; checkedAt?: string | null; url?: string | null };
+
+/** Everything the AI may use, built from this student's case only. Dates are YYYY-MM-DD. */
+export type ChatContextData = {
+  locale: string;
+  student: { firstName: string; citizenship: string | null; protectionStatus: string | null; educationLevel: string | null };
+  case: { track: string; stage: string; target: string | null; semester: string; packageTier: string | null; agentName: string | null };
+  checklist: { sourceId: string; title: string; status: string; category: string; dueAt: string | null }[];
+  deadlines: { sourceId: string; title: string; dueAt: string }[];
+  documents: { sourceId: string; type: string; status: string; findings: string[]; reviewNote: string | null }[];
+  rules: { sourceId: string; title: string; checkedAt: string; sourceUrl: string; summary: string }[];
+  guides: { sourceId: string; title: string; summary: string }[];
+  sources: ChatSource[];
+};
+
+export type ChatReplyInput = {
+  locale: string;
+  question: string;
+  history: { role: "student" | "staff" | "ai"; text: string }[];
+  context: ChatContextData;
+};
+
 export interface AIProvider {
   name: "anthropic" | "mock";
   model: string;
   /** True when data leaves our infrastructure (decides what we may send). */
   external: boolean;
   documentCheck(input: DocCheckInput): Promise<AIResult<DocCheckOutput>>;
-  // TODO(mvp): chatReply / intake / prefill land in M4–M5.
+  chatReply(input: ChatReplyInput): Promise<AIResult<ChatReplyOutput>>;
+  // TODO(mvp): intake / prefill land in M5.
 }

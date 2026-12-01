@@ -1,6 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { AIUnavailableError, docCheckOutputSchema, type AIProvider, type DocCheckInput, type DocCheckOutput } from "./types";
+import {
+  AIUnavailableError, chatReplyOutputSchema, docCheckOutputSchema,
+  type AIProvider, type ChatReplyInput, type ChatReplyOutput, type DocCheckInput, type DocCheckOutput,
+} from "./types";
 import { maskDeep, maskIdNumbers } from "./mask";
 
 const LANGUAGE: Record<string, string> = { ru: "Russian", uk: "Ukrainian", en: "English", de: "German" };
@@ -20,6 +23,20 @@ Rules:
 - confidence reflects how clearly you could read the fields.
 
 Document type codes: PASSPORT, SCHOOL_CERTIFICATE, SCHOOL_TRANSCRIPT, DIPLOMA, DIPLOMA_SUPPLEMENT, APOSTILLE, CERTIFIED_TRANSLATION, CRIMINAL_RECORD, BIRTH_CERTIFICATE, NAME_CHANGE, LANGUAGE_CERT, CV, MOTIVATION_LETTER, LEARNING_AGREEMENT, PROOF_OF_FUNDS, INSURANCE, ACCOMMODATION, DISPLACED_ID, OTHER.`;
+
+const CHAT_SYSTEM = `You are the assistant in the case chat of an education consultancy that helps students from Russia and Ukraine apply to Austrian public universities (Track A) and Erasmus+ students (Track B).
+You answer one student about their own application, using ONLY the CONTEXT you are given (their case, open checklist items, documents, deadlines, published rules and guide articles).
+
+Rules:
+- Reply in the student's language (named in the request). Short, friendly, plain words. Markdown-lite only: bold, lists, links.
+- Use only facts in the CONTEXT. Never invent deadlines, amounts, requirements or document rules. If the answer is not in the CONTEXT, set needsHuman=true and leave reply empty.
+- Write any date as DD.MM.YYYY, and only dates that appear in the CONTEXT. Mention money amounts only if they appear in the CONTEXT.
+- Cite what you used: put the ids of the sources in usedSources (e.g. "rule:A.apostille_school", "item:...").
+- This is guidance, not legal advice. Never promise admission, a visa, a residence permit or an Erasmus place.
+- For refusals, appeals, legal status changes, criminal records, sanctions or banking/payment compliance: do not answer the substance. Set needsHuman=true.
+- If the student asks for a person, set needsHuman=true.
+- confidence: how sure you are that the reply is correct and fully supported by the CONTEXT.
+- reason: one short sentence for staff.`;
 
 export class AnthropicAIProvider implements AIProvider {
   name = "anthropic" as const;
@@ -73,6 +90,43 @@ export class AnthropicAIProvider implements AIProvider {
       const parsed = docCheckOutputSchema.safeParse(res.parsed_output);
       if (parsed.success) {
         const data: DocCheckOutput = maskDeep(parsed.data);
+        return { data, usage: { inputTokens, outputTokens }, latencyMs: Date.now() - started, model: res.model };
+      }
+    }
+    throw new AIUnavailableError("Output did not match the schema twice", "invalid_output");
+  }
+
+  async chatReply(input: ChatReplyInput) {
+    const started = Date.now();
+    let inputTokens = 0;
+    let outputTokens = 0;
+    // The context never contains document numbers; mask anyway in case a student typed one.
+    const history = input.history.slice(-10).map((m) => `${m.role.toUpperCase()}: ${maskIdNumbers(m.text)}`).join("\n");
+    const userText = maskIdNumbers(
+      `Student's language: ${LANGUAGE[input.locale] ?? "English"}\n\nCONTEXT (JSON):\n${JSON.stringify(input.context)}\n\nRECENT MESSAGES:\n${history || "(none)"}\n\nQUESTION:\n${input.question}`,
+    );
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      let res;
+      try {
+        res = await this.client.beta.messages.parse({
+          model: this.model,
+          max_tokens: 4000,
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { effort: "low", format: betaZodOutputFormat(chatReplyOutputSchema) },
+          system: [{ type: "text", text: CHAT_SYSTEM, cache_control: { type: "ephemeral" } }],
+          messages: [{ role: "user", content: [{ type: "text", text: userText }] }],
+        });
+      } catch (err) {
+        if (err instanceof Anthropic.APIError) throw new AIUnavailableError(`Anthropic API ${err.status}: ${err.message}`, "api_error");
+        throw new AIUnavailableError(String(err), "api_error");
+      }
+      inputTokens += res.usage.input_tokens + (res.usage.cache_read_input_tokens ?? 0) + (res.usage.cache_creation_input_tokens ?? 0);
+      outputTokens += res.usage.output_tokens;
+      if (res.stop_reason === "refusal") throw new AIUnavailableError("Model declined", "refusal");
+      const parsed = chatReplyOutputSchema.safeParse(res.parsed_output);
+      if (parsed.success) {
+        const data: ChatReplyOutput = { ...parsed.data, reply: maskIdNumbers(parsed.data.reply) };
         return { data, usage: { inputTokens, outputTokens }, latencyMs: Date.now() - started, model: res.model };
       }
     }

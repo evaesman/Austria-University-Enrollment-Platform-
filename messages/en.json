@@ -163,7 +163,8 @@
     "caseAssigned": "A case was assigned to you.",
     "rulesDueReview": "{count} rules are due for review.",
     "deletionScheduled": "Your account will be deleted on {date}. You can cancel this in your profile.",
-    "deletionCancelled": "Account deletion was cancelled."
+    "deletionCancelled": "Account deletion was cancelled.",
+    "chatReply": "{name} replied in your chat."
   },
   "status": {
     "TODO": "Not started",
@@ -609,6 +610,133 @@
         "documentNumberPresent": "Number present (not stored)",
         "confidence": "Confidence"
       }
+    }
+  },
+  "chat": {
+    "title": "Chat with agent",
+    "noCase": "Your chat opens once your case is set up.",
+    "empty": "No messages yet. Ask anything about your application.",
+    "emptyStaff": "No messages in this case yet.",
+    "loadOlder": "Load earlier messages",
+    "assistantName": "AI assistant",
+    "you": "You",
+    "aiBadge": "AI",
+    "internalNote": "Internal note",
+    "openInVault": "Open",
+    "basedOn": "Based on: {label}",
+    "checked": "checked {date}",
+    "sent": "Sent",
+    "read": "Read",
+    "placeholder": "Write a message…",
+    "internalPlaceholder": "Internal note, only staff can see it…",
+    "composerLabel": "Message",
+    "send": "Send",
+    "attach": "Attach a document",
+    "attachFromVault": "From my documents",
+    "uploadNew": "Upload a new file",
+    "removeAttachment": "Remove {name}",
+    "internalToggle": "Internal note (staff only)",
+    "vault": {
+      "title": "Attach from your documents",
+      "empty": "No documents yet.",
+      "attach": "Attach"
+    },
+    "chips": {
+      "nextStep": "What's my next step?",
+      "deadline": "When is my deadline?",
+      "returned": "Why was my document returned?"
+    },
+    "askAbout": "About “{title}”: ",
+    "talkToPerson": "Talk to a person",
+    "escalatedNote": "A team member will reply within {hours} working hours.",
+    "reconnecting": "Reconnecting… new messages may take a few seconds.",
+    "unassigned": "Your case will be assigned within 1 working day. Messages you send now will be read by the first available agent.",
+    "online": "Online",
+    "away": "Away",
+    "languages": "Speaks {list}",
+    "workingHours": "Mon–Fri {from}–{to} (your time)",
+    "typicalReplyHours": "Usually replies within {hours} h",
+    "typicalReplyMins": "Usually replies within {mins} min",
+    "ourTeam": "our team",
+    "modeLabel": {
+      "HUMAN": "You're chatting with <b>{name}</b>.",
+      "AI_ASSISTED": "Replies are drafted with AI and checked by <b>{name}</b>.",
+      "AI_AUTONOMOUS": "You're chatting with our <b>AI assistant</b>. Ask for a person at any time."
+    },
+    "modeName": {
+      "HUMAN": "Human",
+      "AI_ASSISTED": "AI-assisted",
+      "AI_AUTONOMOUS": "AI (autonomous)"
+    },
+    "staffMode": {
+      "HUMAN": "You answer every message.",
+      "AI_ASSISTED": "The AI drafts a reply; you check and send it.",
+      "AI_AUTONOMOUS": "The AI answers and hands over to you when unsure."
+    },
+    "modeSwitch": "Who answers",
+    "flagOverride": "The global AI auto-reply switch is on, so every case uses the AI assistant.",
+    "escalated": "Waiting for a person",
+    "handBack": "Hand back to AI",
+    "draft": {
+      "title": "AI draft (not sent)",
+      "editing": "Editing the AI draft",
+      "confidence": "Confidence {value}%",
+      "needsHuman": "The AI suggests a person answers this",
+      "postCheckFailed": "Contains a date or amount that is not in the case data. Check it before sending.",
+      "noText": "No suggested text.",
+      "sendAsIs": "Send as is",
+      "edit": "Edit and send",
+      "discard": "Discard"
+    },
+    "system": {
+      "escalatedByStudent": "You asked for a person. A team member will reply within {hours} working hours.",
+      "escalatedByAi": "I can't answer this reliably, so I've passed it to a team member. They'll reply within {hours} working hours.",
+      "sensitiveEscalation": "This question needs a person: the assistant can't give legal advice. A team member will reply within {hours} working hours. Meanwhile, these official services can help:",
+      "afterHours": "Our team is offline right now (working hours {start}–{end}, Vienna time). We'll reply within {hours} working hours.",
+      "sensitiveNote": "Sensitive topic ({topic}): no AI draft was made. Consider a referral.",
+      "mode": {
+        "HUMAN": "From now on, a team member answers your messages.",
+        "AI_ASSISTED": "From now on, replies are drafted with AI and checked by a team member.",
+        "AI_AUTONOMOUS": "From now on, our AI assistant answers first. You can ask for a person at any time."
+      }
+    },
+    "referral": {
+      "OEH": "ÖH: Austrian Students' Union advice",
+      "OEAD": "OeAD: Austria's agency for education and internationalisation",
+      "IMMIGRATION_AUTHORITY": "Migration portal of the Austrian government",
+      "UNIVERSITY_ADMISSIONS": "Study choice portal (studienwahl.at)",
+      "OTHER": "Austrian public services portal"
+    },
+    "errors": {
+      "failed": "Couldn't send. Please try again.",
+      "rateLimited": "You're sending messages too fast. Wait a moment.",
+      "forbidden": "You can't do this here.",
+      "empty": "Write a message or attach a file.",
+      "notFound": "This conversation no longer exists.",
+      "tooLarge": "The file is larger than 20 MB.",
+      "upload": "Upload failed. Use a PDF, JPG, PNG or HEIC file."
+    },
+    "inbox": {
+      "title": "Chat inbox",
+      "description": "People who asked for a person and the longest waits come first. Reply target: {hours} working hours.",
+      "empty": "No conversations yet.",
+      "escalated": "Asked for a person",
+      "unread": "{count} new",
+      "systemUpdate": "Status update",
+      "from": {
+        "AGENT": "Team",
+        "AI": "AI"
+      },
+      "waiting": "Waiting {time}",
+      "overdue": "Over SLA: {hours} h",
+      "minutes": "{n} min",
+      "hours": "{n} h"
+    },
+    "card": {
+      "title": "Chat with agent",
+      "with": "Your agent: {name}",
+      "unassigned": "An agent will be assigned within 1 working day.",
+      "open": "Open chat"
     }
   }
 }

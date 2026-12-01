@@ -4,7 +4,7 @@ import { Shell, type NavItem } from "@/components/app/shell";
 import { LocaleSwitcher } from "@/components/app/locale-switcher";
 import { NotificationBell } from "@/components/app/notification-bell";
 import { UserMenu } from "@/components/app/user-menu";
-import { LiveBadges } from "@/components/app/live-badges";
+import { LiveUpdates } from "@/components/app/live-badges";
 import { getCurrentUser } from "@/lib/session";
 import { getStudentBadges, getStudentCase } from "@/server/cases/student-case";
 import { fetchNotifications } from "@/server/notifications/actions";
@@ -51,7 +51,7 @@ export default async function StudentLayout({ children, params }: { children: Re
           <LocaleSwitcher persist />
           <NotificationBell initial={notifications} />
           <UserMenu name={user.name} roleLabel={tr(user.role)} signOutLabel={tc("signOut")} links={[{ href: "/app/profile", label: t("profile") }]} />
-          {c?.conversation && <LiveBadges conversationId={c.conversation.id} />}
+          <LiveUpdates />
         </>
       }
     >

@@ -1,5 +1,6 @@
 import { PDFDocument } from "pdf-lib";
-import type { AIProvider, DocCheckInput, DocCheckOutput } from "./types";
+import type { AIProvider, ChatReplyInput, DocCheckInput, DocCheckOutput } from "./types";
+import { mockChatReply } from "./mock-chat";
 
 /**
  * Deterministic stand-in for the Claude document check, used when ANTHROPIC_API_KEY is not set.
@@ -57,5 +58,10 @@ export class MockAIProvider implements AIProvider {
       data.matchesExpectedType = embedded.detectedType === input.expectedType;
     }
     return { data, usage: { inputTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, model: this.model };
+  }
+
+  async chatReply(input: ChatReplyInput) {
+    const started = Date.now();
+    return { data: mockChatReply(input), usage: { inputTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, model: "mock-chat-v1" };
   }
 }

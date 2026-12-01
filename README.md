@@ -18,6 +18,8 @@ Mailpit (all local email): http://localhost:8025
 
 **AI document check.** Without `ANTHROPIC_API_KEY` a deterministic mock runs: it reads the `[DEV SAMPLE]` PDFs from the seed and tests, and sends anything else to a person. With a key, Claude checks PDFs, JPGs and PNGs; passports and ID cards stay with people unless `AI_SEND_ID_DOCUMENTS=true` (see DECISIONS D-020). e2e tests always use the mock (`AI_PROVIDER=mock`).
 
+**Chat with agent.** Live over Server-Sent Events fed by Postgres `LISTEN/NOTIFY` (no extra services; polling fallback). A senior agent picks who answers per case (Human, AI-assisted drafts, AI autonomous) on the case's Chat tab; the global flag `chat.ai_autoreply` forces AI autonomous everywhere. Without an API key the mock assistant answers "What's my next step?" and "When is my deadline?" from the case and hands everything else to a person. Questions about refusals, appeals, legal status, criminal records, sanctions or banking always go to a person, with links to ÖH, OeAD and the migration portal (DECISIONS D-027 to D-032).
+
 Seed documents: Ivan's passport (waiting for review), Oksana's passport (approved) and her school certificate with a deliberate name mismatch.
 
 ## Seed logins (password `Demo1234!demo`)

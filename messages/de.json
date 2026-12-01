@@ -163,7 +163,8 @@
     "caseAssigned": "Ihnen wurde ein Fall zugewiesen.",
     "rulesDueReview": "{count} Regeln sind zur Prüfung fällig.",
     "deletionScheduled": "Ihr Konto wird am {date} gelöscht. Sie können das im Profil abbrechen.",
-    "deletionCancelled": "Die Kontolöschung wurde abgebrochen."
+    "deletionCancelled": "Die Kontolöschung wurde abgebrochen.",
+    "chatReply": "{name} hat im Chat geantwortet."
   },
   "status": {
     "TODO": "Offen",
@@ -609,6 +610,133 @@
         "documentNumberPresent": "Nummer vorhanden (nicht gespeichert)",
         "confidence": "Sicherheit"
       }
+    }
+  },
+  "chat": {
+    "title": "Chat mit Betreuer:in",
+    "noCase": "Der Chat öffnet sich, sobald Ihr Fall angelegt ist.",
+    "empty": "Noch keine Nachrichten. Fragen Sie alles zu Ihrer Bewerbung.",
+    "emptyStaff": "In diesem Fall gibt es noch keine Nachrichten.",
+    "loadOlder": "Frühere Nachrichten laden",
+    "assistantName": "KI-Assistent",
+    "you": "Sie",
+    "aiBadge": "KI",
+    "internalNote": "Interne Notiz",
+    "openInVault": "Öffnen",
+    "basedOn": "Grundlage: {label}",
+    "checked": "geprüft am {date}",
+    "sent": "Gesendet",
+    "read": "Gelesen",
+    "placeholder": "Nachricht schreiben…",
+    "internalPlaceholder": "Interne Notiz, nur für das Team sichtbar…",
+    "composerLabel": "Nachricht",
+    "send": "Senden",
+    "attach": "Dokument anhängen",
+    "attachFromVault": "Aus meinen Dokumenten",
+    "uploadNew": "Neue Datei hochladen",
+    "removeAttachment": "{name} entfernen",
+    "internalToggle": "Interne Notiz (nur Team)",
+    "vault": {
+      "title": "Aus den Dokumenten anhängen",
+      "empty": "Noch keine Dokumente.",
+      "attach": "Anhängen"
+    },
+    "chips": {
+      "nextStep": "Was ist mein nächster Schritt?",
+      "deadline": "Wann ist meine Frist?",
+      "returned": "Warum wurde mein Dokument zurückgegeben?"
+    },
+    "askAbout": "Zu „{title}“: ",
+    "talkToPerson": "Mit einem Menschen sprechen",
+    "escalatedNote": "Ein Teammitglied antwortet innerhalb von {hours} Arbeitsstunden.",
+    "reconnecting": "Verbindung wird wiederhergestellt… neue Nachrichten kommen evtl. verzögert.",
+    "unassigned": "Ihr Fall wird innerhalb von 1 Werktag zugewiesen. Nachrichten, die Sie jetzt senden, liest die erste verfügbare Betreuungsperson.",
+    "online": "Online",
+    "away": "Abwesend",
+    "languages": "Spricht {list}",
+    "workingHours": "Mo–Fr {from}–{to} (Ihre Zeit)",
+    "typicalReplyHours": "Antwortet meist innerhalb von {hours} Std.",
+    "typicalReplyMins": "Antwortet meist innerhalb von {mins} Min.",
+    "ourTeam": "unserem Team",
+    "modeLabel": {
+      "HUMAN": "Sie chatten mit <b>{name}</b>.",
+      "AI_ASSISTED": "Antworten werden mit KI entworfen und von <b>{name}</b> geprüft.",
+      "AI_AUTONOMOUS": "Sie chatten mit unserem <b>KI-Assistenten</b>. Sie können jederzeit einen Menschen verlangen."
+    },
+    "modeName": {
+      "HUMAN": "Mensch",
+      "AI_ASSISTED": "KI-unterstützt",
+      "AI_AUTONOMOUS": "KI (autonom)"
+    },
+    "staffMode": {
+      "HUMAN": "Sie beantworten jede Nachricht.",
+      "AI_ASSISTED": "Die KI entwirft eine Antwort, Sie prüfen und senden.",
+      "AI_AUTONOMOUS": "Die KI antwortet und übergibt an Sie, wenn sie unsicher ist."
+    },
+    "modeSwitch": "Wer antwortet",
+    "flagOverride": "Die globale KI-Autoantwort ist an, daher antwortet in allen Fällen der KI-Assistent.",
+    "escalated": "Wartet auf einen Menschen",
+    "handBack": "An KI zurückgeben",
+    "draft": {
+      "title": "KI-Entwurf (nicht gesendet)",
+      "editing": "KI-Entwurf wird bearbeitet",
+      "confidence": "Sicherheit {value} %",
+      "needsHuman": "Die KI empfiehlt eine Antwort durch einen Menschen",
+      "postCheckFailed": "Enthält ein Datum oder einen Betrag, der nicht in den Falldaten steht. Vor dem Senden prüfen.",
+      "noText": "Kein Textvorschlag.",
+      "sendAsIs": "So senden",
+      "edit": "Bearbeiten und senden",
+      "discard": "Verwerfen"
+    },
+    "system": {
+      "escalatedByStudent": "Sie haben nach einem Menschen gefragt. Ein Teammitglied antwortet innerhalb von {hours} Arbeitsstunden.",
+      "escalatedByAi": "Das kann ich nicht verlässlich beantworten und habe es an ein Teammitglied weitergegeben. Antwort innerhalb von {hours} Arbeitsstunden.",
+      "sensitiveEscalation": "Diese Frage braucht einen Menschen: Der Assistent gibt keine Rechtsberatung. Ein Teammitglied antwortet innerhalb von {hours} Arbeitsstunden. Bis dahin helfen diese offiziellen Stellen:",
+      "afterHours": "Unser Team ist gerade offline (Arbeitszeit {start}–{end} Uhr Wiener Zeit). Wir antworten innerhalb von {hours} Arbeitsstunden.",
+      "sensitiveNote": "Sensibles Thema ({topic}): kein KI-Entwurf. Erwägen Sie eine Weiterleitung.",
+      "mode": {
+        "HUMAN": "Ab jetzt beantwortet ein Teammitglied Ihre Nachrichten.",
+        "AI_ASSISTED": "Ab jetzt werden Antworten mit KI entworfen und von einem Teammitglied geprüft.",
+        "AI_AUTONOMOUS": "Ab jetzt antwortet zuerst unser KI-Assistent. Sie können jederzeit einen Menschen verlangen."
+      }
+    },
+    "referral": {
+      "OEH": "ÖH: Beratung der Österreichischen Hochschüler_innenschaft",
+      "OEAD": "OeAD: Agentur für Bildung und Internationalisierung",
+      "IMMIGRATION_AUTHORITY": "Migrationsplattform der österreichischen Bundesregierung",
+      "UNIVERSITY_ADMISSIONS": "Studienwahl-Portal (studienwahl.at)",
+      "OTHER": "Amtshelfer oesterreich.gv.at"
+    },
+    "errors": {
+      "failed": "Senden fehlgeschlagen. Bitte erneut versuchen.",
+      "rateLimited": "Zu viele Nachrichten in kurzer Zeit. Bitte kurz warten.",
+      "forbidden": "Das ist hier nicht möglich.",
+      "empty": "Schreiben Sie eine Nachricht oder hängen Sie eine Datei an.",
+      "notFound": "Diese Unterhaltung gibt es nicht mehr.",
+      "tooLarge": "Die Datei ist größer als 20 MB.",
+      "upload": "Hochladen fehlgeschlagen. Erlaubt: PDF, JPG, PNG oder HEIC."
+    },
+    "inbox": {
+      "title": "Chat-Posteingang",
+      "description": "Zuerst Anfragen nach einem Menschen und die längsten Wartezeiten. Antwortziel: {hours} Arbeitsstunden.",
+      "empty": "Noch keine Unterhaltungen.",
+      "escalated": "Will einen Menschen",
+      "unread": "{count} neu",
+      "systemUpdate": "Statusänderung",
+      "from": {
+        "AGENT": "Team",
+        "AI": "KI"
+      },
+      "waiting": "Wartet seit {time}",
+      "overdue": "SLA überschritten: {hours} Std.",
+      "minutes": "{n} Min.",
+      "hours": "{n} Std."
+    },
+    "card": {
+      "title": "Chat mit Betreuer:in",
+      "with": "Ihre Betreuung: {name}",
+      "unassigned": "Eine Betreuung wird innerhalb von 1 Werktag zugewiesen.",
+      "open": "Chat öffnen"
     }
   }
 }
