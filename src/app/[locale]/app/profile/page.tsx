@@ -1,9 +1,71 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SectionPlaceholder } from "@/components/app/section-placeholder";
+import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/app/states";
+import { ProfileForm } from "@/components/profile/profile-form";
+import { AccountSettings } from "@/components/profile/account-settings";
+import { getCurrentUser } from "@/lib/session";
+import { getStudentCase } from "@/server/cases/student-case";
+import { db } from "@/lib/db";
+import { semesterLabel, upcomingSemesters } from "@/lib/semester";
+import { tr } from "@/lib/utils";
+import { isFeatureEnabled } from "@/server/config/values";
+import type { ProfileInput } from "@/lib/schemas/profile";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ProfilePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ onboarding?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("app.nav");
-  return <SectionPlaceholder title={t("profile")} milestone="M2" />;
+  const sp = await searchParams;
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${locale}/sign-in`);
+  const c = await getStudentCase(user.id);
+  if (!c) redirect(`/${locale}/app`);
+  const t = await getTranslations("profile");
+  const profile = await db.studentProfile.findUnique({ where: { userId: user.id } });
+  const onboarding = !profile?.onboardingCompletedAt || sp.onboarding === "1";
+
+  const [programs, partners, universities, telegramEnabled] = await Promise.all([
+    db.program.findMany({ include: { university: true }, orderBy: [{ university: { name: "asc" } }, { degree: "asc" }] }),
+    db.erasmusPartner.findMany({ where: profile?.homeUniversityId ? { homeUniversityId: profile.homeUniversityId } : {}, orderBy: { hostUniversityName: "asc" } }),
+    db.university.findMany({ orderBy: { name: "asc" } }),
+    isFeatureEnabled("telegram"),
+  ]);
+  const semesters = Array.from(new Set([c.targetSemester, ...upcomingSemesters(new Date(), 4)])).sort();
+
+  const defaults: Partial<ProfileInput> = {
+    citizenship: profile?.citizenship ?? undefined,
+    dateOfBirth: profile?.dateOfBirth?.toISOString().slice(0, 10),
+    protectionStatus: profile?.protectionStatus ?? "NONE",
+    currentCountry: (profile?.currentCountry as ProfileInput["currentCountry"]) ?? undefined,
+    educationLevel: profile?.educationLevel ?? undefined,
+    yearsOfUniversityStudy: profile?.yearsOfUniversityStudy ?? 0,
+    germanLevel: (profile?.germanLevel as ProfileInput["germanLevel"]) ?? "NONE",
+    englishLevel: (profile?.englishLevel as ProfileInput["englishLevel"]) ?? "NONE",
+    budgetMonthlyEur: profile?.budgetMonthlyEur ?? undefined,
+    homeUniversityId: profile?.homeUniversityId ?? null,
+    programAtHome: profile?.programAtHome ?? null,
+    ectsCompleted: profile?.ectsCompleted ?? undefined,
+    preferredChannel: profile?.preferredChannel ?? "EMAIL",
+    targetProgramId: c.targetProgramId ?? null,
+    targetErasmusPartnerId: c.targetErasmusPartnerId ?? null,
+    targetSemester: c.targetSemester,
+  };
+
+  return (
+    <>
+      <PageHeader title={onboarding ? t("wizardTitle") : t("title")} description={onboarding ? t("wizardSubtitle") : t("subtitle")} />
+      <div className="flex flex-col gap-6">
+        <ProfileForm
+          mode={onboarding ? "wizard" : "edit"}
+          track={c.track}
+          defaults={defaults}
+          telegramEnabled={telegramEnabled}
+          programs={programs.map((p) => ({ id: p.id, group: `${p.university.name} (${p.university.city})`, label: `${tr(p.name, locale)} · ${p.language === "DE_EN" ? "DE/EN" : p.language}` }))}
+          partners={partners.map((p) => ({ id: p.id, label: `${p.hostUniversityName} (${p.country})` }))}
+          universities={universities.map((u) => ({ id: u.id, label: u.name }))}
+          semesters={semesters.map((s) => ({ id: s, label: semesterLabel(s, locale) }))}
+        />
+        {!onboarding && <AccountSettings />}
+      </div>
+    </>
+  );
 }

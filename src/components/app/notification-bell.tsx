@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
 import { Bell } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link } from "@/i18n/navigation";
@@ -14,6 +14,7 @@ export function NotificationBell({ initial }: { initial: Item[] }) {
   const t = useTranslations("common");
   const tn = useTranslations("notify");
   const format = useFormatter();
+  const now = useNow({ updateInterval: 60_000 });
   const [items, setItems] = useState(initial);
   const [open, setOpen] = useState(false);
   const [, start] = useTransition();
@@ -69,7 +70,7 @@ export function NotificationBell({ initial }: { initial: Item[] }) {
               const body = (
                 <div className={cn("rounded-md p-3 text-sm", !n.readAt && "bg-accent")}>
                   <p>{text}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{format.relativeTime(new Date(n.createdAt))}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{format.relativeTime(new Date(n.createdAt), now)}</p>
                 </div>
               );
               return (

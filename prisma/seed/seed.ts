@@ -1,5 +1,6 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { hash } from "@node-rs/argon2";
+import { seedRules } from "./rules";
 import { universities, programs, programWindows, erasmusPartners, packages, configValues, CHECKED_AT } from "./catalogue";
 
 const db = new PrismaClient();
@@ -124,17 +125,17 @@ async function main() {
   const students: StudentSeed[] = [
     {
       email: "ivan.ru.bachelor@demo.local", name: "Ivan Petrov", locale: "ru", track: "A", pkg: "A-GUIDED", stage: "DOCUMENTS",
-      programKey: "univie-ba-cs", semester: "2027W", agentId: anna.id,
+      programKey: "univie-ba-cs", semester: "2027S", agentId: anna.id,
       profile: { citizenship: "RU", dateOfBirth: new Date("2008-04-12"), currentCountry: "RU", educationLevel: "SCHOOL_11Y", yearsOfUniversityStudy: 0, germanLevel: "A2", englishLevel: "B1", budgetMonthlyEur: 1200, passportName: "PETROV IVAN", onboardingCompletedAt: new Date() },
     },
     {
       email: "olga.ru.master@demo.local", name: "Olga Ivanova-Petrova", locale: "ru", track: "A", pkg: "A-FULL", stage: "APPLIED",
-      programKey: "tuwien-ma-ds", semester: "2027W", agentId: max.id,
+      programKey: "tuwien-ma-ds", semester: "2027S", agentId: max.id,
       profile: { citizenship: "RU", dateOfBirth: new Date("1999-09-03"), currentCountry: "RU", educationLevel: "BACHELOR", yearsOfUniversityStudy: 4, germanLevel: "A1", englishLevel: "C1", budgetMonthlyEur: 1500, passportName: "IVANOVA-PETROVA OLGA", onboardingCompletedAt: new Date() },
     },
     {
       email: "oksana.ua.displaced@demo.local", name: "Oksana Shevchenko", locale: "uk", track: "A", pkg: "A-STARTER", stage: "DOCUMENTS",
-      programKey: "univie-ba-psych", semester: "2027W", agentId: anna.id,
+      programKey: "univie-ba-psych", semester: "2027S", agentId: anna.id,
       profile: { citizenship: "UA", protectionStatus: "UA_DISPLACED_BLUE_CARD", dateOfBirth: new Date("2007-11-20"), currentCountry: "AT", educationLevel: "SCHOOL_11Y", yearsOfUniversityStudy: 0, germanLevel: "B1", englishLevel: "B2", budgetMonthlyEur: 800, passportName: "SHEVCHENKO OKSANA", onboardingCompletedAt: new Date() },
     },
     {
@@ -183,7 +184,7 @@ async function main() {
   }
 
   const ctx: SeedCtx = { db, uni, prog, partner, pkg, staff: { admin, rulesOwner, senior, anna, max }, students: seeded, passwordHash };
-  void ctx; // milestone seeders (rules, documents, chat, payments, content) are called here
+  await seedRules(ctx);
 
   console.log("\nSeed complete. Logins (password for all: %s)\n", DEMO_PASSWORD);
   console.table([
