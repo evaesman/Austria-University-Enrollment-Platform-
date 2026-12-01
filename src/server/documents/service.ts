@@ -158,7 +158,8 @@ export async function runDocumentCheck(versionId: string) {
   let escalation: string | null = null;
 
   try {
-    if (provider.external && ID_DOCUMENTS.includes(doc.type) && process.env.AI_SEND_ID_DOCUMENTS !== "true") {
+    if (provider.external && ID_DOCUMENTS.includes(doc.type)) {
+      // Eva decided 2026-12-01: passports and ID cards are never sent to an external AI (D-020).
       throw new AIUnavailableError("Identity documents are reviewed by a person only", "not_allowed");
     }
     // Same file already checked (e.g. re-upload): reuse the result, no new AI call.
