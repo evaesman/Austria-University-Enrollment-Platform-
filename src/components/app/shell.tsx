@@ -103,9 +103,9 @@ export function Shell({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/95 px-4 backdrop-blur">
-          <Link href={homeHref} className="flex items-center gap-2 font-semibold text-primary lg:hidden">
+          <Link href={homeHref} aria-label={brand} className="flex items-center gap-2 font-semibold text-primary lg:hidden">
             <GraduationCap className="size-6" aria-hidden />
-            <span className="hidden sm:inline">{brand}</span>
+            <span className="hidden sm:inline" aria-hidden>{brand}</span>
           </Link>
           <div className="ml-auto flex items-center gap-1">{topRight}</div>
         </header>
@@ -113,9 +113,9 @@ export function Shell({
           {children}
         </main>
         {footerNote && (
-          <p className="mx-auto mb-24 w-full max-w-6xl px-4 text-xs text-muted-foreground lg:mb-6" data-testid="guidance-note">
-            {footerNote}
-          </p>
+          <footer className="mx-auto mb-24 w-full max-w-6xl px-4 lg:mb-6">
+            <p className="text-xs text-muted-foreground" data-testid="guidance-note">{footerNote}</p>
+          </footer>
         )}
       </div>
 

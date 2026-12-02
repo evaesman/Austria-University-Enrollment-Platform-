@@ -51,7 +51,7 @@ export default async function DocumentsPage({
                 {missing.map((m) => (
                   <li key={m.id} data-testid="missing-doc" data-type={m.requiredDocumentType}>
                     <Card className="h-full">
-                      <CardContent className="flex h-full flex-col gap-3 p-4">
+                      <CardContent className="flex h-full flex-col gap-3 p-4 sm:p-4">
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-medium">{tr(m.title, locale)}</p>
                           <StatusChip status={m.status === "BLOCKED" ? "RETURNED" : "MISSING"} />

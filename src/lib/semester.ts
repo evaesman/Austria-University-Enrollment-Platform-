@@ -12,20 +12,37 @@ export function semesterEnd(code: string): Date {
   return m[2] === "W" ? new Date(Date.UTC(year + 1, 1, 28)) : new Date(Date.UTC(year, 8, 30));
 }
 
-/** The next semester whose start is at least ~3 months away. */
-export function defaultTargetSemester(now = new Date()): string {
+/** Mobility Online deadlines at Uni Wien: main round 5 March (for the next winter/summer), second round 5 October (summer). */
+export function mobilityOnlineDeadline(semester: string): Date {
+  const m = /^(\d{4})([WS])$/.exec(semester)!;
+  const year = Number(m[1]);
+  return m[2] === "W" ? new Date(Date.UTC(year, 2, 5)) : new Date(Date.UTC(year - 1, 9, 5));
+}
+
+/** Whether a semester can still be chosen: Track B needs its Mobility Online round to be open. */
+function stillOpen(code: string, now: Date, track: "A" | "B"): boolean {
+  if (semesterStart(code).getTime() <= now.getTime()) return false;
+  return track === "A" || mobilityOnlineDeadline(code).getTime() > now.getTime();
+}
+
+/**
+ * The default target semester. Track A: the next semester whose start is at least ~3 months away.
+ * Track B: the first semester whose Mobility Online round has not closed yet.
+ */
+export function defaultTargetSemester(now = new Date(), track: "A" | "B" = "A"): string {
   const candidates: string[] = [];
   for (let y = now.getUTCFullYear(); y <= now.getUTCFullYear() + 2; y++) candidates.push(`${y}S`, `${y}W`);
+  if (track === "B") return candidates.find((c) => stillOpen(c, now, "B"))!;
   const minStart = now.getTime() + 80 * 86_400_000;
   return candidates.find((c) => semesterStart(c).getTime() >= minStart)!;
 }
 
-export function upcomingSemesters(now = new Date(), count = 4): string[] {
+export function upcomingSemesters(now = new Date(), count = 4, track: "A" | "B" = "A"): string[] {
   const out: string[] = [];
   for (let y = now.getUTCFullYear() - 1; y <= now.getUTCFullYear() + 3 && out.length < count; y++) {
     for (const s of ["S", "W"]) {
       const code = `${y}${s}`;
-      if (semesterStart(code).getTime() > now.getTime() && out.length < count) out.push(code);
+      if (stillOpen(code, now, track) && out.length < count) out.push(code);
     }
   }
   return out;

@@ -57,7 +57,7 @@ export default async function ProgramsPage({ params, searchParams }: { params: P
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="max-w-2xl text-muted-foreground">{t("intro")}</p>
         <p className="text-sm">
-          <Link href="/quiz" className="text-primary underline-offset-4 hover:underline">{t("quizHint")}</Link>
+          <Link href="/quiz" className="text-primary underline underline-offset-4">{t("quizHint")}</Link>
         </p>
       </header>
 

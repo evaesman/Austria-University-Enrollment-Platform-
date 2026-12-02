@@ -147,7 +147,8 @@ export async function buildReport(range: ReportRange) {
   submittedCases.delete(null);
 
   const funnel: { step: FunnelStep; count: number; allTracks?: boolean }[] = [
-    { step: "visitors", count: distinct(pageViews, "visitor"), allTracks: !!track },
+    // Page views need analytics consent (D-055); anyone who took the quiz visited too, so count both.
+    { step: "visitors", count: distinct([...pageViews, ...quizzes], "visitor"), allTracks: !!track },
     { step: "quiz", count: distinct(quizzes, "visitor"), allTracks: !!track },
     { step: "signup", count: signups.length },
     { step: "part1", count: distinct(part1, "case") },

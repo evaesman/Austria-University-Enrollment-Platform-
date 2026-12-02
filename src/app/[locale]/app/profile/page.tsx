@@ -35,7 +35,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     telegramStatus(user.id),
   ]);
   const telegramEnabled = telegram.available;
-  const semesters = Array.from(new Set([c.targetSemester, ...upcomingSemesters(new Date(), 4)])).sort();
+  const semesters = Array.from(new Set([c.targetSemester, ...upcomingSemesters(new Date(), 4, c.track)])).sort();
 
   const defaults: Partial<ProfileInput> = {
     citizenship: profile?.citizenship ?? undefined,

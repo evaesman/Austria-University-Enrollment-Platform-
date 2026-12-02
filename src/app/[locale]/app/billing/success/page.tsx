@@ -24,7 +24,7 @@ export default async function PaymentSuccessPage({ params, searchParams }: { par
   const paid = p?.status === "PAID";
   return (
     <Card className="mx-auto mt-8 max-w-lg" data-testid="payment-result" data-paid={paid}>
-      <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+      <CardContent className="flex flex-col items-center gap-4 p-8 text-center sm:p-8">
         {paid ? <CheckCircle2 className="size-10 text-status-green" aria-hidden /> : <Clock className="size-10 text-status-amber" aria-hidden />}
         <h1 className="text-xl font-semibold">{paid ? t("success.title") : t("success.pending")}</h1>
         <p className="text-sm text-muted-foreground">{paid ? t("success.body") : t("success.pendingBody")}</p>

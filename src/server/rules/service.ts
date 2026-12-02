@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
-import { semesterStart } from "@/lib/semester";
+import { mobilityOnlineDeadline, semesterStart } from "@/lib/semester";
 import { evaluateRules, diffChecklist, diffSummary, type ChecklistDiff, type ExistingItem } from "./evaluate";
 import type { Anchors, CaseFacts, ChecklistItemDraft, Condition, Produces, RuleInput } from "./types";
 
@@ -33,12 +33,7 @@ function ageAt(dob: Date | null | undefined, at: Date): number {
   return age;
 }
 
-/** Mobility Online deadlines at Uni Wien: main round 5 March (for the next winter/summer), second round 5 October (summer). */
-export function mobilityOnlineDeadline(semester: string): Date {
-  const m = /^(\d{4})([WS])$/.exec(semester)!;
-  const year = Number(m[1]);
-  return m[2] === "W" ? new Date(Date.UTC(year, 2, 5)) : new Date(Date.UTC(year - 1, 9, 5));
-}
+export { mobilityOnlineDeadline };
 
 export async function hasNameMismatch(caseId: string): Promise<boolean> {
   const checks = await db.documentCheck.findMany({

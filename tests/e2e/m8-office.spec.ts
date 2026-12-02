@@ -43,7 +43,9 @@ test("case queue: risk order, saved view, bulk assign", async ({ page }) => {
   // Filter Track B and save it as a view.
   await page.getByTestId("queue-track").selectOption("B");
   await expect(page).toHaveURL(/track=B/);
-  await expect(page.getByTestId("case-row")).toHaveCount(1);
+  // Lena plus any Erasmus students that earlier tests signed up.
+  const trackB = await db.case.count({ where: { track: "B", deletedAt: null } });
+  await expect(page.getByTestId("case-row")).toHaveCount(trackB);
   await page.getByTestId("save-view").click();
   await page.getByTestId("view-name").fill("Erasmus");
   await page.getByTestId("view-save").click();
@@ -52,7 +54,7 @@ test("case queue: risk order, saved view, bulk assign", async ({ page }) => {
   await page.goto("/en/office/cases");
   await page.getByTestId("saved-view").filter({ hasText: "Erasmus" }).click();
   await expect(page).toHaveURL(/view=/);
-  await expect(page.getByTestId("case-row")).toHaveCount(1);
+  await expect(page.getByTestId("case-row")).toHaveCount(trackB);
 
   // Bulk assign Lena's case to Anna, then back to Max.
   const lena = await caseOf(LENA);

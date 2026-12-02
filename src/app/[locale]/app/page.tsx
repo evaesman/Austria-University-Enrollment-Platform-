@@ -19,6 +19,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const user = await getCurrentUser();
   if (!user) redirect(`/${locale}/sign-in`);
   const t = await getTranslations("dashboard");
+  const tch = await getTranslations("choice");
   const ts = await getTranslations("stages");
   const tc = await getTranslations("chat");
   const tb = await getTranslations("billing");
@@ -64,7 +65,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                 const state = i < current ? "done" : i === current ? "current" : "todo";
                 return (
                   <li key={s} className="flex items-center gap-3 sm:flex-1 sm:flex-col sm:gap-2 sm:text-center" aria-current={state === "current" ? "step" : undefined} data-state={state}>
-                    <span className="flex w-full items-center sm:w-auto sm:self-stretch">
+                    <span className="flex items-center sm:w-full sm:self-stretch">
                       <span className={cn("hidden h-0.5 flex-1 sm:block", i === 0 ? "invisible" : i <= current ? "bg-primary" : "bg-border")} />
                       <span
                         className={cn(
@@ -177,7 +178,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
           {/* Chat */}
           <Card data-testid="dashboard-chat-card">
-            <CardContent className="flex items-start gap-4 p-4">
+            <CardContent className="flex items-start gap-4 p-4 sm:p-6">
               <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
                 <MessageCircle className="size-5" aria-hidden />
                 <LiveCount navKey="chat" initial={unread} className="absolute -top-1 -right-1 min-w-5 rounded-full bg-status-red px-1.5 text-center text-[11px] font-semibold text-white" />
@@ -204,7 +205,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           {/* Package */}
           {order && (
             <Card data-testid="dashboard-package-card">
-              <CardContent className="flex items-center gap-4 p-4">
+              <CardContent className="flex items-center gap-4 p-4 sm:p-6">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <CreditCard className="size-5" aria-hidden />
                 </span>
@@ -237,7 +238,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                     return (
                       <li key={s.id} className={cn("rounded-md border p-3 text-sm", isTarget && "border-primary")} data-testid="shortlist-item">
                         <p className="font-medium">{s.program ? tr(s.program.name, locale) : s.erasmusPartner?.hostUniversityName}</p>
-                        <p className="text-xs text-muted-foreground">{s.program ? s.program.university.name : s.erasmusPartner?.country}</p>
+                        <p className="text-xs text-muted-foreground">{s.program ? s.program.university.name : s.erasmusPartner ? tch(`countries.${s.erasmusPartner.country}`) : ""}</p>
                         {isTarget && <p className="mt-1 text-xs font-medium text-primary">{t("shortlist.target")}</p>}
                       </li>
                     );

@@ -23,7 +23,7 @@ export default async function FreeChecklistPage({ params }: { params: Promise<{ 
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">{t("intro")}</p>
-        <p className="text-sm text-muted-foreground">{t("erasmusHint")} <Link href="/sign-up?track=B" className="text-primary underline-offset-4 hover:underline">{t("erasmusLink")}</Link></p>
+        <p className="text-sm text-muted-foreground">{t("erasmusHint")} <Link href="/sign-up?track=B" className="text-primary underline underline-offset-4">{t("erasmusLink")}</Link></p>
       </header>
       <FreeChecklistForm universities={await freeChecklistUniversities()} />
       <p className="text-xs text-muted-foreground">{tc("guidanceNote")} {tc("noGuarantee")}</p>

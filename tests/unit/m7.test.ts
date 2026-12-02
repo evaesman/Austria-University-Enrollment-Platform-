@@ -96,3 +96,14 @@ describe("legal drafts", () => {
 describe("guides filter", () => {
   it("ignores unknown values", () => expect(guideFilterSchema.parse({ track: "C", citizenship: "UA", q: " visa " })).toEqual({ track: undefined, citizenship: "UA", q: "visa" }));
 });
+
+describe("Erasmus semester choice", async () => {
+  const { defaultTargetSemester, upcomingSemesters } = await import("@/lib/semester");
+  it("skips semesters whose Mobility Online round has closed", () => {
+    const now = new Date("2026-12-02T10:00:00Z");
+    expect(defaultTargetSemester(now, "A")).toBe("2027S");
+    expect(defaultTargetSemester(now, "B")).toBe("2027W"); // 2027S closed on 5 Oct 2026
+    expect(upcomingSemesters(now, 2, "B")).toEqual(["2027W", "2028S"]);
+    expect(defaultTargetSemester(new Date("2026-09-01T00:00:00Z"), "B")).toBe("2027S");
+  });
+});

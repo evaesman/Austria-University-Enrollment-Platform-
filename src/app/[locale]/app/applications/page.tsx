@@ -40,7 +40,7 @@ export default async function ApplicationsPage({ params }: { params: Promise<{ l
             return (
               <li key={f.id}>
                 <Card className="h-full" data-testid="form-card" data-kind={f.kind} data-status={f.status}>
-                  <CardContent className="flex h-full flex-col gap-3 p-5">
+                  <CardContent className="flex h-full flex-col gap-3 p-5 sm:p-5">
                     <div className="flex items-start justify-between gap-2">
                       <h2 className="font-semibold">{t(`kinds.${f.kind}`)}</h2>
                       <StatusChip status={f.status} />

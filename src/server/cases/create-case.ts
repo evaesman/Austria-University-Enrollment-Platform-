@@ -16,7 +16,7 @@ export async function createCaseForStudent(
       studentId,
       track,
       packageId,
-      targetSemester: defaultTargetSemester(),
+      targetSemester: defaultTargetSemester(new Date(), track),
       bufferDays,
       conversation: { create: {} },
     },

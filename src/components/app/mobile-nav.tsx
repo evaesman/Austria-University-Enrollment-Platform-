@@ -10,7 +10,7 @@ export function MobileNav({ links, menuLabel }: { links: { href: string; label: 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={menuLabel}>
+        <Button variant="ghost" size="icon" className="xl:hidden" aria-label={menuLabel}>
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>

@@ -201,7 +201,7 @@ async function DocumentsTab({
     return (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <EmptyState icon={FileText} title={t("empty")} />
-        <Card><CardContent className="p-4"><Uploader types={["PASSPORT", "DIPLOMA", "SCHOOL_CERTIFICATE", "OTHER"]} caseId={c.id} /></CardContent></Card>
+        <Card><CardContent className="p-4 sm:p-4"><Uploader types={["PASSPORT", "DIPLOMA", "SCHOOL_CERTIFICATE", "OTHER"]} caseId={c.id} /></CardContent></Card>
       </div>
     );
   }
@@ -279,7 +279,7 @@ async function DocumentsTab({
         )}
         {human && (
           <Card>
-            <CardContent className="p-4 text-sm">
+            <CardContent className="p-4 text-sm sm:p-4">
               <p className="font-medium">{human.result === "PASS" ? t("approvedBy", { name: human.reviewer?.name ?? "—" }) : t("returnedBy", { name: human.reviewer?.name ?? "—" })}</p>
               {(human.findings as Finding[]).map((f, i) => <p key={i} className="mt-1 whitespace-pre-line">{f.message}</p>)}
             </CardContent>

@@ -49,7 +49,7 @@ export default async function CasesPage({ params, searchParams }: { params: Prom
       <SavedViews views={views.map((v) => ({ id: v.id, name: v.name, href: `/office/cases?view=${v.id}` }))} current={current} activeId={active?.id} />
       {active ? (
         <p className="mb-4 text-sm text-muted-foreground">
-          {t("queue.viewActive", { name: active.name })} <Link className="text-primary underline-offset-4 hover:underline" href={href(active.query)}>{t("queue.editFilters")}</Link>
+          {t("queue.viewActive", { name: active.name })} <Link className="text-primary underline underline-offset-4" href={href(active.query)}>{t("queue.editFilters")}</Link>
         </p>
       ) : (
         <QueueFilters

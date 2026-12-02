@@ -47,7 +47,7 @@ export function CookieBanner() {
       <p className="font-medium">{t("title")}</p>
       <p className="mt-1 text-sm text-muted-foreground">
         {t("body")}{" "}
-        <Link href="/privacy#cookies" className="text-primary underline-offset-4 hover:underline">{t("more")}</Link>
+        <Link href="/privacy#cookies" className="text-primary underline underline-offset-4">{t("more")}</Link>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Button size="sm" variant="outline" onClick={() => decide("essential")} disabled={pending} data-testid="cookie-essential">{t("essential")}</Button>
