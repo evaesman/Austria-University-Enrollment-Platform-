@@ -1,0 +1,1055 @@
+// Prisma schema for the Austrian University Enrollment Platform (MVP).
+// Conventions: cuid() ids, createdAt/updatedAt everywhere, deletedAt for user content.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  STUDENT
+  AGENT
+  SENIOR_AGENT
+  RULES_OWNER
+  ADMIN
+}
+
+enum Locale {
+  ru
+  uk
+  en
+  de
+}
+
+enum Citizenship {
+  RU
+  UA
+}
+
+enum ProtectionStatus {
+  NONE
+  UA_DISPLACED_BLUE_CARD
+  OTHER
+}
+
+enum EducationLevel {
+  SCHOOL_11Y
+  COLLEGE_SPO
+  BACHELOR
+  SPECIALIST
+  MASTER
+}
+
+enum Channel {
+  EMAIL
+  TELEGRAM
+}
+
+enum UniversityType {
+  UNIVERSITY
+  FH
+}
+
+enum Degree {
+  BACHELOR
+  MASTER
+}
+
+enum ProgramLanguage {
+  DE
+  EN
+  DE_EN
+}
+
+enum Track {
+  A
+  B
+}
+
+enum Tier {
+  STARTER
+  GUIDED
+  FULL
+}
+
+// Union of Track A and Track B stages; valid sequences per track live in src/lib/stages.ts
+enum CaseStage {
+  DOCUMENTS
+  APPLIED
+  ADMITTED
+  PERMIT
+  ARRIVED
+  NOMINATED
+  ACCEPTED
+  LEARNING_AGREEMENT
+  DEPARTED
+  CLOSED
+}
+
+enum HandlerMode {
+  HUMAN
+  AI_ASSISTED
+  AI_AUTONOMOUS
+}
+
+enum RuleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ChecklistCategory {
+  DOCUMENT
+  FORM
+  EXAM
+  PAYMENT
+  APPOINTMENT
+  ARRIVAL
+  OTHER
+}
+
+enum ChecklistStatus {
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+  BLOCKED
+  NOT_APPLICABLE
+}
+
+enum DocumentType {
+  PASSPORT
+  SCHOOL_CERTIFICATE
+  SCHOOL_TRANSCRIPT
+  DIPLOMA
+  DIPLOMA_SUPPLEMENT
+  APOSTILLE
+  CERTIFIED_TRANSLATION
+  CRIMINAL_RECORD
+  BIRTH_CERTIFICATE
+  NAME_CHANGE
+  LANGUAGE_CERT
+  CV
+  MOTIVATION_LETTER
+  LEARNING_AGREEMENT
+  PROOF_OF_FUNDS
+  INSURANCE
+  ACCOMMODATION
+  DISPLACED_ID
+  OTHER
+}
+
+enum DocumentStatus {
+  UPLOADED
+  AI_CHECKING
+  AI_FLAGGED
+  IN_HUMAN_REVIEW
+  APPROVED
+  RETURNED
+}
+
+enum CheckSource {
+  AI
+  HUMAN
+}
+
+enum CheckResult {
+  PASS
+  WARN
+  FAIL
+}
+
+enum FormKind {
+  UNI_APPLICATION
+  RESIDENCE_PERMIT
+  ERASMUS_HOME_APPLICATION
+  LEARNING_AGREEMENT
+  HOST_APPLICATION
+}
+
+enum FormStatus {
+  DRAFT
+  READY_FOR_REVIEW
+  APPROVED
+  RETURNED
+  SUBMITTED_BY_STUDENT
+}
+
+enum DeadlineSource {
+  RULE
+  AGENT
+  STUDENT
+}
+
+enum SenderType {
+  STUDENT
+  AGENT
+  AI
+  SYSTEM
+}
+
+enum RequestType {
+  DOCUMENT_REVIEW
+  BOOK_CALL
+  TRANSLATION_ORDER
+  DEADLINE_QUESTION
+  CHANGE_PROGRAM
+  REFUND
+  OTHER
+}
+
+enum RequestStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_STUDENT
+  RESOLVED
+}
+
+enum ReferralTarget {
+  OEH
+  OEAD
+  IMMIGRATION_AUTHORITY
+  UNIVERSITY_ADMISSIONS
+  OTHER
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentKind {
+  PART_1
+  PART_2
+  ADDON
+  REFUND
+}
+
+enum PaymentStatus {
+  SCHEDULED
+  DUE
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum AiStep {
+  INTAKE
+  DOC_CHECK
+  CHECKLIST
+  PREFILL
+  CHAT_REPLY
+  PROGRAM_RANKING
+  LETTER_DRAFT
+}
+
+enum AiOutcome {
+  ACCEPTED_AS_IS
+  EDITED_BY_HUMAN
+  REJECTED
+  ESCALATED
+}
+
+enum StoryStatus {
+  PENDING
+  APPROVED
+}
+
+// ───────────────────────────── Users & auth ─────────────────────────────
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  passwordHash        String?
+  name                String    @default("")
+  role                Role      @default(STUDENT)
+  locale              Locale    @default(en)
+  telegramChatId      String?
+  emailVerified       DateTime?
+  image               String?
+  lastSeenAt          DateTime?
+  deletionRequestedAt DateTime?
+  keepDocuments       Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  deletedAt           DateTime?
+
+  accounts            Account[]
+  sessions            Session[]
+  profile             StudentProfile?
+  agentProfile        AgentProfile?
+  cases               Case[]               @relation("StudentCases")
+  assignedCases       Case[]               @relation("AssignedCases")
+  quizResults         QuizResult[]
+  shortlist           Shortlist[]
+  ownedRules          Rule[]               @relation("RuleOwner")
+  uploadedVersions    DocumentVersion[]
+  documentChecks      DocumentCheck[]
+  approvedForms       FormDraft[]
+  sentMessages        Message[]
+  assignedRequests    RequestTicket[]      @relation("RequestAssignee")
+  referrals           Referral[]
+  availability        AvailabilitySlot[]
+  bookings            Booking[]
+  stories             Story[]
+  auditLogs           AuditLog[]
+  notifications       Notification[]
+  telegramCodes       TelegramLinkCode[]
+  savedViews          SavedView[]
+  passwordResetTokens PasswordResetToken[]
+  requestMessages     RequestMessage[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TelegramLinkCode {
+  id        String    @id @default(cuid())
+  userId    String
+  code      String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudentProfile {
+  id                     String           @id @default(cuid())
+  userId                 String           @unique
+  citizenship            Citizenship?
+  dateOfBirth            DateTime?
+  protectionStatus       ProtectionStatus @default(NONE)
+  currentCountry         String?
+  educationLevel         EducationLevel?
+  yearsOfUniversityStudy Int              @default(0)
+  germanLevel            String?
+  englishLevel           String?
+  budgetMonthlyEur       Int?
+  homeUniversityId       String?
+  programAtHome          String?
+  ectsCompleted          Int?
+  preferredChannel       Channel          @default(EMAIL)
+  passportName           String?
+  onboardingCompletedAt  DateTime?
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+  deletedAt              DateTime?
+
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  homeUniversity University? @relation(fields: [homeUniversityId], references: [id])
+}
+
+model AgentProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  languages        String[]
+  workingHours     Json // { days: [1..5], start: "09:00", end: "17:00", tz: "Europe/Vienna" }
+  typicalReplyMins Int      @default(240)
+  bio              String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ───────────────────────────── Catalogue ─────────────────────────────
+
+model University {
+  id            String           @id @default(cuid())
+  key           String           @unique
+  name          String
+  city          String
+  type          UniversityType
+  website       String
+  admissionsUrl String
+  config        Json? // e.g. non-EU application windows, admission periods
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  programs      Program[]
+  erasmusFrom   ErasmusPartner[]
+  homeStudents  StudentProfile[]
+}
+
+model Program {
+  id                 String          @id @default(cuid())
+  universityId       String
+  name               Json // { ru, uk, en, de }
+  degree             Degree
+  language           ProgramLanguage
+  field              String
+  germanRequired     String?
+  englishRequired    String?
+  tuitionNonEuEur    Decimal         @db.Decimal(10, 2)
+  applicationWindows Json // { "2026W": { start, end, admissionEnd }, ... }
+  url                String
+  lastCheckedAt      DateTime
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  university         University      @relation(fields: [universityId], references: [id])
+  shortlists         Shortlist[]
+  cases              Case[]
+
+  @@index([degree, language, field])
+}
+
+model ErasmusPartner {
+  id                  String      @id @default(cuid())
+  homeUniversityId    String
+  hostUniversityName  String
+  country             String
+  places              Int
+  languageRequirement String
+  url                 String
+  hostDeadline        DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  homeUniversity      University  @relation(fields: [homeUniversityId], references: [id])
+  shortlists          Shortlist[]
+  cases               Case[]
+}
+
+model QuizResult {
+  id              String   @id @default(cuid())
+  userId          String?
+  anonId          String?
+  answers         Json
+  suggestedFields String[]
+  /// Program ranking with one-sentence reasons: [{ programId, reason, ai }] (rule-based, or AI when enabled).
+  ranking         Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User?    @relation(fields: [userId], references: [id])
+
+  @@index([anonId])
+}
+
+model Shortlist {
+  id               String          @id @default(cuid())
+  userId           String
+  programId        String?
+  erasmusPartnerId String?
+  note             String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  deletedAt        DateTime?
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  program          Program?        @relation(fields: [programId], references: [id])
+  erasmusPartner   ErasmusPartner? @relation(fields: [erasmusPartnerId], references: [id])
+
+  @@unique([userId, programId])
+  @@unique([userId, erasmusPartnerId])
+}
+
+model Package {
+  id           String   @id @default(cuid())
+  track        Track
+  tier         Tier
+  name         Json // { ru, uk, en, de }
+  priceCents   Int
+  part1Percent Int      @default(50)
+  features     Json // string keys of features included
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  cases        Case[]
+  orders       Order[]
+
+  @@unique([track, tier])
+}
+
+// ───────────────────────────── Cases ─────────────────────────────
+
+model Case {
+  id                     String      @id @default(cuid())
+  studentId              String
+  track                  Track
+  packageId              String?
+  stage                  CaseStage   @default(DOCUMENTS)
+  stageChangedAt         DateTime    @default(now())
+  targetProgramId        String?
+  targetErasmusPartnerId String?
+  targetSemester         String // e.g. "2027S" or "2026W"
+  assignedAgentId        String?
+  isException            Boolean     @default(false)
+  exceptionReason        String?
+  exceptionAt            DateTime?
+  handlerMode            HandlerMode @default(HUMAN)
+  riskScore              Int         @default(0)
+  bufferDays             Int         @default(14)
+  closedAt               DateTime?
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+  deletedAt              DateTime?
+
+  student              User            @relation("StudentCases", fields: [studentId], references: [id])
+  package              Package?        @relation(fields: [packageId], references: [id])
+  targetProgram        Program?        @relation(fields: [targetProgramId], references: [id])
+  targetErasmusPartner ErasmusPartner? @relation(fields: [targetErasmusPartnerId], references: [id])
+  assignedAgent        User?           @relation("AssignedCases", fields: [assignedAgentId], references: [id])
+  checklist            ChecklistItem[]
+  documents            Document[]
+  forms                FormDraft[]
+  deadlines            Deadline[]
+  conversation         Conversation?
+  requests             RequestTicket[]
+  referrals            Referral[]
+  order                Order?
+  aiSteps              AiStepLog[]
+  timeline             CaseEvent[]
+
+  @@index([assignedAgentId])
+  @@index([studentId])
+}
+
+model CaseEvent {
+  id        String   @id @default(cuid())
+  caseId    String
+  actorId   String?
+  kind      String // STAGE_CHANGED, RULES_APPLIED, EXCEPTION, REFERRAL, HANDLER_MODE…
+  payload   Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
+}
+
+model Rule {
+  id                 String          @id @default(cuid())
+  key                String
+  title              Json // { ru, uk, en, de }
+  description        Json // markdown per locale
+  track              Track
+  conditions         Json
+  produces           Json
+  sourceUrl          String
+  sourceName         String
+  ownerId            String?
+  lastCheckedAt      DateTime
+  reviewIntervalDays Int             @default(180)
+  status             RuleStatus      @default(DRAFT)
+  version            Int             @default(1)
+  verify             Boolean         @default(false)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  owner              User?           @relation("RuleOwner", fields: [ownerId], references: [id])
+  checklistItems     ChecklistItem[]
+
+  @@unique([key, version])
+  @@index([status, track])
+}
+
+model ChecklistItem {
+  id                   String            @id @default(cuid())
+  caseId               String
+  ruleId               String?
+  ruleKey              String?
+  ruleVersion          Int?
+  title                Json // localized
+  instructions         Json // localized markdown
+  category             ChecklistCategory
+  status               ChecklistStatus   @default(TODO)
+  dueAt                DateTime?
+  requiredDocumentType DocumentType?
+  order                Int               @default(0)
+  note                 String?
+  sourceUrl            String?
+  isCustom             Boolean           @default(false)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  deletedAt            DateTime?
+  case                 Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  rule                 Rule?             @relation(fields: [ruleId], references: [id])
+  deadlines            Deadline[]
+  reminders            Reminder[]
+
+  @@index([caseId])
+}
+
+// ───────────────────────────── Documents ─────────────────────────────
+
+model Document {
+  id               String            @id @default(cuid())
+  caseId           String
+  type             DocumentType
+  status           DocumentStatus    @default(UPLOADED)
+  currentVersionId String?           @unique
+  reviewNote       String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  deletedAt        DateTime?
+  case             Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  versions         DocumentVersion[] @relation("DocumentVersions")
+  currentVersion   DocumentVersion?  @relation("CurrentVersion", fields: [currentVersionId], references: [id])
+
+  @@index([caseId])
+}
+
+model DocumentVersion {
+  id           String          @id @default(cuid())
+  documentId   String
+  storageKey   String
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  sha256       String
+  uploadedById String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  document     Document        @relation("DocumentVersions", fields: [documentId], references: [id], onDelete: Cascade)
+  currentOf    Document?       @relation("CurrentVersion")
+  uploadedBy   User            @relation(fields: [uploadedById], references: [id])
+  checks       DocumentCheck[]
+
+  @@index([sha256])
+}
+
+model DocumentCheck {
+  id                String          @id @default(cuid())
+  documentVersionId String
+  source            CheckSource
+  result            CheckResult
+  findings          Json // [{code, severity, message, field?}]
+  extracted         Json?
+  reviewerId        String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  version           DocumentVersion @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  reviewer          User?           @relation(fields: [reviewerId], references: [id])
+}
+
+// ───────────────────────────── Forms, deadlines ─────────────────────────────
+
+model FormDraft {
+  id           String     @id @default(cuid())
+  caseId       String
+  kind         FormKind
+  data         Json // { fields: { key: { value, source, prefilled, edited } } }
+  aiData       Json? // snapshot of what AI pre-filled (for diff)
+  status       FormStatus @default(DRAFT)
+  returnNote   String?
+  approvedById String?
+  approvedAt   DateTime?
+  submittedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  case         Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  approvedBy   User?      @relation(fields: [approvedById], references: [id])
+
+  @@unique([caseId, kind])
+}
+
+model Deadline {
+  id                     String         @id @default(cuid())
+  caseId                 String
+  title                  Json // localized
+  dueAt                  DateTime
+  bufferDays             Int            @default(14)
+  source                 DeadlineSource
+  relatedChecklistItemId String?
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+  deletedAt              DateTime?
+  case                   Case           @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  checklistItem          ChecklistItem? @relation(fields: [relatedChecklistItemId], references: [id])
+  reminders              Reminder[]
+
+  @@index([caseId, dueAt])
+}
+
+model Reminder {
+  id              String         @id @default(cuid())
+  deadlineId      String?
+  checklistItemId String?
+  channel         Channel
+  daysBefore      Int
+  sendAt          DateTime
+  sentAt          DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  deadline        Deadline?      @relation(fields: [deadlineId], references: [id], onDelete: Cascade)
+  checklistItem   ChecklistItem? @relation(fields: [checklistItemId], references: [id], onDelete: Cascade)
+
+  @@unique([deadlineId, daysBefore, channel])
+  @@index([sendAt, sentAt])
+}
+
+// ───────────────────────────── Chat ─────────────────────────────
+
+model Conversation {
+  id               String      @id @default(cuid())
+  caseId           String      @unique
+  handlerMode      HandlerMode @default(HUMAN)
+  lastMessageAt    DateTime?
+  unreadForStudent Int         @default(0)
+  unreadForAgent   Int         @default(0)
+  escalated        Boolean     @default(false)
+  escalatedAt      DateTime?
+  waitingSince     DateTime? // first unanswered student message
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  case             Case        @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  messages         Message[]
+  drafts           AiDraft[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  senderType     SenderType
+  senderId       String?
+  body           String
+  attachments    String[] // documentVersionIds
+  aiMeta         Json?
+  isInternal     Boolean      @default(false)
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User?        @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+}
+
+model AiDraft {
+  id               String       @id @default(cuid())
+  conversationId   String
+  replyToMessageId String
+  body             String
+  aiMeta           Json
+  aiStepLogId      String?
+  status           String       @default("PENDING") // PENDING | SENT | EDITED | DISCARDED
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  conversation     Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+// ───────────────────────────── Requests, referrals, bookings ─────────────────────────────
+
+model RequestTicket {
+  id         String           @id @default(cuid())
+  caseId     String
+  type       RequestType
+  status     RequestStatus    @default(OPEN)
+  body       String
+  assigneeId String?
+  resolution String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  deletedAt  DateTime?
+  case       Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  assignee   User?            @relation("RequestAssignee", fields: [assigneeId], references: [id])
+  messages   RequestMessage[]
+}
+
+model RequestMessage {
+  id          String        @id @default(cuid())
+  requestId   String
+  authorId    String
+  body        String
+  attachments String[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  request     RequestTicket @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  author      User          @relation(fields: [authorId], references: [id])
+}
+
+model Referral {
+  id          String         @id @default(cuid())
+  caseId      String
+  target      ReferralTarget
+  reason      String
+  createdById String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  case        Case           @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  createdBy   User?          @relation(fields: [createdById], references: [id])
+}
+
+model AvailabilitySlot {
+  id        String    @id @default(cuid())
+  agentId   String
+  startsAt  DateTime
+  endsAt    DateTime
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  agent     User      @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+
+  @@unique([agentId, startsAt])
+}
+
+model Booking {
+  id          String           @id @default(cuid())
+  slotId      String
+  userId      String?
+  guestEmail  String?
+  guestName   String?
+  track       Track?
+  citizenship Citizenship?
+  question    String?
+  locale      Locale           @default(en)
+  status      BookingStatus    @default(CONFIRMED)
+  manageToken String           @unique
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  slot        AvailabilitySlot @relation(fields: [slotId], references: [id])
+  user        User?            @relation(fields: [userId], references: [id])
+}
+
+// ───────────────────────────── Payments ─────────────────────────────
+
+model Order {
+  id              String      @id @default(cuid())
+  caseId          String      @unique
+  packageId       String
+  totalCents      Int
+  currency        String      @default("EUR")
+  status          OrderStatus @default(PENDING)
+  thirdPartyCosts Json // informational lines [{label, amountEur?, url}]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  case            Case        @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  package         Package     @relation(fields: [packageId], references: [id])
+  payments        Payment[]
+  invoices        Invoice[]
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  kind              PaymentKind
+  amountCents       Int
+  status            PaymentStatus @default(SCHEDULED)
+  provider          String?
+  providerSessionId String?       @unique
+  providerPaymentId String?
+  description       String?
+  dueAt             DateTime?
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  invoice           Invoice?
+}
+
+model Invoice {
+  id          String   @id @default(cuid())
+  orderId     String
+  paymentId   String   @unique
+  number      String   @unique
+  sequence    Int      @unique
+  amountCents Int
+  pdfKey      String?
+  issuedAt    DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  payment     Payment  @relation(fields: [paymentId], references: [id])
+}
+
+// ───────────────────────────── AI, content, audit ─────────────────────────────
+
+model AiStepLog {
+  id           String     @id @default(cuid())
+  caseId       String?
+  step         AiStep
+  provider     String
+  model        String
+  inputTokens  Int        @default(0)
+  outputTokens Int        @default(0)
+  latencyMs    Int        @default(0)
+  outcome      AiOutcome?
+  humanSeconds Int?
+  meta         Json?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  case         Case?      @relation(fields: [caseId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+model HumanStepLog {
+  id           String   @id @default(cuid())
+  caseId       String
+  actorId      String
+  action       String
+  humanSeconds Int
+  /// Set when the person acted on an AI output; that step is already counted in AiStepLog.
+  aiStepLogId  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model Story {
+  id           String      @id @default(cuid())
+  authorUserId String
+  locale       Locale
+  body         String
+  consentGiven Boolean     @default(false)
+  status       StoryStatus @default(PENDING)
+  isDevSample  Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  deletedAt    DateTime?
+  author       User        @relation(fields: [authorUserId], references: [id])
+}
+
+model GuideArticle {
+  id            String       @id @default(cuid())
+  slug          String
+  locale        Locale
+  title         String
+  summary       String?
+  body          String // MDX
+  track         Track?
+  citizenship   Citizenship?
+  sourceUrls    String[]
+  isDraft       Boolean      @default(true)
+  lastCheckedAt DateTime
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@unique([slug, locale])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+}
+
+model FeatureFlag {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  enabled   Boolean  @default(false)
+  payload   Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ConfigValue {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  value         Json
+  note          String?
+  sourceUrl     String?
+  validFrom     DateTime
+  lastCheckedAt DateTime
+  verify        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  title     Json // localized or { key, params }
+  href      String?
+  payload   Json?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  name      String
+  userId    String?
+  anonId    String?
+  caseId    String?
+  track     Track?
+  path      String?
+  props     Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name, createdAt])
+}
+
+model SavedView {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  query     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model InvoiceSequence {
+  id        String   @id @default("invoice")
+  next      Int      @default(1)
+  updatedAt DateTime @updatedAt
+}

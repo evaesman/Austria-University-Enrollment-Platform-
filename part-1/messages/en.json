@@ -1,0 +1,2061 @@
+{
+  "common": {
+    "appName": "Study Austria",
+    "loading": "Loading…",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "submit": "Submit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "more": "More",
+    "language": "Language",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't load this page. Please try again.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for doesn't exist or was moved.",
+    "goHome": "Go to the home page",
+    "skipToContent": "Skip to content",
+    "verify": "verify",
+    "lastChecked": "Last checked {date}",
+    "source": "Source",
+    "ai": "AI",
+    "required": "Required",
+    "optional": "optional",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications yet.",
+    "markAllRead": "Mark all as read",
+    "menu": "Menu",
+    "openMenu": "Open menu"
+  },
+  "compliance": {
+    "guidanceNote": "We provide guidance and document preparation. We are not lawyers and do not provide legal advice or represent you before authorities. You submit all applications yourself.",
+    "guidanceShort": "Guidance only, not legal advice",
+    "noGuarantee": "No guarantee of admission, a visa or an Erasmus place.",
+    "referral": "This question needs official advice. Free help: ÖH counselling, OeAD, the immigration authority.",
+    "draftLegal": "Draft, have it checked before launch."
+  },
+  "nav": {
+    "home": "Home",
+    "programs": "Programs",
+    "quiz": "Orientation quiz",
+    "freeChecklist": "Free checklist",
+    "pricing": "Pricing",
+    "stories": "Stories",
+    "guides": "Guides & FAQ",
+    "book": "Book a free call",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "myAccount": "My account",
+    "backOffice": "Back office",
+    "cookieSettings": "Cookie settings"
+  },
+  "app": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "profile": "Profile",
+      "choice": "Orientation & choice",
+      "checklist": "Checklist",
+      "documents": "Documents",
+      "applicationsA": "Application & permit",
+      "applicationsB": "Applications",
+      "requests": "Requests",
+      "chat": "Chat with agent",
+      "billing": "Package & payments"
+    }
+  },
+  "office": {
+    "nav": {
+      "cases": "Case queue",
+      "chat": "Chat inbox",
+      "exceptions": "Exception cases",
+      "rules": "Rules database",
+      "analytics": "Analytics",
+      "admin": "Admin",
+      "calls": "Calls"
+    },
+    "roles": {
+      "STUDENT": "Student",
+      "AGENT": "Agent",
+      "SENIOR_AGENT": "Senior agent",
+      "RULES_OWNER": "Rules owner",
+      "ADMIN": "Admin"
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Welcome back. Sign in to continue with your case.",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Choose your track and package. You can change the package later.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "name": "Full name",
+    "forgotPassword": "Forgot password?",
+    "orMagicLink": "or get a sign-in link by email",
+    "sendMagicLink": "Email me a sign-in link",
+    "invalidCredentials": "Email or password is incorrect.",
+    "rateLimited": "Too many attempts. Please wait a minute and try again.",
+    "noAccount": "No account with this email. Please create one first.",
+    "haveAccount": "Already have an account?",
+    "needAccount": "New here?",
+    "track": "Track",
+    "trackA": "Degree in Austria (from Russia or Ukraine)",
+    "trackB": "Erasmus semester abroad (Austrian university students)",
+    "package": "Package",
+    "acceptTerms": "I accept the <terms>terms</terms> and have read the <privacy>privacy policy</privacy>.",
+    "mustAccept": "Please accept the terms and privacy policy.",
+    "emailTaken": "An account with this email already exists.",
+    "verifyTitle": "Check your email",
+    "verifyBody": "We sent you a link. Open it on this device to continue. The link is valid for 30 minutes.",
+    "emailVerified": "Your email address is confirmed.",
+    "verifyFailed": "This link is invalid or has expired.",
+    "resetTitle": "Reset your password",
+    "resetSubtitle": "Enter your email and we'll send you a link to choose a new password.",
+    "resetSend": "Send reset link",
+    "resetSent": "If an account exists for this email, we've sent a reset link.",
+    "newPassword": "New password",
+    "setPassword": "Set new password",
+    "resetDone": "Your password was changed. You can sign in now.",
+    "demoAccounts": "Demo accounts (development only)",
+    "invalidForm": "Please check the highlighted fields."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "min": "Must be at least {min} characters."
+  },
+  "dashboard": {
+    "greeting": "Hello, {name}",
+    "trackA": "Degree in Austria",
+    "trackB": "Erasmus semester",
+    "noCase": "You don't have an active case yet.",
+    "stepper": "Your progress",
+    "seeAll": "See all",
+    "next": {
+      "title": "Next step",
+      "blocked": "Something was returned. Please check the comment and fix it.",
+      "due": "Finish by {date}",
+      "noDate": "No fixed date",
+      "allDone": "Nothing to do right now. We'll let you know when there's a next step.",
+      "none": "Your checklist isn't ready yet. Complete your profile to get it.",
+      "progress": "{done} of {total} steps done",
+      "openChecklist": "Open checklist",
+      "actions": {
+        "upload": "Upload",
+        "form": "Fill in form",
+        "pay": "Pay",
+        "book": "See how to book",
+        "open": "Open"
+      },
+      "overdue": "This was due on {date}. Please do it as soon as you can, or ask your agent."
+    },
+    "deadlines": {
+      "title": "Deadlines",
+      "none": "No upcoming deadlines.",
+      "buffer": "Aim to finish by {date} ({days} days before the deadline).",
+      "inBuffer": "The deadline is close. Please finish this soon."
+    },
+    "documents": {
+      "title": "Documents",
+      "approved": "approved",
+      "inReview": "being checked",
+      "returned": "returned",
+      "missing": "still to upload"
+    },
+    "shortlist": {
+      "title": "Shortlist",
+      "open": "Open orientation",
+      "empty": "You haven't saved any programs yet.",
+      "target": "Your target",
+      "more": "and {count} more"
+    }
+  },
+  "notify": {
+    "docApproved": "Your document \"{doc}\" was approved.",
+    "docReturned": "Your document \"{doc}\" was returned: please check the notes.",
+    "formApproved": "Your form \"{form}\" was approved.",
+    "formReturned": "Your form \"{form}\" was returned: please check the notes.",
+    "chatMessage": "New message from {name}.",
+    "chatEscalated": "A student asked to talk to a person.",
+    "requestUpdated": "Your request was updated.",
+    "deadlineReminder": "Reminder: \"{title}\" is due in {days} days.",
+    "part2Due": "Part 2 of your package fee is now due.",
+    "ruleChanged": "A rule that affects your case changed. Your checklist was updated.",
+    "newStudentMessage": "New chat message from {name}.",
+    "caseAssigned": "A case was assigned to you.",
+    "rulesDueReview": "{count} rules are due for review.",
+    "deletionScheduled": "Your account will be deleted on {date}. You can cancel this in your profile.",
+    "deletionCancelled": "Account deletion was cancelled.",
+    "chatReply": "{name} replied in your chat.",
+    "formReadyForReview": "Form \"{form}\" is ready for review.",
+    "formSubmittedByStudent": "The student submitted \"{form}\".",
+    "requestNew": "New request from a student.",
+    "requestUpdatedStaff": "A student replied to a request.",
+    "telegramConnected": "Telegram is connected. You'll get your notifications here.",
+    "telegramBadCode": "This link has expired or was already used. Create a new one in your profile.",
+    "telegramHelp": "To connect, open your profile on the website and press \"Connect Telegram\".",
+    "paymentReceived": "Payment received. Your invoice is in Package & payments.",
+    "refundIssued": "A refund was issued. The credit note is in Package & payments.",
+    "casesAssigned": "{count, plural, one {# case was} other {# cases were}} assigned to you.",
+    "caseException": "An agent marked a case as an exception.",
+    "callBooked": "New call booked: {name}, {when}.",
+    "callRescheduled": "Call moved: {name}, now {when}.",
+    "callCancelled": "Call cancelled: {name}, {when}."
+  },
+  "status": {
+    "TODO": "Not started",
+    "IN_PROGRESS": "In progress",
+    "IN_REVIEW": "In review",
+    "DONE": "Done",
+    "BLOCKED": "Blocked",
+    "NOT_APPLICABLE": "Not needed",
+    "UPLOADED": "Uploaded",
+    "AI_CHECKING": "AI checking",
+    "AI_FLAGGED": "Needs attention",
+    "IN_HUMAN_REVIEW": "In review",
+    "APPROVED": "Approved",
+    "RETURNED": "Returned",
+    "MISSING": "Missing",
+    "DRAFT": "Draft",
+    "READY_FOR_REVIEW": "Ready for review",
+    "SUBMITTED_BY_STUDENT": "Submitted",
+    "OPEN": "Open",
+    "WAITING_STUDENT": "Waiting for you",
+    "RESOLVED": "Resolved",
+    "SCHEDULED": "Scheduled",
+    "DUE": "Due",
+    "PENDING": "Pending",
+    "PAID": "Paid",
+    "FAILED": "Failed",
+    "REFUNDED": "Refunded",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived",
+    "ACTIVE": "Active",
+    "COMPLETED": "Paid in full",
+    "CANCELLED": "Cancelled"
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your details decide which steps are on your checklist.",
+    "wizardTitle": "Let's set up your profile",
+    "wizardSubtitle": "A few questions so we can build your personal checklist. It takes about 3 minutes.",
+    "stepOf": "Step {step} of {total}",
+    "wizardSteps": "Steps",
+    "stepAbout": "About you",
+    "stepAboutHint": "Citizenship and status decide your residence route.",
+    "stepEducation": "Education",
+    "stepEducationHint": "Your highest completed education.",
+    "stepLanguages": "Languages and budget",
+    "stepLanguagesHint": "Your current levels. It's fine if you're still learning.",
+    "stepTarget": "Your target",
+    "stepTargetHint": "You can change this later in Orientation & choice.",
+    "stepNotifications": "Notifications",
+    "stepNotificationsHint": "How should we remind you of deadlines?",
+    "citizenship": "Citizenship",
+    "dateOfBirth": "Date of birth",
+    "currentCountry": "Where do you live now?",
+    "protectionStatus": "Status in Austria",
+    "protectionHint": "Displaced-person ID (blue card) issued in Austria.",
+    "protection": {
+      "NONE": "No special status",
+      "UA_DISPLACED_BLUE_CARD": "Displaced person (blue card)",
+      "OTHER": "Other status"
+    },
+    "educationLevel": "Highest education",
+    "education": {
+      "SCHOOL_11Y": "School, 11 years",
+      "COLLEGE_SPO": "College (SPO / technical school)",
+      "BACHELOR": "Bachelor's degree",
+      "SPECIALIST": "Specialist degree",
+      "MASTER": "Master's degree"
+    },
+    "yearsOfUniversityStudy": "Years of university study completed",
+    "yearsHint": "Count only completed years. 0 if none.",
+    "homeUniversity": "Your university in Austria",
+    "programAtHome": "Your study program",
+    "ectsCompleted": "ECTS completed",
+    "germanLevel": "German level",
+    "englishLevel": "English level",
+    "levelNone": "None yet",
+    "budget": "Monthly budget (EUR)",
+    "budgetHint": "Rent and living costs. Helps us suggest cities.",
+    "targetProgram": "Target program",
+    "targetProgramHint": "Not sure yet? Choose later in Orientation & choice.",
+    "targetPartner": "Target host university",
+    "targetSemester": "Start semester",
+    "notDecided": "Not decided yet",
+    "preferredChannel": "Reminders by",
+    "channel": {
+      "EMAIL": "Email",
+      "TELEGRAM": "Telegram"
+    },
+    "telegramOff": "not available yet",
+    "choose": "Choose…",
+    "finish": "Finish and build my checklist",
+    "fieldError": "Please fill in this field.",
+    "country": {
+      "RU": "Russia",
+      "UA": "Ukraine",
+      "AT": "Austria",
+      "DE": "Germany",
+      "PL": "Poland",
+      "CZ": "Czechia",
+      "GE": "Georgia",
+      "AM": "Armenia",
+      "KZ": "Kazakhstan",
+      "RS": "Serbia",
+      "TR": "Türkiye",
+      "OTHER": "Other country"
+    },
+    "saveFailed": "Could not save. Please check the form.",
+    "savedWithDiff": "Saved. Checklist updated: {added} added, {removed} no longer needed.",
+    "diffTitle": "Your checklist will change",
+    "diffSummary": "{added} items added, {removed} no longer needed, {changed} updated.",
+    "diffAdded": "Added",
+    "diffRemoved": "No longer needed",
+    "diffChanged": "Updated",
+    "applyChanges": "Save and update checklist",
+    "account": "Account settings",
+    "language": "Language",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed.",
+    "wrongPassword": "Current password is incorrect.",
+    "passwordTooShort": "The new password needs at least 10 characters.",
+    "passportName": "Name as in your passport (Latin letters)",
+    "passportNameHint": "Surname first, exactly as printed. We use it to spot name differences between your documents.",
+    "data": {
+      "exportTitle": "Export my data",
+      "exportBody": "A ZIP file with your profile, case, checklist, check results and all uploaded files.",
+      "exportButton": "Download ZIP",
+      "deleteTitle": "Delete my account",
+      "deleteBody": "Your account and documents are deleted 7 days after you confirm. You can cancel until then.",
+      "deleteButton": "Delete my account",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "Enter your password to confirm. Deletion happens in 7 days; download your data first if you need it.",
+      "password": "Password",
+      "keep": "Keep my account",
+      "confirmButton": "Delete in 7 days",
+      "wrongPassword": "The password is not correct.",
+      "requested": "Your account will be deleted in 7 days.",
+      "scheduled": "Your account will be deleted on {date}.",
+      "cancel": "Cancel deletion",
+      "cancelled": "Deletion cancelled. Your account stays."
+    },
+    "telegram": {
+      "title": "Telegram",
+      "body": "Get reminders and replies in Telegram.",
+      "connect": "Connect Telegram",
+      "openBot": "Open our bot and press Start. The link works for 15 minutes.",
+      "openButton": "Open Telegram",
+      "codeHint": "Or send the bot:",
+      "devMode": "Development mode: there is no real bot. Use the button below to link this account.",
+      "devConfirm": "Link (dev)",
+      "done": "I've done it",
+      "connected": "Telegram is connected.",
+      "disconnect": "Disconnect",
+      "disconnected": "Telegram disconnected.",
+      "failed": "Couldn't connect Telegram. Please try again."
+    }
+  },
+  "checklist": {
+    "title": "Checklist",
+    "subtitle": "Every step for your case, from published rules. Document steps finish when a team member approves the document.",
+    "empty": "No checklist yet",
+    "emptyBody": "Complete your profile and we'll build your checklist.",
+    "completeProfile": "Complete profile",
+    "progress": "Progress",
+    "progressDetail": "{done} of {total} steps done",
+    "category": {
+      "DOCUMENT": "Documents",
+      "FORM": "Forms and applications",
+      "EXAM": "Exams and language",
+      "PAYMENT": "Payments",
+      "APPOINTMENT": "Appointments",
+      "ARRIVAL": "Arrival",
+      "OTHER": "Good to know"
+    },
+    "dueBy": "Finish by {date}",
+    "warning": "Warning",
+    "uploadHere": "Upload here",
+    "askAbout": "Ask about this",
+    "markDone": "Mark as done",
+    "docItemHint": "Finishes when a team member approves your document.",
+    "cannotMark": "This step can't be marked done by you.",
+    "notApplicable": "{count, plural, one {# step no longer needed} other {# steps no longer needed}}",
+    "naNote": "No longer needed after a change on {date}. Kept because it already had progress or documents."
+  },
+  "rules": {
+    "title": "Rules database",
+    "subtitle": "Published rules generate every student's checklist. Each rule cites its source.",
+    "newRule": "New rule",
+    "trackA": "Track A (degree)",
+    "trackB": "Track B (Erasmus)",
+    "status": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "ARCHIVED": "Archived"
+    },
+    "dueForReview": "Due for review",
+    "due": "review due",
+    "searchKey": "Search by key",
+    "empty": "No rules match these filters.",
+    "key": "Key",
+    "keyHint": "Stable id, e.g. A.ru.permit. Can't change later.",
+    "ruleTitle": "Title",
+    "track": "Track",
+    "statusCol": "Status",
+    "lastCheckedCol": "Last checked",
+    "owner": "Owner",
+    "basics": "Basics",
+    "sourceUrl": "Source URL",
+    "sourceName": "Source name",
+    "reviewInterval": "Review every (days)",
+    "verifyFlag": "Values need verification (shows a \"verify\" badge)",
+    "texts": "Texts",
+    "textsHint": "Shown to students as the checklist item. Markdown: **bold**, lists, links. Use {{tuition}}, {{oehFee}}, {{insurance}}, {{grantMin}}, {{grantMax}} for config values.",
+    "instructions": "Instructions",
+    "conditions": "Conditions",
+    "conditionsHint": "When does a case need this item?",
+    "jsonEditor": "Edit as JSON",
+    "visualEditor": "Visual editor",
+    "invalidJson": "The JSON is not valid.",
+    "produces": "Checklist item",
+    "producesHint": "What the student sees and when it's due. The case's buffer days are subtracted from the due date.",
+    "category": "Category",
+    "documentType": "Required document",
+    "dueRelativeTo": "Due relative to",
+    "noDue": "No due date",
+    "offsetDays": "Offset (days)",
+    "offsetHint": "Negative = before the anchor date.",
+    "order": "Order",
+    "isWarning": "Show as a warning",
+    "createsDeadline": "Show in deadlines and send reminders",
+    "markChecked": "Mark as checked today",
+    "markedChecked": "Marked as checked today.",
+    "archive": "Archive",
+    "saveDraft": "Save draft",
+    "saveAsNewVersion": "Save as new draft version",
+    "draftSaved": "Draft saved.",
+    "keyExists": "A rule with this key already exists.",
+    "publish": "Publish",
+    "publishTitle": "Publish {key} v{version}",
+    "impact": "This change affects {count} of {total} open cases.",
+    "pushUpdates": "Update the checklists of affected cases now and notify the students",
+    "published": "Published. {count, plural, =0 {No cases updated.} one {# case updated.} other {# cases updated.}}",
+    "preview": "Preview",
+    "previewHint": "Pick a sample profile to see the checklist it would get with this version.",
+    "sampleProfile": "Sample profile",
+    "runPreview": "Show checklist",
+    "previewMatches": "This rule applies to this profile (highlighted).",
+    "previewNoMatch": "This rule does not apply to this profile.",
+    "versions": "Versions",
+    "builder": {
+      "groupType": "Group type",
+      "all": "All of",
+      "any": "Any of",
+      "allHint": "every condition must match",
+      "anyHint": "at least one must match",
+      "not": "Not",
+      "addCondition": "Condition",
+      "addGroup": "Group",
+      "addNot": "Not",
+      "remove": "Remove",
+      "fact": "Fact",
+      "op": "Operator",
+      "value": "Value",
+      "ops": {
+        "eq": "equals",
+        "neq": "does not equal",
+        "in": "is one of",
+        "gte": "≥",
+        "lte": "≤",
+        "exists": "is set"
+      }
+    }
+  },
+  "documents": {
+    "types": {
+      "PASSPORT": "Passport",
+      "SCHOOL_CERTIFICATE": "School-leaving certificate",
+      "SCHOOL_TRANSCRIPT": "School transcript (grades)",
+      "DIPLOMA": "University diploma",
+      "DIPLOMA_SUPPLEMENT": "Diploma supplement",
+      "APOSTILLE": "Apostille",
+      "CERTIFIED_TRANSLATION": "Certified translation",
+      "CRIMINAL_RECORD": "Police clearance certificate",
+      "BIRTH_CERTIFICATE": "Birth certificate",
+      "NAME_CHANGE": "Name-change certificate",
+      "LANGUAGE_CERT": "Language certificate",
+      "CV": "CV",
+      "MOTIVATION_LETTER": "Motivation letter",
+      "LEARNING_AGREEMENT": "Learning agreement",
+      "PROOF_OF_FUNDS": "Proof of funds",
+      "INSURANCE": "Health insurance",
+      "ACCOMMODATION": "Proof of accommodation",
+      "DISPLACED_ID": "Displaced person ID (blue card)",
+      "OTHER": "Other document"
+    },
+    "title": "Documents",
+    "subtitle": "Upload your documents here. We check each file automatically, then a person reviews it.",
+    "noCase": "You don't have an active case yet.",
+    "missingTitle": "Still needed ({count})",
+    "due": "Due {date}",
+    "uploadThis": "Upload",
+    "yourDocuments": "Your documents",
+    "empty": "No documents yet",
+    "emptyBody": "Start with your passport. Use the upload box on this page.",
+    "upload": {
+      "title": "Upload a document",
+      "hint": "PDF, JPG, PNG or HEIC, up to 20 MB. A clear scan of every page works best.",
+      "type": "Document type",
+      "pickType": "Choose the document type",
+      "drop": "Drag a file here",
+      "limits": "PDF, JPG, PNG, HEIC · max. 20 MB",
+      "choose": "Choose file",
+      "camera": "Take a photo",
+      "uploading": "Uploading… {pct}%",
+      "done": "Uploaded. The automatic check is running."
+    },
+    "errors": {
+      "tooLarge": "The file is larger than 20 MB.",
+      "badFormat": "Only PDF, JPG, PNG and HEIC files can be uploaded.",
+      "rateLimited": "Too many uploads. Please wait a minute.",
+      "forbidden": "You can't upload to this case.",
+      "infected": "This file was blocked by the security scan.",
+      "network": "Connection lost. Please try again.",
+      "unknown": "Upload failed. Please try again."
+    },
+    "detail": {
+      "back": "All documents",
+      "download": "Download",
+      "checkTitle": "Check result",
+      "checking": "Checking your document…",
+      "noProblems": "The automatic check found no problems. A person will confirm.",
+      "approvedBy": "Approved by your agent",
+      "returnedBy": "Returned by your agent",
+      "disclaimer": "This check is guidance, not legal advice. The university decides what it accepts.",
+      "replace": "Upload a new version",
+      "history": "Version history",
+      "version": "Version {n}",
+      "open": "Open",
+      "delete": "Delete document",
+      "deleteTitle": "Delete this document?",
+      "deleteBody": "The document and its versions will be removed from your list. You can upload it again later.",
+      "cancel": "Cancel",
+      "deleted": "Document deleted.",
+      "deleteFailed": "This document can't be deleted."
+    },
+    "findings": {
+      "UNREADABLE": "The file is hard to read. Please upload a sharper scan or photo of the whole page.",
+      "WRONG_TYPE": "This looks like a different document ({detected}). Please check you picked the right type.",
+      "NAME_MISMATCH": "The name on this document ({name}) is different from your passport name ({reference}). You may need a name-change certificate.",
+      "TRANSLITERATION_VARIANT": "The name is spelled differently ({name} vs. {reference}). This is often fine; your agent will check.",
+      "DATE_MISMATCH": "The date of birth on this document ({found}) does not match your profile ({expected}).",
+      "PASSPORT_EXPIRES": "Your passport expires on {date}, before the end of your first semester. Plan to renew it before applying for a residence permit.",
+      "LOW_CONFIDENCE": "The automatic check was not fully sure. A person will look at it.",
+      "AI_UNAVAILABLE": "The automatic check is not available right now. A person will check it.",
+      "PERSON_ONLY": "For your privacy, identity documents are checked by a person only.",
+      "NOT_READ_AUTOMATICALLY": "The automatic check could not read this file. A person will check it."
+    },
+    "review": {
+      "comment": "Comment to the student (in {lang})",
+      "commentPlaceholder": "Required when returning. Say what to fix.",
+      "templates": "Comment templates",
+      "approve": "Approve",
+      "return": "Return to student",
+      "noteRequired": "Add a comment so the student knows what to fix.",
+      "approved": "Document approved.",
+      "returned": "Document returned to the student.",
+      "errors": {
+        "notReviewable": "This document was already reviewed.",
+        "noteRequired": "Add a comment so the student knows what to fix.",
+        "unknown": "Something went wrong. Please try again."
+      }
+    },
+    "templateLabels": {
+      "blurry": "Blurry",
+      "missingPages": "Pages missing",
+      "apostille": "Needs apostille",
+      "translation": "Needs translation",
+      "nameMismatch": "Name differs",
+      "wrongDocument": "Wrong document"
+    },
+    "templates": {
+      "blurry": "The scan is not sharp enough. Please upload a clear scan of every page (no photos at an angle).",
+      "missingPages": "Some pages are missing. Please upload all pages in one PDF, including the back side.",
+      "apostille": "This document needs an apostille. Please upload it together with the apostille.",
+      "translation": "Please add a certified German or English translation of this document.",
+      "nameMismatch": "The name differs from your passport. Please upload a name-change certificate (for example a marriage certificate) with apostille and translation.",
+      "wrongDocument": "This is not the document we need here. Please check the checklist item and upload the right one."
+    }
+  },
+  "stages": {
+    "DOCUMENTS": "Documents",
+    "APPLIED": "Applied",
+    "ADMITTED": "Admitted",
+    "PERMIT": "Residence permit",
+    "ARRIVED": "Arrived",
+    "NOMINATED": "Nominated",
+    "ACCEPTED": "Accepted by host",
+    "LEARNING_AGREEMENT": "Learning agreement",
+    "DEPARTED": "Departed",
+    "CLOSED": "Closed"
+  },
+  "cases": {
+    "title": "Case queue",
+    "subtitle": "Cases assigned to you. Lowest risk score first: fewest days left before the next deadline.",
+    "filters": {
+      "all": "All",
+      "needsReview": "Documents to review",
+      "trackA": "Track A",
+      "trackB": "Track B"
+    },
+    "empty": "No cases match.",
+    "cols": {
+      "student": "Student",
+      "track": "Track",
+      "target": "Target",
+      "stage": "Stage",
+      "toReview": "To review",
+      "agent": "Agent",
+      "updated": "Updated",
+      "deadline": "Next deadline",
+      "risk": "Risk",
+      "aiFlags": "AI flags",
+      "unread": "Unread",
+      "mode": "Chat mode"
+    },
+    "exception": "Exception",
+    "unassigned": "Unassigned",
+    "back": "Case queue",
+    "trackLabel": "Track {track}",
+    "tabsLabel": "Case sections",
+    "tabs": {
+      "overview": "Overview",
+      "checklist": "Checklist",
+      "documents": "Documents",
+      "chat": "Chat",
+      "forms": "Forms",
+      "payments": "Payments",
+      "requests": "Requests"
+    },
+    "overview": {
+      "email": "Email",
+      "language": "Language",
+      "package": "Package",
+      "agent": "Agent",
+      "handlerMode": "Chat mode"
+    },
+    "documents": {
+      "empty": "No documents uploaded yet.",
+      "viewsAudited": "Views are logged.",
+      "aiCheck": "Automatic check",
+      "aiResult": "AI result: {result}",
+      "extracted": "Read from the document",
+      "approvedBy": "Approved by {name}",
+      "returnedBy": "Returned by {name}",
+      "decision": "Decision",
+      "fields": {
+        "fullNameLatin": "Name (Latin)",
+        "fullNameNative": "Name (Cyrillic)",
+        "dateOfBirth": "Date of birth",
+        "issueDate": "Issued",
+        "expiryDate": "Expires",
+        "issuingCountry": "Country",
+        "documentLanguage": "Language",
+        "hasApostille": "Apostille",
+        "isTranslation": "Translation",
+        "documentNumberPresent": "Number present (not stored)",
+        "confidence": "Confidence"
+      }
+    },
+    "stageControl": {
+      "label": "Stage",
+      "save": "Change stage",
+      "saved": "Stage changed.",
+      "failed": "Couldn't change the stage."
+    },
+    "subtitleAll": "All cases. Lowest risk score first: fewest days left before the next deadline.",
+    "escalated": "Chat escalated",
+    "queue": {
+      "search": "Search",
+      "searchPlaceholder": "Name or email",
+      "track": "Track",
+      "stage": "Stage",
+      "mode": "Chat mode",
+      "agent": "Agent",
+      "all": "All",
+      "allAgents": "All agents",
+      "me": "Me",
+      "sort": "Sort by",
+      "sorts": {
+        "risk": "Risk score",
+        "deadline": "Next deadline",
+        "updated": "Last update",
+        "student": "Student name"
+      },
+      "needsReview": "Documents to review",
+      "exceptionsOnly": "Exceptions",
+      "views": "Saved views:",
+      "noViews": "none yet",
+      "deleteView": "Delete view {name}",
+      "saveView": "Save view",
+      "saveHint": "Choose a filter first",
+      "viewName": "Name of the view",
+      "viewActive": "Showing saved view \"{name}\".",
+      "editFilters": "Change the filters",
+      "save": "Save",
+      "selected": "{count, plural, =0 {No cases selected} one {# case selected} other {# cases selected}}",
+      "assignTo": "Assign to…",
+      "unassign": "Nobody (unassign)",
+      "assign": "Assign",
+      "assigned": "{count, plural, =0 {Nothing changed} one {# case reassigned} other {# cases reassigned}}",
+      "selectAll": "Select all cases",
+      "selectCase": "Select {name}",
+      "riskHelp": "Days to the nearest deadline minus open blocking checklist items. Lower is more urgent.",
+      "errors": {
+        "tooMany": "You can keep up to 20 views. Delete one first.",
+        "unknown": "That didn't work. Please try again."
+      }
+    }
+  },
+  "chat": {
+    "title": "Chat with agent",
+    "noCase": "Your chat opens once your case is set up.",
+    "empty": "No messages yet. Ask anything about your application.",
+    "emptyStaff": "No messages in this case yet.",
+    "loadOlder": "Load earlier messages",
+    "assistantName": "AI assistant",
+    "you": "You",
+    "aiBadge": "AI",
+    "internalNote": "Internal note",
+    "openInVault": "Open",
+    "basedOn": "Based on: {label}",
+    "checked": "checked {date}",
+    "sent": "Sent",
+    "read": "Read",
+    "placeholder": "Write a message…",
+    "internalPlaceholder": "Internal note, only staff can see it…",
+    "composerLabel": "Message",
+    "send": "Send",
+    "attach": "Attach a document",
+    "attachFromVault": "From my documents",
+    "uploadNew": "Upload a new file",
+    "removeAttachment": "Remove {name}",
+    "internalToggle": "Internal note (staff only)",
+    "vault": {
+      "title": "Attach from your documents",
+      "empty": "No documents yet.",
+      "attach": "Attach"
+    },
+    "chips": {
+      "nextStep": "What's my next step?",
+      "deadline": "When is my deadline?",
+      "returned": "Why was my document returned?"
+    },
+    "askAbout": "About “{title}”: ",
+    "talkToPerson": "Talk to a person",
+    "escalatedNote": "A team member will reply within {hours} working hours.",
+    "reconnecting": "Reconnecting… new messages may take a few seconds.",
+    "unassigned": "Your case will be assigned within 1 working day. Messages you send now will be read by the first available agent.",
+    "online": "Online",
+    "away": "Away",
+    "languages": "Speaks {list}",
+    "workingHours": "Mon–Fri {from}–{to} (your time)",
+    "typicalReplyHours": "Usually replies within {hours} h",
+    "typicalReplyMins": "Usually replies within {mins} min",
+    "ourTeam": "our team",
+    "modeLabel": {
+      "HUMAN": "You're chatting with <b>{name}</b>.",
+      "AI_ASSISTED": "Replies are drafted with AI and checked by <b>{name}</b>.",
+      "AI_AUTONOMOUS": "You're chatting with our <b>AI assistant</b>. Ask for a person at any time."
+    },
+    "modeName": {
+      "HUMAN": "Human",
+      "AI_ASSISTED": "AI-assisted",
+      "AI_AUTONOMOUS": "AI (autonomous)"
+    },
+    "staffMode": {
+      "HUMAN": "You answer every message.",
+      "AI_ASSISTED": "The AI drafts a reply; you check and send it.",
+      "AI_AUTONOMOUS": "The AI answers and hands over to you when unsure."
+    },
+    "modeSwitch": "Who answers",
+    "flagOverride": "The global AI auto-reply switch is on, so every case uses the AI assistant.",
+    "escalated": "Waiting for a person",
+    "handBack": "Hand back to AI",
+    "draft": {
+      "title": "AI draft (not sent)",
+      "editing": "Editing the AI draft",
+      "confidence": "Confidence {value}%",
+      "needsHuman": "The AI suggests a person answers this",
+      "postCheckFailed": "Contains a date or amount that is not in the case data. Check it before sending.",
+      "noText": "No suggested text.",
+      "sendAsIs": "Send as is",
+      "edit": "Edit and send",
+      "discard": "Discard"
+    },
+    "system": {
+      "escalatedByStudent": "You asked for a person. A team member will reply within {hours} working hours.",
+      "escalatedByAi": "I can't answer this reliably, so I've passed it to a team member. They'll reply within {hours} working hours.",
+      "sensitiveEscalation": "This question needs a person: the assistant can't give legal advice. A team member will reply within {hours} working hours. Meanwhile, these official services can help:",
+      "afterHours": "Our team is offline right now (working hours {start}–{end}, Vienna time). We'll reply within {hours} working hours.",
+      "sensitiveNote": "Sensitive topic ({topic}): no AI draft was made. Consider a referral.",
+      "mode": {
+        "HUMAN": "From now on, a team member answers your messages.",
+        "AI_ASSISTED": "From now on, replies are drafted with AI and checked by a team member.",
+        "AI_AUTONOMOUS": "From now on, our AI assistant answers first. You can ask for a person at any time."
+      }
+    },
+    "referral": {
+      "OEH": "ÖH: Austrian Students' Union advice",
+      "OEAD": "OeAD: Austria's agency for education and internationalisation",
+      "IMMIGRATION_AUTHORITY": "Migration portal of the Austrian government",
+      "UNIVERSITY_ADMISSIONS": "Study choice portal (studienwahl.at)",
+      "OTHER": "Austrian public services portal"
+    },
+    "errors": {
+      "failed": "Couldn't send. Please try again.",
+      "rateLimited": "You're sending messages too fast. Wait a moment.",
+      "forbidden": "You can't do this here.",
+      "empty": "Write a message or attach a file.",
+      "notFound": "This conversation no longer exists.",
+      "tooLarge": "The file is larger than 20 MB.",
+      "upload": "Upload failed. Use a PDF, JPG, PNG or HEIC file."
+    },
+    "inbox": {
+      "title": "Chat inbox",
+      "description": "People who asked for a person and the longest waits come first. Reply target: {hours} working hours.",
+      "empty": "No conversations yet.",
+      "escalated": "Asked for a person",
+      "unread": "{count} new",
+      "systemUpdate": "Status update",
+      "from": {
+        "AGENT": "Team",
+        "AI": "AI"
+      },
+      "waiting": "Waiting {time}",
+      "overdue": "Over SLA: {hours} h",
+      "minutes": "{n} min",
+      "hours": "{n} h"
+    },
+    "card": {
+      "title": "Chat with agent",
+      "with": "Your agent: {name}",
+      "unassigned": "An agent will be assigned within 1 working day.",
+      "open": "Open chat"
+    }
+  },
+  "forms": {
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "intro": "We pre-fill your forms from your profile and checked documents. Check every field, send the form for review, then submit it yourself on the official site.",
+    "none": "No forms yet",
+    "noneHint": "Forms appear here when your checklist needs them.",
+    "noneStaff": "This case has no forms yet. They are created from the checklist.",
+    "kinds": {
+      "UNI_APPLICATION": "University application",
+      "RESIDENCE_PERMIT": "Residence permit (student)",
+      "ERASMUS_HOME_APPLICATION": "Erasmus+ application at home",
+      "HOST_APPLICATION": "Application to the host university",
+      "LEARNING_AGREEMENT": "Learning Agreement"
+    },
+    "kindHints": {
+      "UNI_APPLICATION": "The data you enter in the university's online application.",
+      "RESIDENCE_PERMIT": "The data for your residence permit application, with the proof-of-funds calculator.",
+      "ERASMUS_HOME_APPLICATION": "The data for your home university's Erasmus+ call.",
+      "HOST_APPLICATION": "The data for the host university's online application after nomination.",
+      "LEARNING_AGREEMENT": "Your courses and ECTS at the host university."
+    },
+    "open": {
+      "DRAFT": "Fill in",
+      "READY_FOR_REVIEW": "View",
+      "APPROVED": "Submit it",
+      "RETURNED": "Fix it",
+      "SUBMITTED_BY_STUDENT": "View"
+    },
+    "statusHint": {
+      "DRAFT": "Check the pre-filled fields, fill in the rest and send the form for review.",
+      "READY_FOR_REVIEW": "Your agent is checking this form. You'll get a notification when it's done.",
+      "APPROVED": "Approved. Submit it yourself on the official site, following the steps below.",
+      "RETURNED": "Your agent returned this form. Fix the fields mentioned in the note and send it again.",
+      "SUBMITTED_BY_STUDENT": "You submitted this form. Keep the confirmation you received."
+    },
+    "statusHintStaff": {
+      "DRAFT": "The student is still filling in this form.",
+      "READY_FOR_REVIEW": "Waiting for review.",
+      "APPROVED": "Approved. Waiting for the student to submit it.",
+      "RETURNED": "Returned to the student for changes.",
+      "SUBMITTED_BY_STUDENT": "The student says they submitted it."
+    },
+    "fields": {
+      "surname": "Surname (as in passport)",
+      "givenNames": "Given names (as in passport)",
+      "dateOfBirth": "Date of birth",
+      "citizenship": "Citizenship",
+      "email": "Email",
+      "phone": "Phone",
+      "university": "University",
+      "program": "Study program",
+      "semester": "Semester",
+      "educationLevel": "Highest education",
+      "qualificationDate": "Date of your school or university certificate",
+      "germanLevel": "German level",
+      "englishLevel": "English level",
+      "homeAddress": "Home address",
+      "passportExpiry": "Passport valid until",
+      "addressInAustria": "Address in Austria (if known)",
+      "monthlyRent": "Monthly rent in Austria (EUR)",
+      "insurance": "Health insurance",
+      "requiredFunds": "Funds required for 12 months (EUR)",
+      "availableFunds": "Funds you can show (EUR)",
+      "homeUniversity": "Home university",
+      "programAtHome": "Program at home",
+      "ectsCompleted": "ECTS completed",
+      "hostUniversity": "Host university",
+      "languageOfInstruction": "Language of instruction",
+      "languageLevel": "Level in that language",
+      "motivation": "Motivation",
+      "accommodationNeeded": "Do you need help with accommodation?",
+      "courses": "Courses (one per line: code, title, ECTS)",
+      "totalEcts": "Total ECTS"
+    },
+    "options": {
+      "SCHOOL_11Y": "School (11 years)",
+      "COLLEGE_SPO": "College (SPO)",
+      "BACHELOR": "Bachelor's",
+      "SPECIALIST": "Specialist degree",
+      "MASTER": "Master's",
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "OEGK_SELF": "ÖGK student self-insurance",
+      "PRIVATE": "Private insurance",
+      "EN": "English",
+      "DE": "German",
+      "OTHER": "Other",
+      "YES": "Yes",
+      "NO": "No"
+    },
+    "sources": {
+      "profile": "your profile",
+      "document": "a checked document",
+      "account": "your account",
+      "case": "your case",
+      "calculator": "the calculator",
+      "student": "you"
+    },
+    "funds": {
+      "title": "Proof of funds",
+      "explain": "Monthly amount for your age × 12, plus the part of your rent above the threshold × 12.",
+      "enough": "The funds you entered cover this amount.",
+      "notEnough": "The funds you entered are below this amount.",
+      "updates": "Updates when you save your date of birth, semester or rent.",
+      "verify": "being checked",
+      "checked": "checked {date}",
+      "disclaimer": "Guidance only: the authority decides which amount and which proof it accepts.",
+      "keys": {
+        "funds_monthly_under24": "Monthly amount under 24",
+        "funds_monthly_age24plus": "Monthly amount from 24",
+        "funds_rentThreshold": "Rent threshold per month"
+      }
+    },
+    "guides": {
+      "UNI_APPLICATION": {
+        "s1": "Open the university's online application, create an account and choose your program and semester.",
+        "s2": "Copy the data from this summary. Write your name exactly as in your passport.",
+        "s3": "Upload the documents the university asks for. Your approved files are in your document vault.",
+        "s4": "Submit, save the confirmation, then tell us below."
+      },
+      "RESIDENCE_PERMIT": {
+        "s1": "Book an appointment with the Austrian embassy or consulate responsible for you.",
+        "s2": "Fill in the official application form with the data from this summary and sign it yourself.",
+        "s3": "Bring the originals and copies your checklist lists, with certified translations where needed.",
+        "s4": "Keep the receipt and tell us below. Processing can take several weeks."
+      },
+      "ERASMUS_HOME_APPLICATION": {
+        "s1": "Check your home university's Erasmus+ call and its internal deadline.",
+        "s2": "Fill in the application in your university's system with the data from this summary.",
+        "s3": "Attach the requested documents, submit before the deadline and tell us below."
+      },
+      "HOST_APPLICATION": {
+        "s1": "After your nomination the host university sends you a link to its online application.",
+        "s2": "Fill it in with the data from this summary.",
+        "s3": "Submit before the host deadline and tell us below."
+      },
+      "LEARNING_AGREEMENT": {
+        "s1": "Choose courses from the host university's course catalogue together with your home coordinator.",
+        "s2": "Enter the courses and ECTS in the Online Learning Agreement or your university's form.",
+        "s3": "Sign it and get the signatures of both coordinators, then tell us below."
+      }
+    },
+    "review": {
+      "note": "Note for the student (required when returning)",
+      "noteRequired": "Write a note so the student knows what to fix.",
+      "approve": "Approve",
+      "return": "Return for changes",
+      "approved": "Form approved.",
+      "returned": "Form returned to the student."
+    },
+    "diff": {
+      "field": "Field",
+      "prefilled": "Pre-filled",
+      "current": "Current",
+      "edited": "changed by student",
+      "byStudent": "entered by student",
+      "computed": "calculated"
+    },
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "missing": "Fill in the required fields first."
+    },
+    "dueBy": "Due by {date}",
+    "back": "All forms",
+    "returnedNote": "Note from your agent:",
+    "summary": "Your data for the official form",
+    "print": "Print",
+    "guideTitle": "How to submit it",
+    "selfSubmit": "You submit and sign this yourself. We don't submit anything on your behalf.",
+    "submitted": "I've submitted it",
+    "submittedConfirm": "Confirm that you submitted this form on the official site. Your case moves to the next stage.",
+    "confirmSubmitted": "Yes, I submitted it",
+    "submittedDone": "Noted. Well done!",
+    "submittedOn": "Submitted on {date}",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "sentForReview": "Sent for review.",
+    "prefillHint": "Fields marked as pre-filled come from your profile or checked documents. Please check them.",
+    "choose": "Choose…",
+    "prefilledCheck": "Pre-filled from {source}. Please check.",
+    "required": "Required",
+    "saveDraft": "Save draft",
+    "sendForReview": "Send for review"
+  },
+  "requests": {
+    "title": "Requests",
+    "intro": "Ask your team for something specific: a document check, a call, a translation, a question about a deadline.",
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "list": "Your requests",
+    "empty": "No requests yet",
+    "emptyHint": "Use the form to send your first request.",
+    "emptyStaff": "The student hasn't sent any requests.",
+    "new": "New request",
+    "type": "What do you need?",
+    "types": {
+      "DOCUMENT_REVIEW": "Check a document",
+      "BOOK_CALL": "Book a call",
+      "TRANSLATION_ORDER": "Order a translation",
+      "DEADLINE_QUESTION": "Question about a deadline",
+      "CHANGE_PROGRAM": "Change program or university",
+      "REFUND": "Refund",
+      "OTHER": "Something else"
+    },
+    "typeHints": {
+      "DOCUMENT_REVIEW": "Attach the document from your vault and tell us what to look at.",
+      "BOOK_CALL": "Pick a free slot with your agent. You'll get a confirmation.",
+      "TRANSLATION_ORDER": "Attach the documents to translate. We'll reply with options and a price.",
+      "DEADLINE_QUESTION": "Ask about any date on your checklist.",
+      "CHANGE_PROGRAM": "Tell us what you'd like to change. Your checklist may change too.",
+      "REFUND": "A senior agent handles refunds and replies within two working days.",
+      "OTHER": "Describe what you need."
+    },
+    "pickSlot": "Pick a time (Vienna time)",
+    "noSlots": "No free slots in the next two weeks. Send a request and we'll suggest a time.",
+    "callWith": "with {name}",
+    "callQuestion": "What would you like to talk about? (optional)",
+    "body": "Your message",
+    "attach": "Attach from your documents",
+    "send": "Send request",
+    "created": "Request sent.",
+    "back": "All requests",
+    "handledBy": "Handled by {name}",
+    "assignedTo": "Assigned to {name}",
+    "seniorOnly": "Only a senior agent can answer this request.",
+    "you": "You",
+    "callBooked": "Call booked: {when}",
+    "reply": "Reply",
+    "setStatus": "Status after sending",
+    "statuses": {
+      "IN_PROGRESS": "In progress",
+      "WAITING_STUDENT": "Waiting for the student",
+      "RESOLVED": "Resolved"
+    },
+    "sendReply": "Send",
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "slotRequired": "Pick a time for the call.",
+      "slot": "That time was just taken. Please pick another.",
+      "empty": "Write a message first.",
+      "forbidden": "You can't do this.",
+      "rateLimited": "Too many requests. Please wait a minute."
+    }
+  },
+  "packages": {
+    "features": {
+      "checklist": "Personal checklist from official rules",
+      "documents": "Document vault",
+      "doc_check": "Document check by AI and a person",
+      "chat": "Chat with your agent",
+      "form_prefill": "Pre-filled forms, checked by an agent",
+      "program_ranking": "Program shortlist and ranking",
+      "call_30": "30-minute video call",
+      "letter_review": "Review of your motivation letter",
+      "permit_support": "Residence permit preparation",
+      "arrival_support": "Arrival help (registration, insurance)",
+      "learning_agreement_review": "Learning Agreement review"
+    }
+  },
+  "billing": {
+    "intro": "Your package, payments and invoices.",
+    "noCase": "Your case isn't set up yet. Complete your profile first.",
+    "noPackage": "No package chosen",
+    "noPackageStaff": "This case has no package, so there is nothing to pay.",
+    "cancelled": "Payment cancelled. Nothing was charged.",
+    "mockNote": "Test mode: payments are simulated and no money moves.",
+    "upgradeTitle": "Upgrade",
+    "upgradeDiff": "you pay the difference, {amount}",
+    "upgrade": "Upgrade",
+    "upgradeHint": "Before Part 1 is paid, your package simply changes. Afterwards you pay the difference now and Part 2 stays the same.",
+    "schedule": "Payment schedule",
+    "kinds": {
+      "PART_1": "Part 1",
+      "PART_2": "Part 2",
+      "ADDON": "Upgrade",
+      "REFUND": "Refund"
+    },
+    "paidOn": "Paid on {date}",
+    "part2When": "Due when your case reaches \"{stage}\"",
+    "dueBy": "Due by {date}",
+    "payNow": "Pay now",
+    "open": "Open",
+    "twoParts": "You pay in two parts: Part 1 now, Part 2 when your case reaches \"{stage}\". We'll let you know.",
+    "invoices": "Invoices",
+    "noInvoices": "No invoices yet. You get one for every payment.",
+    "invoice": "Invoice",
+    "creditNote": "Credit note",
+    "downloadInvoice": "Download invoice {number}",
+    "refundHint": "Need a refund? Send a request of type \"Refund\". A senior agent answers within two working days.",
+    "dashboardDue": "Payment due: {amount}",
+    "dashboardPaid": "Paid {paid} of {total}",
+    "payment": "Payment",
+    "amount": "Amount",
+    "status": "Status",
+    "success": {
+      "title": "Payment received",
+      "body": "Thank you. Your invoice is ready.",
+      "pending": "Confirming your payment…",
+      "pendingBody": "This usually takes a few seconds. You can leave this page; we'll email you when it's done.",
+      "back": "Back to payments"
+    },
+    "errors": {
+      "failed": "Something went wrong. Please try again.",
+      "notPayable": "This payment can't be paid right now.",
+      "forbidden": "You can't do this.",
+      "rateLimited": "Too many attempts. Please wait a minute."
+    },
+    "thirdParty": {
+      "title": "Third-party costs",
+      "intro": "Not included in our packages. You pay them directly to the institution; we never charge or mark them up.",
+      "what": "What",
+      "amount": "Approx. amount",
+      "source": "Official source",
+      "varies": "varies",
+      "note": "Amounts are guidance and change; the official source decides.",
+      "items": {
+        "tuition": "Tuition fee (non-EU)",
+        "oeh": "Students' union fee (ÖH)",
+        "permitFee": "Residence permit fee",
+        "insurance": "Health insurance (ÖGK student)",
+        "apostille": "Apostille",
+        "translation": "Certified translation",
+        "travel": "Travel to Austria"
+      },
+      "per": {
+        "semester": "per semester",
+        "month": "per month",
+        "once": "once",
+        "document": "per document",
+        "page": "per page"
+      }
+    },
+    "refund": {
+      "title": "Record a refund",
+      "seniorOnly": "Only a senior agent can record refunds.",
+      "nothing": "No paid payments to refund.",
+      "payment": "Payment",
+      "amount": "Amount (EUR)",
+      "reason": "Reason (shown on the credit note)",
+      "hint": "Answer the student's refund request first. The money goes back the way it was paid, and a credit note is issued.",
+      "submit": "Refund",
+      "done": "Refund recorded.",
+      "badAmount": "Check the amount: it can't be more than what's left to refund.",
+      "failed": "The refund failed. Nothing was recorded."
+    }
+  },
+  "pricing": {
+    "metaTitle": "Packages and prices",
+    "metaDescription": "Guidance packages for studying in Austria, paid in two parts. Third-party costs shown separately.",
+    "title": "Packages and prices",
+    "subtitle": "One-off fees, paid in two parts. Official fees, translations and tuition are not included and are never marked up.",
+    "trackTabs": "Choose your track",
+    "tracks": {
+      "A": "Degree in Austria (RU, UA)",
+      "B": "Erasmus+"
+    },
+    "tiersTitle": "Packages",
+    "popular": "Recommended",
+    "split": "Part 1 {part1} now, Part 2 {part2} later",
+    "tierHints": {
+      "STARTER": "You do the work, we check it.",
+      "GUIDED": "We walk you through every step.",
+      "FULL": "Everything, up to your arrival."
+    },
+    "cta": "Choose this package",
+    "compareTitle": "Compare packages",
+    "feature": "Included",
+    "included": "included",
+    "notIncluded": "not included",
+    "howTitle": "How paying works",
+    "how": {
+      "A": "Part 1 when you start. Part 2 only once you're admitted, so you don't pay the second half before the university says yes. Every payment gets an invoice.",
+      "B": "Part 1 when you start. Part 2 once your home university nominates you. Every payment gets an invoice."
+    },
+    "thirdPartyTitle": "Third-party costs (not included)",
+    "faqTitle": "Questions",
+    "faq": {
+      "guarantee": {
+        "q": "Do you guarantee admission?",
+        "a": "No. Universities and authorities decide. We help you prepare complete, correct applications; you submit and sign them yourself."
+      },
+      "parts": {
+        "q": "Why two payments?",
+        "a": "So you pay the second half only when the first big step worked: admission for degree applicants, nomination for Erasmus."
+      },
+      "thirdParty": {
+        "q": "What isn't included?",
+        "a": "Official fees, tuition, insurance, apostilles and translations. You pay them directly; we show the official amounts and links."
+      },
+      "upgrade": {
+        "q": "Can I upgrade later?",
+        "a": "Yes, any time. You only pay the price difference."
+      },
+      "refund": {
+        "q": "Can I get a refund?",
+        "a": "Send a refund request from your account. A senior agent reviews it; our terms say when a refund applies."
+      },
+      "russia": {
+        "q": "Can I pay from Russia?",
+        "a": "We are still checking which payment methods we can lawfully accept from Russia. Please write to us before you buy."
+      }
+    },
+    "noGuarantee": "No guarantee of admission, a visa or an Erasmus place."
+  },
+  "exceptions": {
+    "title": "Exception cases",
+    "subtitle": "Cases marked as exceptions and chats waiting for a person. Oldest first.",
+    "empty": "No exceptions. Everything runs in the normal flow.",
+    "cols": {
+      "kind": "Type",
+      "reason": "Reason",
+      "owner": "Owner",
+      "age": "Waiting since",
+      "actions": "Actions"
+    },
+    "kinds": {
+      "EXCEPTION": "Exception",
+      "ESCALATION": "Chat escalation"
+    },
+    "chatReason": "Chat: {reason}",
+    "escalationReasons": {
+      "student_request": "the student asked for a person",
+      "ai": "the AI handed over",
+      "needs_human": "the AI said a person should answer",
+      "low_confidence": "the AI wasn't sure enough",
+      "post_check": "the AI reply failed the fact check",
+      "ai_unavailable": "the AI wasn't available",
+      "api_error": "the AI wasn't available",
+      "refusalAppeal": "sensitive topic: refusal or appeal",
+      "legalStatus": "sensitive topic: legal status",
+      "criminalRecord": "sensitive topic: criminal record",
+      "sanctions": "sensitive topic: sanctions",
+      "banking": "sensitive topic: banking"
+    },
+    "openChat": "Open chat",
+    "banner": "Exception since {date}",
+    "mark": {
+      "button": "Mark as exception",
+      "title": "Mark this case as an exception",
+      "description": "The case goes to the exception queue for a senior agent. Say what makes it unusual.",
+      "reason": "Reason",
+      "submit": "Mark as exception",
+      "done": "The case is now in the exception queue.",
+      "reasonRequired": "Please give a reason.",
+      "failed": "That didn't work. Please try again."
+    },
+    "close": {
+      "resolve": "Resolve",
+      "returnToFlow": "Return to normal flow",
+      "resolveTitle": "Resolve the exception",
+      "resolveDescription": "The case leaves the exception queue. Your note is kept in the case history.",
+      "returnTitle": "Return to the normal flow",
+      "returnDescription": "The case leaves the exception queue and an escalated chat goes back to the AI assistant.",
+      "note": "What was done",
+      "submit": "Confirm",
+      "done": "Done. The case left the exception queue.",
+      "noteRequired": "Please add a short note.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "First-party figures from the platform. No personal data.",
+    "from": "From",
+    "to": "To",
+    "track": "Track",
+    "allTracks": "All tracks",
+    "trackA": "Track A (degree)",
+    "trackB": "Track B (Erasmus)",
+    "apply": "Apply",
+    "csv": "Export CSV",
+    "empty": "No data in this period.",
+    "devSample": "[DEV SAMPLE] This database contains generated sample history so the charts have something to show. It is not real usage. A production database has none.",
+    "otherReason": "Other (own comment)",
+    "table": {
+      "show": "Show as table",
+      "week": "Week",
+      "value": "Value",
+      "detail": "Detail"
+    },
+    "aiShare": {
+      "title": "AI share of case steps",
+      "help": "AI steps accepted as is, divided by all completed case steps, per week.",
+      "total": "{accepted} of {total} steps in this period",
+      "point": "{accepted} of {total} steps",
+      "target": "Target {pct}"
+    },
+    "funnel": {
+      "title": "Funnel",
+      "trackNote": "Visitors and quiz count all tracks: they come before a track is chosen.",
+      "conversion": "{pct} of previous",
+      "steps": {
+        "visitors": "Visitors",
+        "quiz": "Finished the quiz",
+        "signup": "Signed up",
+        "part1": "Paid Part 1",
+        "submitted": "Application submitted",
+        "admitted": "Admitted or nominated"
+      }
+    },
+    "humanMinutes": {
+      "title": "Human minutes per case",
+      "help": "Time agents spent on review and replies, divided by the cases they worked on that week.",
+      "value": "{minutes} min",
+      "point": "{minutes} min on {cases} cases"
+    },
+    "returnReasons": {
+      "title": "Top document return reasons"
+    },
+    "stageTime": {
+      "title": "Time per stage",
+      "help": "Average days a case spent in a stage, for stages left in this period.",
+      "days": "{days} days",
+      "n": "{n} cases"
+    },
+    "revenue": {
+      "title": "Revenue per track",
+      "detail": "{gross} paid in {count} payments, {refunds} refunded"
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "subtitle": "Users, packages, feature flags, agent availability and configuration. Every change is logged.",
+    "tabsLabel": "Admin sections",
+    "tabs": {
+      "users": "Users and roles",
+      "packages": "Packages and prices",
+      "flags": "Feature flags",
+      "agents": "Agent availability",
+      "config": "Configuration"
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "errors": {
+      "self": "You can't change your own account here.",
+      "role": "That role isn't allowed.",
+      "notStaff": "Only staff accounts can be changed here.",
+      "exists": "An account with this email already exists.",
+      "price": "Enter a valid price.",
+      "percent": "Part 1 must be between 0 and 100%.",
+      "number": "Enter a number.",
+      "boolean": "Choose true or false.",
+      "empty": "The value can't be empty.",
+      "url": "The source must be an https:// link.",
+      "hours": "Check the working hours: start before end, at least one day.",
+      "slot": "Check the day and times. At most 48 slots at once, in the future.",
+      "booked": "This slot is booked. Cancel the booking first.",
+      "notAgent": "This person isn't an agent.",
+      "notFound": "Not found. Reload the page.",
+      "invalid": "Please check the form.",
+      "unknown": "That didn't work. Please try again."
+    },
+    "users": {
+      "staff": "Staff ({count})",
+      "students": "Students ({count})",
+      "studentsHelp": "Students manage their own accounts. Their data is visible through their case.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "language": "Language",
+      "cases": "Cases",
+      "lastSeen": "Last seen",
+      "joined": "Joined",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "invited": "Invited",
+      "deleted": "Deleted",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "invite": "Invite staff",
+      "inviteTitle": "Invite a staff member",
+      "inviteHelp": "They get an email with a link to choose a password. The link is valid for 7 days.",
+      "sendInvite": "Send invitation",
+      "invitedToast": "Invitation sent to {email}."
+    },
+    "packages": {
+      "help": "New prices apply to orders created from now on. Students who already have an order keep their price.",
+      "trackA": "Track A: degree",
+      "trackB": "Track B: Erasmus+",
+      "current": "Now {price}, Part 1 {pct}%, {orders} orders",
+      "price": "Price (€)",
+      "part1": "Part 1 (%)",
+      "active": "On sale",
+      "inactive": "Not on sale"
+    },
+    "flags": {
+      "on": "{key} is on.",
+      "off": "{key} is off.",
+      "descriptions": {
+        "chat_ai_autoreply": "Global override: every case's chat runs in AI (autonomous) mode.",
+        "ai_doc_check": "AI checks uploaded documents before a person reviews them.",
+        "telegram": "Students can connect Telegram for notifications.",
+        "analytics_cookies": "Show the analytics opt-in in the cookie banner.",
+        "ai_program_ranking": "AI writes a short reason for each program on the quiz result page. Off: rule-based reasons only."
+      }
+    },
+    "agents": {
+      "help": "Working hours show in the chat. Call slots are what students and visitors can book (Vienna time).",
+      "slotSummary": "{total} upcoming call slots, {free} free",
+      "days": "Working days",
+      "dayNames": {
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat",
+        "7": "Sun"
+      },
+      "start": "From",
+      "end": "To",
+      "replyMins": "Typical reply (min)",
+      "languages": "Languages",
+      "slots": "Call slots",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "length": "Length",
+      "minutes": "{n} min",
+      "addSlots": "Add slots",
+      "slotsAdded": "{count, plural, =0 {No new slots (they already exist)} one {# slot added} other {# slots added}}",
+      "noSlots": "No upcoming slots.",
+      "showSlots": "Show {count} slots",
+      "booked": "booked",
+      "deleteSlot": "Delete slot {time}"
+    },
+    "config": {
+      "help": "Values used in checklists, the funds calculator and costs. Each needs a source and a check date. Mark \"verify\" when sources disagree.",
+      "value": "Value",
+      "source": "Source",
+      "validFrom": "Valid from",
+      "note": "Note",
+      "verify": "Needs verification",
+      "verifyBadge": "VERIFY",
+      "markChecked": "Mark as checked today",
+      "checked": "Marked as checked today.",
+      "lastChecked": "Checked {date}",
+      "openSource": "Source"
+    }
+  },
+  "fields": {
+    "computer_science": "Computer science",
+    "engineering": "Engineering",
+    "natural_sciences": "Natural sciences",
+    "medicine": "Medicine",
+    "psychology": "Psychology",
+    "social_sciences": "Social sciences",
+    "economics": "Economics",
+    "business": "Business",
+    "architecture": "Architecture",
+    "arts_humanities": "Arts and humanities"
+  },
+  "quiz": {
+    "title": "Which studies fit you?",
+    "metaTitle": "Study orientation quiz",
+    "intro": "Eleven short questions about your interests and plans. You get three fields that suit you and matching programs in Austria. It takes about three minutes.",
+    "progress": "Question {step} of {total}",
+    "progressLabel": "Quiz progress",
+    "pickUpTo": "Pick up to {n}.",
+    "back": "Back",
+    "next": "Next",
+    "finish": "See my results",
+    "errors": {
+      "incomplete": "Please answer every question.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again."
+    },
+    "questions": {
+      "level": {
+        "title": "What do you want to apply for?",
+        "options": {
+          "BACHELOR": "A bachelor's degree",
+          "MASTER": "A master's degree"
+        }
+      },
+      "language": {
+        "title": "In which language do you want to study?",
+        "options": {
+          "DE": "German",
+          "EN": "English",
+          "ANY": "Either is fine"
+        }
+      },
+      "german": {
+        "title": "How good is your German today?",
+        "options": {
+          "NONE": "I don't speak German yet",
+          "A": "Beginner (A1–A2)",
+          "B": "Intermediate (B1–B2)",
+          "C": "Advanced (C1 or higher)"
+        }
+      },
+      "budget": {
+        "title": "What monthly budget do you expect for living costs?",
+        "options": {
+          "LOW": "Under €900",
+          "MID": "€900 to €1,300",
+          "HIGH": "More than €1,300"
+        }
+      },
+      "city": {
+        "title": "Where would you like to live?",
+        "options": {
+          "Vienna": "Vienna",
+          "Graz": "Graz",
+          "Innsbruck": "Innsbruck",
+          "Linz": "Linz",
+          "Salzburg": "Salzburg",
+          "ANY": "No preference"
+        }
+      },
+      "subjects": {
+        "title": "Which school subjects did you like most?",
+        "options": {
+          "math": "Mathematics",
+          "physics": "Physics",
+          "biology": "Biology or chemistry",
+          "languages": "Languages and literature",
+          "history": "History or social studies",
+          "art": "Art or design",
+          "economics": "Economics",
+          "informatics": "Computer science"
+        }
+      },
+      "enjoy": {
+        "title": "What do you enjoy doing in your free time?",
+        "options": {
+          "puzzles": "Solving puzzles and logic problems",
+          "building": "Building or repairing things",
+          "people": "Talking with people and understanding them",
+          "caring": "Helping people who need care",
+          "creating": "Drawing, writing or making things",
+          "organising": "Organising events or projects",
+          "nature": "Being outdoors and observing nature"
+        }
+      },
+      "strengths": {
+        "title": "What are you good at?",
+        "options": {
+          "logic": "Logical thinking",
+          "communication": "Communicating and presenting",
+          "creativity": "Coming up with ideas",
+          "empathy": "Understanding how others feel",
+          "numbers": "Working with numbers",
+          "detail": "Careful, precise work"
+        }
+      },
+      "workplace": {
+        "title": "Where would you like to work?",
+        "options": {
+          "lab": "In a laboratory",
+          "computer": "Mostly at a computer",
+          "field": "Out in the field, on site",
+          "withPeople": "With people, face to face",
+          "studio": "In a studio or workshop"
+        }
+      },
+      "career": {
+        "title": "Which career sounds most interesting?",
+        "options": {
+          "tech": "Technology and software",
+          "research": "Research and science",
+          "finance": "Finance and management",
+          "public": "Public sector, NGOs, politics",
+          "health": "Healthcare",
+          "culture": "Culture, media, education",
+          "design": "Design and architecture"
+        }
+      },
+      "project": {
+        "title": "Which project would you pick?",
+        "options": {
+          "app": "Build an app",
+          "experiment": "Run an experiment",
+          "startup": "Start a small business",
+          "building": "Design a building",
+          "society": "Study a social problem",
+          "data": "Analyse data to find trends",
+          "machine": "Build a machine or robot"
+        }
+      }
+    },
+    "fieldBlurb": {
+      "computer_science": "Software, algorithms, data and AI.",
+      "engineering": "Designing and building technical systems.",
+      "natural_sciences": "Biology, chemistry, physics and how nature works.",
+      "medicine": "Health, the human body and patient care.",
+      "psychology": "How people think, feel and behave.",
+      "social_sciences": "Society, politics and communication.",
+      "economics": "Markets, policy and economic data.",
+      "business": "Companies, management and finance.",
+      "architecture": "Buildings, spaces and urban design.",
+      "arts_humanities": "Languages, history, culture and the arts."
+    },
+    "reasons": {
+      "field": "Matches your interest in {field}.",
+      "english": "Taught in English.",
+      "german": "Taught in German, and your level fits (needs {level}).",
+      "germanPrep": "Taught in German: you need {level}, so plan a language course.",
+      "bilingual": "Taught in German and English.",
+      "city": "In {city}, as you wanted.",
+      "budgetVienna": "Vienna is the most expensive city: check your budget."
+    },
+    "result": {
+      "title": "Your results",
+      "intro": "Based on your answers, these fields suit you best. The programs below are a starting point, not a recommendation to apply.",
+      "fields": "Fields that fit you",
+      "programs": "Programs to look at",
+      "noPrograms": "No programs in our catalogue match all your answers yet. Try the program finder with fewer filters.",
+      "ai": "AI",
+      "aiTitle": "Written by AI from your answers. Check the details yourself.",
+      "details": "Details",
+      "disclaimer": "This quiz gives orientation only. It is not a guarantee of admission and not legal advice.",
+      "cta": "Create a free account to save your results and get your personal checklist.",
+      "ctaSignedIn": "Your results are saved. Compare programs and pick a target in your account.",
+      "openChoice": "Open my choice",
+      "signUp": "Create free account",
+      "book": "Book a free call"
+    }
+  },
+  "programs": {
+    "title": "Find a program",
+    "metaTitle": "Program finder",
+    "intro": "Browse degree programs at Austrian public universities. Filter by field, level, language and city. Always check the details on the university's site.",
+    "quizHint": "Not sure what to study? Take the 3-minute quiz.",
+    "filters": "Program filters",
+    "search": "Search",
+    "searchPlaceholder": "Program or university",
+    "field": "Field",
+    "degree": "Level",
+    "language": "Language",
+    "city": "City",
+    "any": "Any",
+    "apply": "Show programs",
+    "reset": "Reset filters",
+    "count": "{count, plural, =0 {No programs} one {# program} other {# programs}}",
+    "empty": "No programs match these filters. Try removing one.",
+    "details": "Details",
+    "pagination": "Pages",
+    "degrees": {
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master"
+    },
+    "languages": {
+      "DE": "German",
+      "EN": "English",
+      "DE_EN": "German and English"
+    },
+    "cities": {
+      "Vienna": "Vienna",
+      "Graz": "Graz",
+      "Innsbruck": "Innsbruck",
+      "Linz": "Linz",
+      "Salzburg": "Salzburg"
+    },
+    "tuition": "Tuition (non-EU)",
+    "perSemester": "{amount} per semester",
+    "requirements": "Requirements",
+    "germanReq": "German {level}",
+    "englishReq": "English {level}",
+    "reqBachelor": "School-leaving certificate recognised in Austria (with supplementary exams if required)",
+    "reqMaster": "A relevant bachelor's degree",
+    "windows": "Application windows for non-EU applicants",
+    "winter": "Winter semester {year}",
+    "summer": "Summer semester {year}",
+    "applyBetween": "Apply {start} – {end}",
+    "admissionEnd": "Admission ends {date}",
+    "verify": "To be verified",
+    "source": "University page",
+    "lastChecked": "Last checked {date}",
+    "save": "Save to shortlist",
+    "saved": "On your shortlist",
+    "openChoice": "Open my shortlist",
+    "disclaimer": "Data from university websites, checked on the date shown. Dates and requirements can change: the university's own page decides.",
+    "errors": {
+      "signIn": "Please sign in first.",
+      "full": "Your shortlist is full (20). Remove one first.",
+      "notFound": "This item no longer exists.",
+      "wrongTrack": "This doesn't fit your track.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "choice": {
+    "introA": "Your quiz results and shortlist. Compare up to three programs and set one as your target: your checklist follows it.",
+    "introB": "Your Erasmus partner universities. Shortlist the ones you like and set one as your target: your checklist follows it.",
+    "currentTarget": "Your current target",
+    "noTarget": "No target yet",
+    "target": "Target",
+    "setTarget": "Set as target",
+    "remove": "Remove",
+    "removeLabel": "Remove {name} from shortlist",
+    "previewTitle": "Make {name} your target?",
+    "confirmTarget": "Set as target",
+    "noQuiz": "You haven't taken the quiz yet",
+    "noQuizBody": "Eleven questions help you find fields that suit you.",
+    "takeQuiz": "Take the quiz",
+    "quizTitle": "Your quiz results",
+    "quizOpen": "See results",
+    "quizRetake": "Take again",
+    "emptyShortlist": "Your shortlist is empty",
+    "emptyShortlistBody": "Save programs from the program finder to compare them here.",
+    "findPrograms": "Find programs",
+    "shortlist": "{count, plural, one {Shortlist (# item)} other {Shortlist (# items)}}",
+    "compare": "Compare selected",
+    "compareHint": "Tick up to {max} programs.",
+    "compareTitle": "Side by side",
+    "criterion": "Criterion",
+    "university": "University",
+    "nextWindow": "Next application window",
+    "emptyPartners": "No partners on your shortlist yet",
+    "emptyPartnersBody": "Save partner universities from the list below.",
+    "noHome": "Add your home university first",
+    "noHomeBody": "We list Erasmus partners of your home university.",
+    "openProfile": "Open profile",
+    "partnersTitle": "Erasmus partners of {home}",
+    "country": "Country",
+    "allCountries": "All countries",
+    "filter": "Filter",
+    "places": "{count, plural, one {# place} other {# places}}",
+    "hostDeadline": "Host deadline {date}",
+    "website": "Website",
+    "countries": {
+      "ES": "Spain",
+      "IT": "Italy",
+      "FR": "France",
+      "FI": "Finland",
+      "PL": "Poland",
+      "BE": "Belgium",
+      "SE": "Sweden",
+      "CZ": "Czechia",
+      "DE": "Germany",
+      "NL": "Netherlands",
+      "PT": "Portugal"
+    },
+    "errors": {
+      "signIn": "Please sign in again.",
+      "full": "Your shortlist is full.",
+      "notFound": "This item no longer exists.",
+      "wrongTrack": "This doesn't fit your track.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use essential cookies to keep you signed in. With your OK we also count page visits anonymously to improve the site.",
+    "more": "Details",
+    "essential": "Essential only",
+    "accept": "Allow analytics"
+  },
+  "home": {
+    "metaTitle": "Study in Austria: guidance for applicants from Russia and Ukraine, and Erasmus students",
+    "eyebrow": "Austrian public universities",
+    "title": "Your way to studying in Austria, step by step",
+    "subtitle": "We help applicants from Russia and Ukraine get admitted to Austrian public universities, and Erasmus students prepare their semester. A clear checklist, document checks and a real person when you need one.",
+    "ctaQuiz": "Find your program (3 min)",
+    "ctaBook": "Book a free call",
+    "ctaChecklist": "Or get a free personal checklist as a PDF",
+    "tracksTitle": "Two ways we can help",
+    "seePrices": "See prices",
+    "trackA": {
+      "label": "Degree studies",
+      "title": "Bachelor's or master's in Austria",
+      "body": "For citizens of Russia and Ukraine who want to study a full degree.",
+      "points": [
+        "Which program fits, and what you need for admission",
+        "Recognition, apostille, translations, language certificates",
+        "Application, admission letter, residence permit"
+      ],
+      "cta": "Start with degree studies"
+    },
+    "trackB": {
+      "label": "Erasmus+",
+      "title": "An Erasmus semester abroad",
+      "body": "For students at Austrian universities going abroad, and incoming Erasmus students.",
+      "points": [
+        "Choose a partner university",
+        "Learning agreement and nomination deadlines",
+        "Grant, insurance and housing checklist"
+      ],
+      "cta": "Start with Erasmus"
+    },
+    "stepsTitle": "How it works",
+    "steps": {
+      "orient": {
+        "title": "Get oriented",
+        "body": "Take the quiz, compare programs and set a target. Your checklist adapts to it."
+      },
+      "documents": {
+        "title": "Prepare documents",
+        "body": "Upload your documents. We check every one and tell you exactly what to fix."
+      },
+      "apply": {
+        "title": "Apply",
+        "body": "You submit the application yourself, with our step-by-step guidance and deadline reminders."
+      },
+      "arrive": {
+        "title": "Arrive",
+        "body": "Residence permit, insurance and registration: the checklist continues until you're settled."
+      }
+    },
+    "trustTitle": "What you can count on",
+    "trust": {
+      "public": {
+        "title": "Official sources",
+        "body": "Requirements and deadlines come from university and authority websites, with the date we last checked."
+      },
+      "humans": {
+        "title": "People check your documents",
+        "body": "AI helps with routine questions. A person reviews every document, and passports are never sent to AI."
+      },
+      "privacy": {
+        "title": "Your data stays in the EU",
+        "body": "Hosted in the EU. You can download or delete your data at any time."
+      },
+      "prices": {
+        "title": "Fixed prices",
+        "body": "You see the full package price before you start, paid in two parts. Third-party fees are listed separately."
+      }
+    },
+    "finalTitle": "Not sure where to start?",
+    "finalBody": "Take the quiz or talk to us for 20 minutes, free of charge."
+  },
+  "freeChecklist": {
+    "title": "Your free checklist",
+    "metaTitle": "Free checklist for studying in Austria",
+    "intro": "Answer four questions and get the steps for your admission, generated by the same rules we use for our clients. Nothing is saved.",
+    "erasmusHint": "Going on Erasmus?",
+    "erasmusLink": "Create a free account for the Erasmus checklist.",
+    "degree": "Degree level",
+    "university": "Target university",
+    "more": "More details (optional, makes the list more precise)",
+    "notSure": "Not sure",
+    "programLanguage": "Program language",
+    "generate": "Show my checklist",
+    "resultTitle": "{count, plural, one {# step} other {# steps}} for you",
+    "download": "Download PDF",
+    "due": "Official deadline: {date}",
+    "source": "Source",
+    "emailTitle": "Send it to your inbox",
+    "email": "Email",
+    "consent": "Yes, email me this checklist. We use your address only for this email and don't store it.",
+    "send": "Send PDF",
+    "sent": "Sent to {email}.",
+    "verifyNote": "To be verified with the university.",
+    "pdfTitle": "Checklist: studying in Austria",
+    "pdfFor": "{university}, {semester}",
+    "pdfGenerated": "Generated: {date}",
+    "pdfFooter": "Create a free account to get reminders and keep your checklist up to date.",
+    "emailSubject": "Your checklist for studying in Austria",
+    "emailHeading": "Your checklist is attached",
+    "emailBody": "Here is your personal checklist for {university} as a PDF. Requirements can change, so check each step against its source before you act.",
+    "errors": {
+      "invalid": "Please check your answers.",
+      "rateLimited": "Too many requests. Please wait a minute.",
+      "consent": "Please tick the consent box.",
+      "sendFailed": "The email could not be sent. Please try again later."
+    },
+    "pdfRulesNote": "Rules change: check each step against its source."
+  },
+  "guides": {
+    "title": "Guides and FAQ",
+    "intro": "Short guides on the steps that cause the most questions. Each one lists its sources and when we last checked them.",
+    "filters": "Guide filters",
+    "search": "Search",
+    "track": "For",
+    "citizenship": "Citizenship",
+    "all": "All",
+    "trackA": "Degree studies",
+    "trackB": "Erasmus",
+    "RU": "Russia",
+    "UA": "Ukraine",
+    "apply": "Show guides",
+    "empty": "No guides match. Try another search.",
+    "draft": "Draft, verify",
+    "lastChecked": "Last checked {date}",
+    "back": "All guides",
+    "draftNote": "This guide is an outline that we are still checking against the sources. Rely on the official sources below.",
+    "englishOnly": "Shown in English",
+    "sources": "Sources",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "legal": {
+        "q": "Are you lawyers?",
+        "a": "No. We give guidance and help prepare documents. We don't give legal advice and don't represent you before authorities. For legal questions we point you to free official advice."
+      },
+      "guarantee": {
+        "q": "Can you guarantee admission or a visa?",
+        "a": "No. Universities and authorities decide. We help you submit a complete, correct application on time."
+      },
+      "russianPayments": {
+        "q": "Can I pay from Russia?",
+        "a": "Which payment methods are possible for residents of Russia is being checked legally. We will tell you clearly before you book, and we don't use workarounds."
+      },
+      "timeline": {
+        "q": "How early should I start?",
+        "a": "For degree studies, about 9 to 12 months before the semester: apostilles, translations and language certificates take time."
+      },
+      "language": {
+        "q": "Do I need German?",
+        "a": "For German-taught programs, usually C1 by the start of studies; you can often start with the preparatory programme. English-taught programs need English, usually B2 or C1."
+      },
+      "erasmus": {
+        "q": "Do you help with Erasmus?",
+        "a": "Yes: choosing partners, deadlines, the learning agreement and practical steps for students at Uni Wien."
+      }
+    }
+  },
+  "stories": {
+    "title": "Stories",
+    "intro": "Experiences from students we've worked with, published only with their consent.",
+    "empty": "Stories from our first students will appear here.",
+    "devSample": "[DEV SAMPLE] Test data, not a real story"
+  },
+  "book": {
+    "title": "Book a free call",
+    "intro": "20 minutes with one of our advisers, in Russian, Ukrainian, English or German. We look at your situation and tell you the next steps. No obligation.",
+    "step1": "1. Pick a time",
+    "step2": "2. A few details",
+    "timezone": "Times shown in your time zone ({tz}).",
+    "pickDay": "Day",
+    "pickTime": "Time",
+    "free": "{count, plural, one {# slot} other {# slots}}",
+    "noSlots": "No free times in the next three weeks. Please check again soon or write to us.",
+    "name": "Your name",
+    "track": "What is it about?",
+    "trackA": "Degree studies",
+    "trackB": "Erasmus",
+    "notSure": "Not sure yet",
+    "other": "Other or not stated",
+    "question": "Your question (optional)",
+    "questionPlaceholder": "For example: I finish school in June. Can I start in the winter semester?",
+    "consent": "I agree that you use my details to arrange this call. See the <link>privacy policy</link>.",
+    "submit": "Book the call",
+    "confirmedTitle": "Your call is booked",
+    "manageTitle": "Your call",
+    "cancelledTitle": "Call cancelled",
+    "withAgent": "With {name}",
+    "emailSent": "We sent a confirmation with a calendar file to {email}.",
+    "linkNote": "Keep this page's link to change or cancel the call.",
+    "reschedule": "Change time",
+    "confirmReschedule": "Move to this time",
+    "keep": "Keep current time",
+    "cancel": "Cancel call",
+    "rescheduled": "Your call was moved. We sent an updated calendar file.",
+    "cancelledToast": "Your call was cancelled.",
+    "bookAgain": "Book a new time",
+    "pastNote": "This call has already taken place.",
+    "errors": {
+      "noSlot": "Please pick a time.",
+      "invalid": "Please check your details.",
+      "slotTaken": "Someone just booked this time. Please pick another.",
+      "rateLimited": "Too many attempts. Please wait a few minutes.",
+      "notFound": "This booking no longer exists.",
+      "past": "This call has already taken place.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "mail": {
+      "eventTitle": "Free call with Study Austria",
+      "eventBody": "Our adviser will send you a video link before the call. To change or cancel:",
+      "bookedSubject": "Your call is booked",
+      "bookedHeading": "See you soon",
+      "bookedBody": "Your free call is booked for {when}. The calendar file is attached.",
+      "rescheduledSubject": "Your call was moved",
+      "rescheduledHeading": "New time for your call",
+      "rescheduledBody": "Your call is now on {when}. The updated calendar file is attached.",
+      "cancelledSubject": "Your call was cancelled",
+      "cancelledHeading": "Call cancelled",
+      "cancelledBody": "Your call on {when} was cancelled.",
+      "manageHint": "You can change or cancel it with the link below.",
+      "manage": "Change or cancel",
+      "bookAgain": "Book a new time",
+      "footer": "We provide guidance and document preparation. We are not lawyers and do not provide legal advice."
+    },
+    "email": "Email"
+  },
+  "calls": {
+    "title": "Calls",
+    "subtitleOwn": "Your booked calls, from the website and from students' requests.",
+    "subtitleAll": "All booked calls, from the website and from students' requests.",
+    "empty": "No calls booked.",
+    "when": "When (Vienna)",
+    "who": "Who",
+    "about": "About",
+    "agent": "Adviser",
+    "status": "Status",
+    "openCase": "Open case",
+    "trackA": "Degree",
+    "trackB": "Erasmus",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  }
+}
