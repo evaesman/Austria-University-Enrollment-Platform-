@@ -178,6 +178,7 @@ export const OFFICE_SECTIONS: { prefix: string; roles: Role[] }[] = [
   { prefix: "/office/exceptions", roles: ["SENIOR_AGENT", "ADMIN"] },
   { prefix: "/office/cases", roles: CASE_HANDLERS },
   { prefix: "/office/chat", roles: CASE_HANDLERS },
+  { prefix: "/office/calls", roles: CASE_HANDLERS },
   { prefix: "/office", roles: STAFF },
 ];
 

@@ -62,7 +62,8 @@
     "privacy": "Datenschutz",
     "terms": "AGB",
     "myAccount": "Mein Konto",
-    "backOffice": "Backoffice"
+    "backOffice": "Backoffice",
+    "cookieSettings": "Cookie-Einstellungen"
   },
   "app": {
     "nav": {
@@ -85,7 +86,8 @@
       "exceptions": "Ausnahmefälle",
       "rules": "Regeldatenbank",
       "analytics": "Analysen",
-      "admin": "Verwaltung"
+      "admin": "Verwaltung",
+      "calls": "Gespräche"
     },
     "roles": {
       "STUDENT": "Studierende:r",
@@ -132,10 +134,6 @@
     "resetDone": "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.",
     "demoAccounts": "Demo-Konten (nur Entwicklung)",
     "invalidForm": "Bitte prüfen Sie Ihre Eingaben."
-  },
-  "placeholder": {
-    "title": "{section}",
-    "body": "Dieser Bereich wird in Meilenstein {milestone} gebaut."
   },
   "validation": {
     "required": "Pflichtfeld.",
@@ -215,7 +213,10 @@
     "paymentReceived": "Zahlung erhalten. Die Rechnung finden Sie unter Paket & Zahlungen.",
     "refundIssued": "Eine Rückerstattung wurde veranlasst. Die Gutschrift finden Sie unter Paket & Zahlungen.",
     "casesAssigned": "{count, plural, one {# Fall wurde} other {# Fälle wurden}} Ihnen zugewiesen.",
-    "caseException": "Ein Agent hat einen Fall als Ausnahme markiert."
+    "caseException": "Ein Agent hat einen Fall als Ausnahme markiert.",
+    "callBooked": "Neues Gespräch gebucht: {name}, {when}.",
+    "callRescheduled": "Gespräch verschoben: {name}, jetzt {when}.",
+    "callCancelled": "Gespräch abgesagt: {name}, {when}."
   },
   "status": {
     "TODO": "Offen",
@@ -1459,7 +1460,8 @@
         "chat_ai_autoreply": "Globale Übersteuerung: Der Chat jedes Falls läuft im KI-Modus (autonom).",
         "ai_doc_check": "Die KI prüft hochgeladene Dokumente, bevor ein Mensch sie prüft.",
         "telegram": "Studierende können Telegram für Benachrichtigungen verbinden.",
-        "analytics_cookies": "Die Einwilligung zu Analyse-Cookies im Cookie-Banner anzeigen."
+        "analytics_cookies": "Die Einwilligung zu Analyse-Cookies im Cookie-Banner anzeigen.",
+        "ai_program_ranking": "KI schreibt auf der Quiz-Ergebnisseite eine kurze Begründung je Programm. Aus: nur regelbasierte Begründungen."
       }
     },
     "agents": {
@@ -1505,5 +1507,555 @@
       "lastChecked": "Geprüft am {date}",
       "openSource": "Quelle"
     }
+  },
+  "fields": {
+    "computer_science": "Informatik",
+    "engineering": "Ingenieurwesen",
+    "natural_sciences": "Naturwissenschaften",
+    "medicine": "Medizin",
+    "psychology": "Psychologie",
+    "social_sciences": "Sozialwissenschaften",
+    "economics": "Volkswirtschaft",
+    "business": "Wirtschaft",
+    "architecture": "Architektur",
+    "arts_humanities": "Geistes- und Kulturwissenschaften"
+  },
+  "quiz": {
+    "title": "Welches Studium passt zu dir?",
+    "metaTitle": "Studienorientierungs-Quiz",
+    "intro": "Elf kurze Fragen zu deinen Interessen und Plänen. Du bekommst drei passende Studienfelder und dazu Programme in Österreich. Das dauert etwa drei Minuten.",
+    "progress": "Frage {step} von {total}",
+    "progressLabel": "Fortschritt",
+    "pickUpTo": "Wähle bis zu {n}.",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Ergebnis anzeigen",
+    "errors": {
+      "incomplete": "Bitte beantworte alle Fragen.",
+      "rateLimited": "Zu viele Versuche. Bitte warte eine Minute."
+    },
+    "questions": {
+      "level": {
+        "title": "Wofür möchtest du dich bewerben?",
+        "options": {
+          "BACHELOR": "Ein Bachelorstudium",
+          "MASTER": "Ein Masterstudium"
+        }
+      },
+      "language": {
+        "title": "In welcher Sprache möchtest du studieren?",
+        "options": {
+          "DE": "Deutsch",
+          "EN": "Englisch",
+          "ANY": "Egal"
+        }
+      },
+      "german": {
+        "title": "Wie gut ist dein Deutsch heute?",
+        "options": {
+          "NONE": "Ich spreche noch kein Deutsch",
+          "A": "Anfänger (A1–A2)",
+          "B": "Mittelstufe (B1–B2)",
+          "C": "Fortgeschritten (C1 oder höher)"
+        }
+      },
+      "budget": {
+        "title": "Mit welchem monatlichen Budget für Lebenshaltung rechnest du?",
+        "options": {
+          "LOW": "Unter 900 €",
+          "MID": "900 bis 1.300 €",
+          "HIGH": "Über 1.300 €"
+        }
+      },
+      "city": {
+        "title": "Wo möchtest du leben?",
+        "options": {
+          "Vienna": "Wien",
+          "Graz": "Graz",
+          "Innsbruck": "Innsbruck",
+          "Linz": "Linz",
+          "Salzburg": "Salzburg",
+          "ANY": "Egal"
+        }
+      },
+      "subjects": {
+        "title": "Welche Schulfächer mochtest du am liebsten?",
+        "options": {
+          "math": "Mathematik",
+          "physics": "Physik",
+          "biology": "Biologie oder Chemie",
+          "languages": "Sprachen und Literatur",
+          "history": "Geschichte oder Sozialkunde",
+          "art": "Kunst oder Design",
+          "economics": "Wirtschaft",
+          "informatics": "Informatik"
+        }
+      },
+      "enjoy": {
+        "title": "Was machst du gern in deiner Freizeit?",
+        "options": {
+          "puzzles": "Rätsel und Logikaufgaben lösen",
+          "building": "Dinge bauen oder reparieren",
+          "people": "Mit Menschen reden und sie verstehen",
+          "caring": "Menschen helfen, die Pflege brauchen",
+          "creating": "Zeichnen, schreiben, etwas gestalten",
+          "organising": "Events oder Projekte organisieren",
+          "nature": "Draußen sein und die Natur beobachten"
+        }
+      },
+      "strengths": {
+        "title": "Worin bist du gut?",
+        "options": {
+          "logic": "Logisches Denken",
+          "communication": "Kommunizieren und präsentieren",
+          "creativity": "Ideen entwickeln",
+          "empathy": "Verstehen, wie es anderen geht",
+          "numbers": "Mit Zahlen arbeiten",
+          "detail": "Sorgfältiges, genaues Arbeiten"
+        }
+      },
+      "workplace": {
+        "title": "Wo möchtest du arbeiten?",
+        "options": {
+          "lab": "Im Labor",
+          "computer": "Meist am Computer",
+          "field": "Draußen, vor Ort",
+          "withPeople": "Mit Menschen, persönlich",
+          "studio": "Im Atelier oder in der Werkstatt"
+        }
+      },
+      "career": {
+        "title": "Welcher Beruf klingt am spannendsten?",
+        "options": {
+          "tech": "Technik und Software",
+          "research": "Forschung und Wissenschaft",
+          "finance": "Finanzen und Management",
+          "public": "Öffentlicher Dienst, NGOs, Politik",
+          "health": "Gesundheitswesen",
+          "culture": "Kultur, Medien, Bildung",
+          "design": "Design und Architektur"
+        }
+      },
+      "project": {
+        "title": "Welches Projekt würdest du wählen?",
+        "options": {
+          "app": "Eine App bauen",
+          "experiment": "Ein Experiment durchführen",
+          "startup": "Ein kleines Unternehmen gründen",
+          "building": "Ein Gebäude entwerfen",
+          "society": "Ein soziales Problem untersuchen",
+          "data": "Trends in Daten finden",
+          "machine": "Eine Maschine oder einen Roboter bauen"
+        }
+      }
+    },
+    "fieldBlurb": {
+      "computer_science": "Software, Algorithmen, Daten und KI.",
+      "engineering": "Technische Systeme entwerfen und bauen.",
+      "natural_sciences": "Biologie, Chemie, Physik und wie die Natur funktioniert.",
+      "medicine": "Gesundheit, der menschliche Körper und Patientenversorgung.",
+      "psychology": "Wie Menschen denken, fühlen und handeln.",
+      "social_sciences": "Gesellschaft, Politik und Kommunikation.",
+      "economics": "Märkte, Wirtschaftspolitik und Daten.",
+      "business": "Unternehmen, Management und Finanzen.",
+      "architecture": "Gebäude, Räume und Stadtplanung.",
+      "arts_humanities": "Sprachen, Geschichte, Kultur und Kunst."
+    },
+    "reasons": {
+      "field": "Passt zu deinem Interesse an {field}.",
+      "english": "Unterricht auf Englisch.",
+      "german": "Unterricht auf Deutsch, dein Niveau passt (verlangt: {level}).",
+      "germanPrep": "Unterricht auf Deutsch: verlangt ist {level}, plane einen Sprachkurs ein.",
+      "bilingual": "Unterricht auf Deutsch und Englisch.",
+      "city": "In {city}, wie gewünscht.",
+      "budgetVienna": "Wien ist die teuerste Stadt: prüfe dein Budget."
+    },
+    "result": {
+      "title": "Dein Ergebnis",
+      "intro": "Nach deinen Antworten passen diese Felder am besten. Die Programme unten sind ein Ausgangspunkt, keine Empfehlung, dich zu bewerben.",
+      "fields": "Passende Studienfelder",
+      "programs": "Programme zum Anschauen",
+      "noPrograms": "In unserem Katalog passt noch kein Programm zu allen Antworten. Versuch die Programmsuche mit weniger Filtern.",
+      "ai": "KI",
+      "aiTitle": "Von KI aus deinen Antworten geschrieben. Prüfe die Details selbst.",
+      "details": "Details",
+      "disclaimer": "Das Quiz dient nur zur Orientierung. Es ist keine Zulassungsgarantie und keine Rechtsberatung.",
+      "cta": "Erstelle ein kostenloses Konto, um dein Ergebnis zu speichern und deine persönliche Checkliste zu bekommen.",
+      "ctaSignedIn": "Dein Ergebnis ist gespeichert. Vergleiche Programme und wähle in deinem Konto ein Ziel.",
+      "openChoice": "Meine Auswahl öffnen",
+      "signUp": "Kostenloses Konto erstellen",
+      "book": "Kostenloses Gespräch buchen"
+    }
+  },
+  "programs": {
+    "title": "Studium finden",
+    "metaTitle": "Programmsuche",
+    "intro": "Studienprogramme an öffentlichen Universitäten in Österreich. Filtere nach Feld, Abschluss, Sprache und Stadt. Prüfe die Details immer auf der Website der Universität.",
+    "quizHint": "Noch unsicher? Mach das 3-Minuten-Quiz.",
+    "filters": "Programmfilter",
+    "search": "Suche",
+    "searchPlaceholder": "Programm oder Universität",
+    "field": "Feld",
+    "degree": "Abschluss",
+    "language": "Sprache",
+    "city": "Stadt",
+    "any": "Alle",
+    "apply": "Programme anzeigen",
+    "reset": "Filter zurücksetzen",
+    "count": "{count, plural, =0 {Keine Programme} one {# Programm} other {# Programme}}",
+    "empty": "Keine Programme für diese Filter. Entferne einen Filter.",
+    "details": "Details",
+    "pagination": "Seiten",
+    "degrees": {
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master"
+    },
+    "languages": {
+      "DE": "Deutsch",
+      "EN": "Englisch",
+      "DE_EN": "Deutsch und Englisch"
+    },
+    "cities": {
+      "Vienna": "Wien",
+      "Graz": "Graz",
+      "Innsbruck": "Innsbruck",
+      "Linz": "Linz",
+      "Salzburg": "Salzburg"
+    },
+    "tuition": "Studienbeitrag (Nicht-EU)",
+    "perSemester": "{amount} pro Semester",
+    "requirements": "Voraussetzungen",
+    "germanReq": "Deutsch {level}",
+    "englishReq": "Englisch {level}",
+    "reqBachelor": "In Österreich anerkanntes Reifezeugnis (ggf. mit Ergänzungsprüfungen)",
+    "reqMaster": "Ein fachlich passender Bachelorabschluss",
+    "windows": "Bewerbungsfristen für Nicht-EU-Bewerber",
+    "winter": "Wintersemester {year}",
+    "summer": "Sommersemester {year}",
+    "applyBetween": "Bewerbung {start} – {end}",
+    "admissionEnd": "Zulassung bis {date}",
+    "verify": "Noch zu prüfen",
+    "source": "Seite der Universität",
+    "lastChecked": "Zuletzt geprüft {date}",
+    "save": "Merken",
+    "saved": "Auf deiner Merkliste",
+    "openChoice": "Merkliste öffnen",
+    "disclaimer": "Daten von den Websites der Universitäten, geprüft am angegebenen Datum. Fristen und Voraussetzungen können sich ändern: maßgeblich ist die Seite der Universität.",
+    "errors": {
+      "signIn": "Bitte melde dich zuerst an.",
+      "full": "Deine Merkliste ist voll (20). Entferne zuerst etwas.",
+      "notFound": "Das gibt es nicht mehr.",
+      "wrongTrack": "Das passt nicht zu deinem Track.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal."
+    }
+  },
+  "choice": {
+    "introA": "Dein Quiz-Ergebnis und deine Merkliste. Vergleiche bis zu drei Programme und lege eines als Ziel fest: deine Checkliste richtet sich danach.",
+    "introB": "Erasmus-Partneruniversitäten. Merke dir die passenden und lege eine als Ziel fest: deine Checkliste richtet sich danach.",
+    "currentTarget": "Dein aktuelles Ziel",
+    "noTarget": "Noch kein Ziel",
+    "target": "Ziel",
+    "setTarget": "Als Ziel festlegen",
+    "remove": "Entfernen",
+    "removeLabel": "{name} von der Merkliste entfernen",
+    "previewTitle": "{name} als Ziel festlegen?",
+    "confirmTarget": "Als Ziel festlegen",
+    "noQuiz": "Du hast das Quiz noch nicht gemacht",
+    "noQuizBody": "Elf Fragen helfen dir, passende Studienfelder zu finden.",
+    "takeQuiz": "Quiz starten",
+    "quizTitle": "Dein Quiz-Ergebnis",
+    "quizOpen": "Ergebnis ansehen",
+    "quizRetake": "Nochmal machen",
+    "emptyShortlist": "Deine Merkliste ist leer",
+    "emptyShortlistBody": "Merke dir Programme in der Programmsuche, um sie hier zu vergleichen.",
+    "findPrograms": "Programme finden",
+    "shortlist": "{count, plural, one {Merkliste (# Eintrag)} other {Merkliste (# Einträge)}}",
+    "compare": "Auswahl vergleichen",
+    "compareHint": "Wähle bis zu {max} Programme.",
+    "compareTitle": "Im Vergleich",
+    "criterion": "Kriterium",
+    "university": "Universität",
+    "nextWindow": "Nächste Bewerbungsfrist",
+    "emptyPartners": "Noch keine Partner auf der Merkliste",
+    "emptyPartnersBody": "Merke dir Partneruniversitäten aus der Liste unten.",
+    "noHome": "Gib zuerst deine Heimatuniversität an",
+    "noHomeBody": "Wir zeigen die Erasmus-Partner deiner Heimatuniversität.",
+    "openProfile": "Profil öffnen",
+    "partnersTitle": "Erasmus-Partner von {home}",
+    "country": "Land",
+    "allCountries": "Alle Länder",
+    "filter": "Filtern",
+    "places": "{count, plural, one {# Platz} other {# Plätze}}",
+    "hostDeadline": "Frist der Gastuniversität {date}",
+    "website": "Website",
+    "countries": {
+      "ES": "Spanien",
+      "IT": "Italien",
+      "FR": "Frankreich",
+      "FI": "Finnland",
+      "PL": "Polen",
+      "BE": "Belgien",
+      "SE": "Schweden",
+      "CZ": "Tschechien",
+      "DE": "Deutschland",
+      "NL": "Niederlande",
+      "PT": "Portugal"
+    },
+    "errors": {
+      "signIn": "Bitte melde dich erneut an.",
+      "full": "Deine Merkliste ist voll.",
+      "notFound": "Das gibt es nicht mehr.",
+      "wrongTrack": "Das passt nicht zu deinem Track.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal."
+    }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "Wir verwenden notwendige Cookies, damit du angemeldet bleibst. Mit deiner Zustimmung zählen wir außerdem Seitenaufrufe anonym, um die Website zu verbessern.",
+    "more": "Details",
+    "essential": "Nur notwendige",
+    "accept": "Analyse erlauben"
+  },
+  "home": {
+    "metaTitle": "Studieren in Österreich: Begleitung für Bewerber aus Russland und der Ukraine sowie Erasmus-Studierende",
+    "eyebrow": "Öffentliche Universitäten in Österreich",
+    "title": "Dein Weg zum Studium in Österreich, Schritt für Schritt",
+    "subtitle": "Wir begleiten Bewerberinnen und Bewerber aus Russland und der Ukraine zur Zulassung an österreichischen öffentlichen Universitäten und Erasmus-Studierende bei der Vorbereitung ihres Semesters. Eine klare Checkliste, Dokumentenprüfung und ein Mensch, wenn du einen brauchst.",
+    "ctaQuiz": "Studium finden (3 Min.)",
+    "ctaBook": "Kostenloses Gespräch buchen",
+    "ctaChecklist": "Oder hol dir eine kostenlose persönliche Checkliste als PDF",
+    "tracksTitle": "Wobei wir helfen",
+    "seePrices": "Preise ansehen",
+    "trackA": {
+      "label": "Vollstudium",
+      "title": "Bachelor oder Master in Österreich",
+      "body": "Für Staatsangehörige Russlands und der Ukraine, die ein ganzes Studium absolvieren wollen.",
+      "points": [
+        "Welches Studium passt und was du für die Zulassung brauchst",
+        "Anerkennung, Apostille, Übersetzungen, Sprachzertifikate",
+        "Bewerbung, Zulassungsbescheid, Aufenthaltstitel"
+      ],
+      "cta": "Mit dem Vollstudium starten"
+    },
+    "trackB": {
+      "label": "Erasmus+",
+      "title": "Ein Erasmus-Semester",
+      "body": "Für Studierende österreichischer Hochschulen, die ins Ausland gehen, und für Erasmus-Studierende, die nach Österreich kommen.",
+      "points": [
+        "Partneruniversität auswählen",
+        "Learning Agreement und Nominierungsfristen",
+        "Stipendium, Versicherung und Wohnen"
+      ],
+      "cta": "Mit Erasmus starten"
+    },
+    "stepsTitle": "So funktioniert es",
+    "steps": {
+      "orient": {
+        "title": "Orientieren",
+        "body": "Mach das Quiz, vergleiche Programme und lege ein Ziel fest. Deine Checkliste passt sich an."
+      },
+      "documents": {
+        "title": "Dokumente vorbereiten",
+        "body": "Lade deine Dokumente hoch. Wir prüfen jedes und sagen dir genau, was zu ändern ist."
+      },
+      "apply": {
+        "title": "Bewerben",
+        "body": "Du reichst die Bewerbung selbst ein, mit Schritt-für-Schritt-Anleitung und Fristerinnerungen."
+      },
+      "arrive": {
+        "title": "Ankommen",
+        "body": "Aufenthaltstitel, Versicherung, Meldezettel: die Checkliste begleitet dich bis zum Schluss."
+      }
+    },
+    "trustTitle": "Worauf du dich verlassen kannst",
+    "trust": {
+      "public": {
+        "title": "Offizielle Quellen",
+        "body": "Voraussetzungen und Fristen stammen von Universitäten und Behörden, mit dem Datum der letzten Prüfung."
+      },
+      "humans": {
+        "title": "Menschen prüfen deine Dokumente",
+        "body": "KI hilft bei Routinefragen. Jedes Dokument sieht ein Mensch an, und Reisepässe gehen nie an die KI."
+      },
+      "privacy": {
+        "title": "Deine Daten bleiben in der EU",
+        "body": "Hosting in der EU. Du kannst deine Daten jederzeit herunterladen oder löschen."
+      },
+      "prices": {
+        "title": "Fixpreise",
+        "body": "Du siehst den vollen Paketpreis, bevor du startest, bezahlt in zwei Teilen. Kosten Dritter sind getrennt aufgeführt."
+      }
+    },
+    "finalTitle": "Nicht sicher, wo du anfangen sollst?",
+    "finalBody": "Mach das Quiz oder sprich 20 Minuten kostenlos mit uns."
+  },
+  "freeChecklist": {
+    "title": "Deine kostenlose Checkliste",
+    "metaTitle": "Kostenlose Checkliste fürs Studium in Österreich",
+    "intro": "Beantworte vier Fragen und erhalte die Schritte für deine Zulassung, erstellt mit denselben Regeln wie für unsere Kundinnen und Kunden. Nichts wird gespeichert.",
+    "erasmusHint": "Gehst du auf Erasmus?",
+    "erasmusLink": "Erstelle ein kostenloses Konto für die Erasmus-Checkliste.",
+    "degree": "Abschluss",
+    "university": "Zieluniversität",
+    "more": "Mehr Angaben (optional, macht die Liste genauer)",
+    "notSure": "Weiß nicht",
+    "programLanguage": "Unterrichtssprache",
+    "generate": "Meine Checkliste anzeigen",
+    "resultTitle": "{count, plural, one {# Schritt} other {# Schritte}} für dich",
+    "download": "PDF herunterladen",
+    "due": "Offizielle Frist: {date}",
+    "source": "Quelle",
+    "emailTitle": "An dein Postfach senden",
+    "email": "E-Mail",
+    "consent": "Ja, schickt mir diese Checkliste. Die Adresse wird nur für diese E-Mail verwendet und nicht gespeichert.",
+    "send": "PDF senden",
+    "sent": "An {email} gesendet.",
+    "verifyNote": "Mit der Universität abzuklären.",
+    "pdfTitle": "Checkliste: Studium in Österreich",
+    "pdfFor": "{university}, {semester}",
+    "pdfGenerated": "Erstellt: {date}",
+    "pdfFooter": "Erstelle ein kostenloses Konto für Erinnerungen und eine aktuelle Checkliste.",
+    "emailSubject": "Deine Checkliste fürs Studium in Österreich",
+    "emailHeading": "Deine Checkliste im Anhang",
+    "emailBody": "Hier ist deine persönliche Checkliste für {university} als PDF. Voraussetzungen können sich ändern, prüfe daher jeden Schritt an der Quelle.",
+    "errors": {
+      "invalid": "Bitte prüfe deine Antworten.",
+      "rateLimited": "Zu viele Anfragen. Bitte warte eine Minute.",
+      "consent": "Bitte bestätige die Einwilligung.",
+      "sendFailed": "Die E-Mail konnte nicht gesendet werden. Bitte später erneut versuchen."
+    },
+    "pdfRulesNote": "Regeln ändern sich: prüfe jeden Schritt an der Quelle."
+  },
+  "guides": {
+    "title": "Ratgeber und FAQ",
+    "intro": "Kurze Ratgeber zu den Schritten, die die meisten Fragen aufwerfen. Jeder nennt seine Quellen und wann wir sie zuletzt geprüft haben.",
+    "filters": "Ratgeber-Filter",
+    "search": "Suche",
+    "track": "Für",
+    "citizenship": "Staatsangehörigkeit",
+    "all": "Alle",
+    "trackA": "Vollstudium",
+    "trackB": "Erasmus",
+    "RU": "Russland",
+    "UA": "Ukraine",
+    "apply": "Anzeigen",
+    "empty": "Keine Ratgeber gefunden. Versuch eine andere Suche.",
+    "draft": "Entwurf, prüfen",
+    "lastChecked": "Zuletzt geprüft {date}",
+    "back": "Alle Ratgeber",
+    "draftNote": "Dieser Ratgeber ist eine Gliederung, die wir noch mit den Quellen abgleichen. Verlass dich auf die offiziellen Quellen unten.",
+    "englishOnly": "Auf Englisch angezeigt",
+    "sources": "Quellen",
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "legal": {
+        "q": "Seid ihr Anwälte?",
+        "a": "Nein. Wir begleiten dich und helfen bei Dokumenten. Wir erbringen keine Rechtsberatung und vertreten dich nicht vor Behörden. Bei Rechtsfragen verweisen wir auf kostenlose offizielle Beratung."
+      },
+      "guarantee": {
+        "q": "Garantiert ihr Zulassung oder Visum?",
+        "a": "Nein. Universitäten und Behörden entscheiden. Wir helfen dir, rechtzeitig einen vollständigen, korrekten Antrag zu stellen."
+      },
+      "russianPayments": {
+        "q": "Kann ich aus Russland bezahlen?",
+        "a": "Welche Zahlungswege für Personen mit Wohnsitz in Russland möglich sind, wird rechtlich geprüft. Wir sagen es dir klar vor der Buchung und nutzen keine Umgehungslösungen."
+      },
+      "timeline": {
+        "q": "Wann sollte ich anfangen?",
+        "a": "Für ein Vollstudium etwa 9 bis 12 Monate vor dem Semester: Apostillen, Übersetzungen und Sprachzertifikate brauchen Zeit."
+      },
+      "language": {
+        "q": "Brauche ich Deutsch?",
+        "a": "Für deutschsprachige Studien meist C1 zu Studienbeginn; oft kannst du mit dem Vorstudienlehrgang starten. Englischsprachige Studien verlangen Englisch, meist B2 oder C1."
+      },
+      "erasmus": {
+        "q": "Helft ihr bei Erasmus?",
+        "a": "Ja: Partnerwahl, Fristen, Learning Agreement und praktische Schritte für Studierende der Uni Wien."
+      }
+    }
+  },
+  "stories": {
+    "title": "Erfahrungen",
+    "intro": "Erfahrungen von Studierenden, die wir begleitet haben, nur mit ihrer Zustimmung veröffentlicht.",
+    "empty": "Hier erscheinen bald Erfahrungen unserer ersten Studierenden.",
+    "devSample": "[DEV SAMPLE] Testdaten, keine echte Erfahrung"
+  },
+  "book": {
+    "title": "Kostenloses Gespräch buchen",
+    "intro": "20 Minuten mit einer Beraterin oder einem Berater, auf Russisch, Ukrainisch, Englisch oder Deutsch. Wir schauen uns deine Situation an und sagen dir die nächsten Schritte. Unverbindlich.",
+    "step1": "1. Zeit wählen",
+    "step2": "2. Ein paar Angaben",
+    "timezone": "Zeiten in deiner Zeitzone ({tz}).",
+    "pickDay": "Tag",
+    "pickTime": "Uhrzeit",
+    "free": "{count, plural, one {# Termin} other {# Termine}}",
+    "noSlots": "In den nächsten drei Wochen sind keine Termine frei. Schau bald wieder vorbei oder schreib uns.",
+    "name": "Dein Name",
+    "track": "Worum geht es?",
+    "trackA": "Vollstudium",
+    "trackB": "Erasmus",
+    "notSure": "Noch unklar",
+    "other": "Andere / keine Angabe",
+    "question": "Deine Frage (optional)",
+    "questionPlaceholder": "Zum Beispiel: Ich mache im Juni meinen Schulabschluss. Kann ich im Wintersemester beginnen?",
+    "consent": "Ich bin einverstanden, dass ihr meine Angaben für dieses Gespräch verwendet. Siehe <link>Datenschutzerklärung</link>.",
+    "submit": "Gespräch buchen",
+    "confirmedTitle": "Dein Gespräch ist gebucht",
+    "manageTitle": "Dein Gespräch",
+    "cancelledTitle": "Gespräch storniert",
+    "withAgent": "Mit {name}",
+    "emailSent": "Wir haben eine Bestätigung mit Kalenderdatei an {email} gesendet.",
+    "linkNote": "Bewahre den Link zu dieser Seite auf, um den Termin zu ändern oder abzusagen.",
+    "reschedule": "Zeit ändern",
+    "confirmReschedule": "Auf diese Zeit verschieben",
+    "keep": "Zeit behalten",
+    "cancel": "Gespräch absagen",
+    "rescheduled": "Dein Gespräch wurde verschoben. Wir haben eine aktualisierte Kalenderdatei gesendet.",
+    "cancelledToast": "Dein Gespräch wurde abgesagt.",
+    "bookAgain": "Neuen Termin buchen",
+    "pastNote": "Dieses Gespräch hat bereits stattgefunden.",
+    "errors": {
+      "noSlot": "Bitte wähle eine Zeit.",
+      "invalid": "Bitte prüfe deine Angaben.",
+      "slotTaken": "Diese Zeit wurde gerade gebucht. Bitte wähle eine andere.",
+      "rateLimited": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+      "notFound": "Diese Buchung gibt es nicht mehr.",
+      "past": "Dieses Gespräch hat bereits stattgefunden.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal."
+    },
+    "mail": {
+      "eventTitle": "Kostenloses Gespräch mit Study Austria",
+      "eventBody": "Deine Beraterin oder dein Berater schickt dir vor dem Gespräch einen Videolink. Ändern oder absagen:",
+      "bookedSubject": "Dein Gespräch ist gebucht",
+      "bookedHeading": "Bis bald",
+      "bookedBody": "Dein kostenloses Gespräch ist für {when} gebucht. Die Kalenderdatei ist angehängt.",
+      "rescheduledSubject": "Dein Gespräch wurde verschoben",
+      "rescheduledHeading": "Neue Zeit für dein Gespräch",
+      "rescheduledBody": "Dein Gespräch ist jetzt am {when}. Die aktualisierte Kalenderdatei ist angehängt.",
+      "cancelledSubject": "Dein Gespräch wurde abgesagt",
+      "cancelledHeading": "Gespräch abgesagt",
+      "cancelledBody": "Dein Gespräch am {when} wurde abgesagt.",
+      "manageHint": "Über den Link unten kannst du es ändern oder absagen.",
+      "manage": "Ändern oder absagen",
+      "bookAgain": "Neuen Termin buchen",
+      "footer": "Wir bieten Begleitung und Dokumentenvorbereitung. Wir sind keine Anwälte und erbringen keine Rechtsberatung."
+    },
+    "email": "E-Mail"
+  },
+  "calls": {
+    "title": "Gespräche",
+    "subtitleOwn": "Deine gebuchten Gespräche, von der Website und aus Anfragen von Studierenden.",
+    "subtitleAll": "Alle gebuchten Gespräche, von der Website und aus Anfragen von Studierenden.",
+    "empty": "Keine Gespräche gebucht.",
+    "when": "Wann (Wien)",
+    "who": "Wer",
+    "about": "Thema",
+    "agent": "Beratung",
+    "status": "Status",
+    "openCase": "Fall öffnen",
+    "trackA": "Studium",
+    "trackB": "Erasmus",
+    "confirmed": "Bestätigt",
+    "cancelled": "Abgesagt"
   }
 }

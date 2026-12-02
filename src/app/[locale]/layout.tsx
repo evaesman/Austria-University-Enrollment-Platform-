@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import { routing } from "@/i18n/routing";
+import { CookieBanner } from "@/components/consent/cookie-banner";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -41,6 +42,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
+          <CookieBanner />
           <Toaster position="top-center" richColors closeButton />
         </NextIntlClientProvider>
       </body>

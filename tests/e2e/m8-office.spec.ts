@@ -47,6 +47,8 @@ test("case queue: risk order, saved view, bulk assign", async ({ page }) => {
   await page.getByTestId("save-view").click();
   await page.getByTestId("view-name").fill("Erasmus");
   await page.getByTestId("view-save").click();
+  // Wait for the save to land before navigating away (navigation would abort the request).
+  await expect(page.getByTestId("saved-view").filter({ hasText: "Erasmus" })).toBeVisible();
   await page.goto("/en/office/cases");
   await page.getByTestId("saved-view").filter({ hasText: "Erasmus" }).click();
   await expect(page).toHaveURL(/view=/);

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { signIn, PASSWORD } from "./helpers";
+import { signIn, signOut, PASSWORD } from "./helpers";
 
 test("student exports their data as a ZIP and can schedule and cancel account deletion", async ({ page }) => {
   await signIn(page, "ivan.ru.bachelor@demo.local", "en");
@@ -35,14 +35,12 @@ test("only the student and their assigned agent can open a document file", async
   expect((await page.request.get(viewUrl!, { maxRedirects: 0 })).status()).toBe(302);
 
   // Agent Max is not assigned to Oksana: no access.
-  await page.goto("about:blank");
-  await page.context().clearCookies();
+  await signOut(page);
   await signIn(page, "agent.max@demo.local", "en");
   expect((await page.request.get(viewUrl!, { maxRedirects: 0 })).status()).toBe(404);
 
   // Agent Anna is: she gets a short-lived signed link.
-  await page.goto("about:blank");
-  await page.context().clearCookies();
+  await signOut(page);
   await signIn(page, "agent.anna@demo.local", "en");
   const ok = await page.request.get(viewUrl!, { maxRedirects: 0 });
   expect(ok.status()).toBe(302);

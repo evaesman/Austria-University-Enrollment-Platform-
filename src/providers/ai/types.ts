@@ -114,6 +114,25 @@ export const prefillOutputSchema = z.object({
   ),
 });
 
+/** Program ranking (spec 9): quiz summary + candidate programs → ranked list with one-sentence reasons. */
+export type RankingInput = {
+  locale: "ru" | "uk" | "en" | "de";
+  /** Suggested fields in order, and the practical answers (level, language, German level, budget, city). */
+  fields: string[];
+  preferences: Record<string, string>;
+  programs: { id: string; name: string; university: string; city: string; field: string; language: string; germanRequired: string | null }[];
+};
+export type RankingOutput = { programId: string; reason: string }[];
+
+export const rankingOutputSchema = z.object({
+  ranking: z.array(
+    z.object({
+      programId: z.string().describe("Id of one of the given programs"),
+      reason: z.string().describe("One sentence in the requested language on why it fits; facts from the input only"),
+    }),
+  ),
+});
+
 export interface AIProvider {
   name: "anthropic" | "mock";
   model: string;
@@ -122,4 +141,5 @@ export interface AIProvider {
   documentCheck(input: DocCheckInput): Promise<AIResult<DocCheckOutput>>;
   chatReply(input: ChatReplyInput): Promise<AIResult<ChatReplyOutput>>;
   prefill(input: PrefillInput): Promise<AIResult<PrefillOutput>>;
+  rankPrograms(input: RankingInput): Promise<AIResult<RankingOutput>>;
 }

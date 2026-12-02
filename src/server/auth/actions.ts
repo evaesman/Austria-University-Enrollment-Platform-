@@ -1,9 +1,10 @@
 "use server";
 import { AuthError } from "next-auth";
 import { hash } from "@node-rs/argon2";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import crypto from "node:crypto";
 import { z } from "zod";
+import { clientIp } from "@/lib/request";
 import { signIn } from "@/auth";
 import { canEnterPath, homeFor } from "@/lib/permissions";
 import { db } from "@/lib/db";
@@ -16,10 +17,6 @@ import { signInSchema, signUpSchema, resetRequestSchema, resetPasswordSchema } f
 const appUrl = () => process.env.APP_URL || "http://localhost:3000";
 const localeSchema = z.enum(["ru", "uk", "en", "de"]);
 
-async function clientIp() {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-}
 
 function safeCallback(cb: unknown, locale: string) {
   if (typeof cb === "string" && cb.startsWith("/") && !cb.startsWith("//")) return cb;

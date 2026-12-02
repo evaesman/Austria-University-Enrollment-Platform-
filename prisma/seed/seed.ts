@@ -4,6 +4,7 @@ import { seedRules } from "./rules";
 import { seedDocuments } from "./documents";
 import { seedPayments } from "./payments";
 import { seedAnalytics } from "./analytics";
+import { GUIDES } from "./guides";
 import { universities, programs, programWindows, erasmusPartners, packages, configValues, CHECKED_AT } from "./catalogue";
 
 const db = new PrismaClient();
@@ -97,6 +98,7 @@ async function main() {
     { key: "ai.doc_check", enabled: true, payload: {} },
     { key: "telegram", enabled: true, payload: {} },
     { key: "analytics.cookies", enabled: true, payload: { note: "Show the analytics opt-in in the cookie banner" } },
+    { key: "ai.program_ranking", enabled: true, payload: { note: "AI orders the quiz's program matches and explains each in one sentence" } },
   ]) {
     await db.featureFlag.create({ data: f });
   }
@@ -192,6 +194,26 @@ async function main() {
   await seedPayments(ctx);
   const sample = await seedAnalytics(ctx);
   console.log("[DEV SAMPLE] analytics history: %d events, %d AI steps, %d human steps", sample.events, sample.aiSteps, sample.humanSteps);
+
+  // Guides (P7): six outlines × 4 languages, all drafts until a rules owner verifies them.
+  for (const g of GUIDES) {
+    for (const [locale, c] of Object.entries(g.t)) {
+      await db.guideArticle.create({
+        data: { slug: g.slug, locale: locale as Prisma.GuideArticleCreateInput["locale"], title: c.title, summary: c.summary, body: c.body, track: g.track, citizenship: g.citizenship, sourceUrls: g.sources, isDraft: true, lastCheckedAt: CHECKED_AT },
+      });
+    }
+  }
+  // Stories (P6): never fake testimonials. One visibly labelled sample, dev seed only.
+  await db.story.create({
+    data: {
+      authorUserId: seeded.find((x) => x.email === "olga.ru.master@demo.local")!.userId,
+      locale: "en",
+      body: "[DEV SAMPLE] This is placeholder text to test the stories page layout. It is not a real student's story.",
+      consentGiven: true,
+      status: "APPROVED",
+      isDevSample: true,
+    },
+  });
 
   console.log("\nSeed complete. Logins (password for all: %s)\n", DEMO_PASSWORD);
   console.table([

@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import type { Prisma, RequestStatus, RequestType } from "@prisma/client";
 import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
@@ -6,6 +5,7 @@ import { assertCan, type Actor } from "@/lib/permissions";
 import { trackEvent } from "@/server/analytics/track";
 import { notify } from "@/server/notifications/notify";
 import { validAttachments } from "@/server/chat/service";
+import { afterBooked, freeWhere, lockFreeSlot, newToken } from "@/server/booking/service";
 
 export const MAX_REQUEST_LENGTH = 4000;
 
@@ -15,10 +15,9 @@ function resource(t: { type: RequestType; case: { studentId: string; assignedAge
   return { studentId: t.case.studentId, assignedAgentId: t.case.assignedAgentId, kind: t.type };
 }
 
-/** Free call slots, the student's own agent first, from 24 hours ahead. */
+/** Free call slots (same window as public booking), the student's own agent first. */
 export async function freeSlots(agentId: string | null, limit = 12) {
-  const from = new Date(Date.now() + 24 * 3600_000);
-  const where: Prisma.AvailabilitySlotWhereInput = { startsAt: { gte: from }, bookings: { none: { status: "CONFIRMED" } } };
+  const where: Prisma.AvailabilitySlotWhereInput = freeWhere(new Date());
   const own = agentId ? await db.availabilitySlot.findMany({ where: { ...where, agentId }, orderBy: { startsAt: "asc" }, take: limit, include: { agent: { select: { name: true } } } }) : [];
   if (own.length) return own;
   return db.availabilitySlot.findMany({ where, orderBy: { startsAt: "asc" }, take: limit, include: { agent: { select: { name: true } } } });
@@ -42,13 +41,16 @@ export async function createRequest(user: Actor, input: { type: RequestType; bod
   const attachments = await validAttachments(c.id, input.attachments ?? []);
   const assigneeId = await assigneeFor(input.type, c.assignedAgentId);
 
+  let bookingId: string | null = null;
   const ticket = await db.$transaction(async (tx) => {
     let bookingNote = "";
     if (input.type === "BOOK_CALL") {
       if (!input.slotId) throw new Error("No slot");
-      const slot = await tx.availabilitySlot.findUnique({ where: { id: input.slotId }, include: { bookings: { where: { status: "CONFIRMED" } } } });
-      if (!slot || slot.bookings.length || slot.startsAt.getTime() < Date.now()) throw new Error("Slot taken");
-      await tx.booking.create({ data: { slotId: slot.id, userId: user.id, track: c.track, question: body || null, locale: (input.locale ?? "en") as never, manageToken: crypto.randomBytes(24).toString("base64url") } });
+      const slot = await lockFreeSlot(tx, input.slotId).catch(() => {
+        throw new Error("Slot taken");
+      });
+      const booking = await tx.booking.create({ data: { slotId: slot.id, userId: user.id, track: c.track, question: body || null, locale: (input.locale ?? "en") as never, manageToken: newToken() } });
+      bookingId = booking.id;
       bookingNote = `[call:${slot.startsAt.toISOString()}]`;
     }
     return tx.requestTicket.create({
@@ -61,7 +63,11 @@ export async function createRequest(user: Actor, input: { type: RequestType; bod
       },
     });
   });
-  if (input.type === "BOOK_CALL") await trackEvent("call_booked", { userId: user.id, caseId: c.id, track: c.track });
+  if (bookingId) {
+    // Confirmation email with the .ics file, like public bookings (the agent also gets the request below).
+    await afterBooked(bookingId, "booked");
+    await trackEvent("call_booked", { userId: user.id, caseId: c.id, track: c.track, props: { source: "request" } });
+  }
   if (assigneeId) await notify(assigneeId, "REQUEST_NEW", { key: "requestNew" }, `/office/cases/${c.id}?tab=requests&req=${ticket.id}`);
   return ticket;
 }

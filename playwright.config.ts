@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const base = process.env.E2E_BASE_URL ?? "http://localhost:3000";
+/** Tests start with "essential cookies only" chosen, so the consent banner doesn't cover the page. The cookie test clears it. */
+export const CONSENT_COOKIE = { name: "consent", value: "essential", domain: new URL(base).hostname, path: "/", expires: -1, httpOnly: false, secure: false, sameSite: "Lax" as const };
+
 export default defineConfig({
   testDir: "tests/e2e",
   globalSetup: "./tests/e2e/global-setup.ts",
@@ -10,12 +14,13 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   use: {
-    baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3000",
+    baseURL: base,
+    storageState: { cookies: [CONSENT_COOKIE], origins: [] },
     trace: "off",
     locale: "en-US",
     timezoneId: "Europe/Vienna",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], storageState: { cookies: [CONSENT_COOKIE], origins: [] } } }],
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {

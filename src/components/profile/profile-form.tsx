@@ -326,7 +326,7 @@ export function ProfileForm({
   );
 }
 
-function DiffList({ title, items, tone, sign }: { title: string; items: string[]; tone: string; sign: string }) {
+export function DiffList({ title, items, tone, sign }: { title: string; items: string[]; tone: string; sign: string }) {
   return (
     <div>
       <p className="font-medium">{title}</p>

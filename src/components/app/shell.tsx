@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, User, Compass, ListChecks, FileText, FileSignature, LifeBuoy, MessageCircle, CreditCard,
-  Inbox, AlertTriangle, BookOpen, BarChart3, Settings, MoreHorizontal, GraduationCap, type LucideIcon,
+  Inbox, AlertTriangle, BookOpen, BarChart3, Settings, MoreHorizontal, GraduationCap, CalendarClock, type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 const ICONS: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard, profile: User, choice: Compass, checklist: ListChecks, documents: FileText,
   applications: FileSignature, requests: LifeBuoy, chat: MessageCircle, billing: CreditCard,
-  cases: Inbox, exceptions: AlertTriangle, rules: BookOpen, analytics: BarChart3, admin: Settings,
+  cases: Inbox, exceptions: AlertTriangle, rules: BookOpen, analytics: BarChart3, admin: Settings, calls: CalendarClock,
 };
 
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS | string; badge?: number; attention?: boolean; key: string };

@@ -6,7 +6,7 @@ import { tr } from "@/lib/utils";
 
 // DejaVu Sans covers Latin and Cyrillic (package names, student names). License: assets/fonts/DejaVu-LICENSE.txt.
 let fontsReady = false;
-function registerFonts() {
+export function registerFonts() {
   if (fontsReady) return;
   const dir = path.join(process.cwd(), "assets", "fonts");
   Font.register({ family: "DejaVu", fonts: [{ src: path.join(dir, "DejaVuSans.ttf") }, { src: path.join(dir, "DejaVuSans-Bold.ttf"), fontWeight: "bold" }] });

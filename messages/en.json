@@ -62,7 +62,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "myAccount": "My account",
-    "backOffice": "Back office"
+    "backOffice": "Back office",
+    "cookieSettings": "Cookie settings"
   },
   "app": {
     "nav": {
@@ -85,7 +86,8 @@
       "exceptions": "Exception cases",
       "rules": "Rules database",
       "analytics": "Analytics",
-      "admin": "Admin"
+      "admin": "Admin",
+      "calls": "Calls"
     },
     "roles": {
       "STUDENT": "Student",
@@ -132,10 +134,6 @@
     "resetDone": "Your password was changed. You can sign in now.",
     "demoAccounts": "Demo accounts (development only)",
     "invalidForm": "Please check the highlighted fields."
-  },
-  "placeholder": {
-    "title": "{section}",
-    "body": "This section is built in milestone {milestone}."
   },
   "validation": {
     "required": "This field is required.",
@@ -215,7 +213,10 @@
     "paymentReceived": "Payment received. Your invoice is in Package & payments.",
     "refundIssued": "A refund was issued. The credit note is in Package & payments.",
     "casesAssigned": "{count, plural, one {# case was} other {# cases were}} assigned to you.",
-    "caseException": "An agent marked a case as an exception."
+    "caseException": "An agent marked a case as an exception.",
+    "callBooked": "New call booked: {name}, {when}.",
+    "callRescheduled": "Call moved: {name}, now {when}.",
+    "callCancelled": "Call cancelled: {name}, {when}."
   },
   "status": {
     "TODO": "Not started",
@@ -1459,7 +1460,8 @@
         "chat_ai_autoreply": "Global override: every case's chat runs in AI (autonomous) mode.",
         "ai_doc_check": "AI checks uploaded documents before a person reviews them.",
         "telegram": "Students can connect Telegram for notifications.",
-        "analytics_cookies": "Show the analytics opt-in in the cookie banner."
+        "analytics_cookies": "Show the analytics opt-in in the cookie banner.",
+        "ai_program_ranking": "AI writes a short reason for each program on the quiz result page. Off: rule-based reasons only."
       }
     },
     "agents": {
@@ -1505,5 +1507,555 @@
       "lastChecked": "Checked {date}",
       "openSource": "Source"
     }
+  },
+  "fields": {
+    "computer_science": "Computer science",
+    "engineering": "Engineering",
+    "natural_sciences": "Natural sciences",
+    "medicine": "Medicine",
+    "psychology": "Psychology",
+    "social_sciences": "Social sciences",
+    "economics": "Economics",
+    "business": "Business",
+    "architecture": "Architecture",
+    "arts_humanities": "Arts and humanities"
+  },
+  "quiz": {
+    "title": "Which studies fit you?",
+    "metaTitle": "Study orientation quiz",
+    "intro": "Eleven short questions about your interests and plans. You get three fields that suit you and matching programs in Austria. It takes about three minutes.",
+    "progress": "Question {step} of {total}",
+    "progressLabel": "Quiz progress",
+    "pickUpTo": "Pick up to {n}.",
+    "back": "Back",
+    "next": "Next",
+    "finish": "See my results",
+    "errors": {
+      "incomplete": "Please answer every question.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again."
+    },
+    "questions": {
+      "level": {
+        "title": "What do you want to apply for?",
+        "options": {
+          "BACHELOR": "A bachelor's degree",
+          "MASTER": "A master's degree"
+        }
+      },
+      "language": {
+        "title": "In which language do you want to study?",
+        "options": {
+          "DE": "German",
+          "EN": "English",
+          "ANY": "Either is fine"
+        }
+      },
+      "german": {
+        "title": "How good is your German today?",
+        "options": {
+          "NONE": "I don't speak German yet",
+          "A": "Beginner (A1–A2)",
+          "B": "Intermediate (B1–B2)",
+          "C": "Advanced (C1 or higher)"
+        }
+      },
+      "budget": {
+        "title": "What monthly budget do you expect for living costs?",
+        "options": {
+          "LOW": "Under €900",
+          "MID": "€900 to €1,300",
+          "HIGH": "More than €1,300"
+        }
+      },
+      "city": {
+        "title": "Where would you like to live?",
+        "options": {
+          "Vienna": "Vienna",
+          "Graz": "Graz",
+          "Innsbruck": "Innsbruck",
+          "Linz": "Linz",
+          "Salzburg": "Salzburg",
+          "ANY": "No preference"
+        }
+      },
+      "subjects": {
+        "title": "Which school subjects did you like most?",
+        "options": {
+          "math": "Mathematics",
+          "physics": "Physics",
+          "biology": "Biology or chemistry",
+          "languages": "Languages and literature",
+          "history": "History or social studies",
+          "art": "Art or design",
+          "economics": "Economics",
+          "informatics": "Computer science"
+        }
+      },
+      "enjoy": {
+        "title": "What do you enjoy doing in your free time?",
+        "options": {
+          "puzzles": "Solving puzzles and logic problems",
+          "building": "Building or repairing things",
+          "people": "Talking with people and understanding them",
+          "caring": "Helping people who need care",
+          "creating": "Drawing, writing or making things",
+          "organising": "Organising events or projects",
+          "nature": "Being outdoors and observing nature"
+        }
+      },
+      "strengths": {
+        "title": "What are you good at?",
+        "options": {
+          "logic": "Logical thinking",
+          "communication": "Communicating and presenting",
+          "creativity": "Coming up with ideas",
+          "empathy": "Understanding how others feel",
+          "numbers": "Working with numbers",
+          "detail": "Careful, precise work"
+        }
+      },
+      "workplace": {
+        "title": "Where would you like to work?",
+        "options": {
+          "lab": "In a laboratory",
+          "computer": "Mostly at a computer",
+          "field": "Out in the field, on site",
+          "withPeople": "With people, face to face",
+          "studio": "In a studio or workshop"
+        }
+      },
+      "career": {
+        "title": "Which career sounds most interesting?",
+        "options": {
+          "tech": "Technology and software",
+          "research": "Research and science",
+          "finance": "Finance and management",
+          "public": "Public sector, NGOs, politics",
+          "health": "Healthcare",
+          "culture": "Culture, media, education",
+          "design": "Design and architecture"
+        }
+      },
+      "project": {
+        "title": "Which project would you pick?",
+        "options": {
+          "app": "Build an app",
+          "experiment": "Run an experiment",
+          "startup": "Start a small business",
+          "building": "Design a building",
+          "society": "Study a social problem",
+          "data": "Analyse data to find trends",
+          "machine": "Build a machine or robot"
+        }
+      }
+    },
+    "fieldBlurb": {
+      "computer_science": "Software, algorithms, data and AI.",
+      "engineering": "Designing and building technical systems.",
+      "natural_sciences": "Biology, chemistry, physics and how nature works.",
+      "medicine": "Health, the human body and patient care.",
+      "psychology": "How people think, feel and behave.",
+      "social_sciences": "Society, politics and communication.",
+      "economics": "Markets, policy and economic data.",
+      "business": "Companies, management and finance.",
+      "architecture": "Buildings, spaces and urban design.",
+      "arts_humanities": "Languages, history, culture and the arts."
+    },
+    "reasons": {
+      "field": "Matches your interest in {field}.",
+      "english": "Taught in English.",
+      "german": "Taught in German, and your level fits (needs {level}).",
+      "germanPrep": "Taught in German: you need {level}, so plan a language course.",
+      "bilingual": "Taught in German and English.",
+      "city": "In {city}, as you wanted.",
+      "budgetVienna": "Vienna is the most expensive city: check your budget."
+    },
+    "result": {
+      "title": "Your results",
+      "intro": "Based on your answers, these fields suit you best. The programs below are a starting point, not a recommendation to apply.",
+      "fields": "Fields that fit you",
+      "programs": "Programs to look at",
+      "noPrograms": "No programs in our catalogue match all your answers yet. Try the program finder with fewer filters.",
+      "ai": "AI",
+      "aiTitle": "Written by AI from your answers. Check the details yourself.",
+      "details": "Details",
+      "disclaimer": "This quiz gives orientation only. It is not a guarantee of admission and not legal advice.",
+      "cta": "Create a free account to save your results and get your personal checklist.",
+      "ctaSignedIn": "Your results are saved. Compare programs and pick a target in your account.",
+      "openChoice": "Open my choice",
+      "signUp": "Create free account",
+      "book": "Book a free call"
+    }
+  },
+  "programs": {
+    "title": "Find a program",
+    "metaTitle": "Program finder",
+    "intro": "Browse degree programs at Austrian public universities. Filter by field, level, language and city. Always check the details on the university's site.",
+    "quizHint": "Not sure what to study? Take the 3-minute quiz.",
+    "filters": "Program filters",
+    "search": "Search",
+    "searchPlaceholder": "Program or university",
+    "field": "Field",
+    "degree": "Level",
+    "language": "Language",
+    "city": "City",
+    "any": "Any",
+    "apply": "Show programs",
+    "reset": "Reset filters",
+    "count": "{count, plural, =0 {No programs} one {# program} other {# programs}}",
+    "empty": "No programs match these filters. Try removing one.",
+    "details": "Details",
+    "pagination": "Pages",
+    "degrees": {
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master"
+    },
+    "languages": {
+      "DE": "German",
+      "EN": "English",
+      "DE_EN": "German and English"
+    },
+    "cities": {
+      "Vienna": "Vienna",
+      "Graz": "Graz",
+      "Innsbruck": "Innsbruck",
+      "Linz": "Linz",
+      "Salzburg": "Salzburg"
+    },
+    "tuition": "Tuition (non-EU)",
+    "perSemester": "{amount} per semester",
+    "requirements": "Requirements",
+    "germanReq": "German {level}",
+    "englishReq": "English {level}",
+    "reqBachelor": "School-leaving certificate recognised in Austria (with supplementary exams if required)",
+    "reqMaster": "A relevant bachelor's degree",
+    "windows": "Application windows for non-EU applicants",
+    "winter": "Winter semester {year}",
+    "summer": "Summer semester {year}",
+    "applyBetween": "Apply {start} – {end}",
+    "admissionEnd": "Admission ends {date}",
+    "verify": "To be verified",
+    "source": "University page",
+    "lastChecked": "Last checked {date}",
+    "save": "Save to shortlist",
+    "saved": "On your shortlist",
+    "openChoice": "Open my shortlist",
+    "disclaimer": "Data from university websites, checked on the date shown. Dates and requirements can change: the university's own page decides.",
+    "errors": {
+      "signIn": "Please sign in first.",
+      "full": "Your shortlist is full (20). Remove one first.",
+      "notFound": "This item no longer exists.",
+      "wrongTrack": "This doesn't fit your track.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "choice": {
+    "introA": "Your quiz results and shortlist. Compare up to three programs and set one as your target: your checklist follows it.",
+    "introB": "Your Erasmus partner universities. Shortlist the ones you like and set one as your target: your checklist follows it.",
+    "currentTarget": "Your current target",
+    "noTarget": "No target yet",
+    "target": "Target",
+    "setTarget": "Set as target",
+    "remove": "Remove",
+    "removeLabel": "Remove {name} from shortlist",
+    "previewTitle": "Make {name} your target?",
+    "confirmTarget": "Set as target",
+    "noQuiz": "You haven't taken the quiz yet",
+    "noQuizBody": "Eleven questions help you find fields that suit you.",
+    "takeQuiz": "Take the quiz",
+    "quizTitle": "Your quiz results",
+    "quizOpen": "See results",
+    "quizRetake": "Take again",
+    "emptyShortlist": "Your shortlist is empty",
+    "emptyShortlistBody": "Save programs from the program finder to compare them here.",
+    "findPrograms": "Find programs",
+    "shortlist": "{count, plural, one {Shortlist (# item)} other {Shortlist (# items)}}",
+    "compare": "Compare selected",
+    "compareHint": "Tick up to {max} programs.",
+    "compareTitle": "Side by side",
+    "criterion": "Criterion",
+    "university": "University",
+    "nextWindow": "Next application window",
+    "emptyPartners": "No partners on your shortlist yet",
+    "emptyPartnersBody": "Save partner universities from the list below.",
+    "noHome": "Add your home university first",
+    "noHomeBody": "We list Erasmus partners of your home university.",
+    "openProfile": "Open profile",
+    "partnersTitle": "Erasmus partners of {home}",
+    "country": "Country",
+    "allCountries": "All countries",
+    "filter": "Filter",
+    "places": "{count, plural, one {# place} other {# places}}",
+    "hostDeadline": "Host deadline {date}",
+    "website": "Website",
+    "countries": {
+      "ES": "Spain",
+      "IT": "Italy",
+      "FR": "France",
+      "FI": "Finland",
+      "PL": "Poland",
+      "BE": "Belgium",
+      "SE": "Sweden",
+      "CZ": "Czechia",
+      "DE": "Germany",
+      "NL": "Netherlands",
+      "PT": "Portugal"
+    },
+    "errors": {
+      "signIn": "Please sign in again.",
+      "full": "Your shortlist is full.",
+      "notFound": "This item no longer exists.",
+      "wrongTrack": "This doesn't fit your track.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use essential cookies to keep you signed in. With your OK we also count page visits anonymously to improve the site.",
+    "more": "Details",
+    "essential": "Essential only",
+    "accept": "Allow analytics"
+  },
+  "home": {
+    "metaTitle": "Study in Austria: guidance for applicants from Russia and Ukraine, and Erasmus students",
+    "eyebrow": "Austrian public universities",
+    "title": "Your way to studying in Austria, step by step",
+    "subtitle": "We help applicants from Russia and Ukraine get admitted to Austrian public universities, and Erasmus students prepare their semester. A clear checklist, document checks and a real person when you need one.",
+    "ctaQuiz": "Find your program (3 min)",
+    "ctaBook": "Book a free call",
+    "ctaChecklist": "Or get a free personal checklist as a PDF",
+    "tracksTitle": "Two ways we can help",
+    "seePrices": "See prices",
+    "trackA": {
+      "label": "Degree studies",
+      "title": "Bachelor's or master's in Austria",
+      "body": "For citizens of Russia and Ukraine who want to study a full degree.",
+      "points": [
+        "Which program fits, and what you need for admission",
+        "Recognition, apostille, translations, language certificates",
+        "Application, admission letter, residence permit"
+      ],
+      "cta": "Start with degree studies"
+    },
+    "trackB": {
+      "label": "Erasmus+",
+      "title": "An Erasmus semester abroad",
+      "body": "For students at Austrian universities going abroad, and incoming Erasmus students.",
+      "points": [
+        "Choose a partner university",
+        "Learning agreement and nomination deadlines",
+        "Grant, insurance and housing checklist"
+      ],
+      "cta": "Start with Erasmus"
+    },
+    "stepsTitle": "How it works",
+    "steps": {
+      "orient": {
+        "title": "Get oriented",
+        "body": "Take the quiz, compare programs and set a target. Your checklist adapts to it."
+      },
+      "documents": {
+        "title": "Prepare documents",
+        "body": "Upload your documents. We check every one and tell you exactly what to fix."
+      },
+      "apply": {
+        "title": "Apply",
+        "body": "You submit the application yourself, with our step-by-step guidance and deadline reminders."
+      },
+      "arrive": {
+        "title": "Arrive",
+        "body": "Residence permit, insurance and registration: the checklist continues until you're settled."
+      }
+    },
+    "trustTitle": "What you can count on",
+    "trust": {
+      "public": {
+        "title": "Official sources",
+        "body": "Requirements and deadlines come from university and authority websites, with the date we last checked."
+      },
+      "humans": {
+        "title": "People check your documents",
+        "body": "AI helps with routine questions. A person reviews every document, and passports are never sent to AI."
+      },
+      "privacy": {
+        "title": "Your data stays in the EU",
+        "body": "Hosted in the EU. You can download or delete your data at any time."
+      },
+      "prices": {
+        "title": "Fixed prices",
+        "body": "You see the full package price before you start, paid in two parts. Third-party fees are listed separately."
+      }
+    },
+    "finalTitle": "Not sure where to start?",
+    "finalBody": "Take the quiz or talk to us for 20 minutes, free of charge."
+  },
+  "freeChecklist": {
+    "title": "Your free checklist",
+    "metaTitle": "Free checklist for studying in Austria",
+    "intro": "Answer four questions and get the steps for your admission, generated by the same rules we use for our clients. Nothing is saved.",
+    "erasmusHint": "Going on Erasmus?",
+    "erasmusLink": "Create a free account for the Erasmus checklist.",
+    "degree": "Degree level",
+    "university": "Target university",
+    "more": "More details (optional, makes the list more precise)",
+    "notSure": "Not sure",
+    "programLanguage": "Program language",
+    "generate": "Show my checklist",
+    "resultTitle": "{count, plural, one {# step} other {# steps}} for you",
+    "download": "Download PDF",
+    "due": "Official deadline: {date}",
+    "source": "Source",
+    "emailTitle": "Send it to your inbox",
+    "email": "Email",
+    "consent": "Yes, email me this checklist. We use your address only for this email and don't store it.",
+    "send": "Send PDF",
+    "sent": "Sent to {email}.",
+    "verifyNote": "To be verified with the university.",
+    "pdfTitle": "Checklist: studying in Austria",
+    "pdfFor": "{university}, {semester}",
+    "pdfGenerated": "Generated: {date}",
+    "pdfFooter": "Create a free account to get reminders and keep your checklist up to date.",
+    "emailSubject": "Your checklist for studying in Austria",
+    "emailHeading": "Your checklist is attached",
+    "emailBody": "Here is your personal checklist for {university} as a PDF. Requirements can change, so check each step against its source before you act.",
+    "errors": {
+      "invalid": "Please check your answers.",
+      "rateLimited": "Too many requests. Please wait a minute.",
+      "consent": "Please tick the consent box.",
+      "sendFailed": "The email could not be sent. Please try again later."
+    },
+    "pdfRulesNote": "Rules change: check each step against its source."
+  },
+  "guides": {
+    "title": "Guides and FAQ",
+    "intro": "Short guides on the steps that cause the most questions. Each one lists its sources and when we last checked them.",
+    "filters": "Guide filters",
+    "search": "Search",
+    "track": "For",
+    "citizenship": "Citizenship",
+    "all": "All",
+    "trackA": "Degree studies",
+    "trackB": "Erasmus",
+    "RU": "Russia",
+    "UA": "Ukraine",
+    "apply": "Show guides",
+    "empty": "No guides match. Try another search.",
+    "draft": "Draft, verify",
+    "lastChecked": "Last checked {date}",
+    "back": "All guides",
+    "draftNote": "This guide is an outline that we are still checking against the sources. Rely on the official sources below.",
+    "englishOnly": "Shown in English",
+    "sources": "Sources",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "legal": {
+        "q": "Are you lawyers?",
+        "a": "No. We give guidance and help prepare documents. We don't give legal advice and don't represent you before authorities. For legal questions we point you to free official advice."
+      },
+      "guarantee": {
+        "q": "Can you guarantee admission or a visa?",
+        "a": "No. Universities and authorities decide. We help you submit a complete, correct application on time."
+      },
+      "russianPayments": {
+        "q": "Can I pay from Russia?",
+        "a": "Which payment methods are possible for residents of Russia is being checked legally. We will tell you clearly before you book, and we don't use workarounds."
+      },
+      "timeline": {
+        "q": "How early should I start?",
+        "a": "For degree studies, about 9 to 12 months before the semester: apostilles, translations and language certificates take time."
+      },
+      "language": {
+        "q": "Do I need German?",
+        "a": "For German-taught programs, usually C1 by the start of studies; you can often start with the preparatory programme. English-taught programs need English, usually B2 or C1."
+      },
+      "erasmus": {
+        "q": "Do you help with Erasmus?",
+        "a": "Yes: choosing partners, deadlines, the learning agreement and practical steps for students at Uni Wien."
+      }
+    }
+  },
+  "stories": {
+    "title": "Stories",
+    "intro": "Experiences from students we've worked with, published only with their consent.",
+    "empty": "Stories from our first students will appear here.",
+    "devSample": "[DEV SAMPLE] Test data, not a real story"
+  },
+  "book": {
+    "title": "Book a free call",
+    "intro": "20 minutes with one of our advisers, in Russian, Ukrainian, English or German. We look at your situation and tell you the next steps. No obligation.",
+    "step1": "1. Pick a time",
+    "step2": "2. A few details",
+    "timezone": "Times shown in your time zone ({tz}).",
+    "pickDay": "Day",
+    "pickTime": "Time",
+    "free": "{count, plural, one {# slot} other {# slots}}",
+    "noSlots": "No free times in the next three weeks. Please check again soon or write to us.",
+    "name": "Your name",
+    "track": "What is it about?",
+    "trackA": "Degree studies",
+    "trackB": "Erasmus",
+    "notSure": "Not sure yet",
+    "other": "Other or not stated",
+    "question": "Your question (optional)",
+    "questionPlaceholder": "For example: I finish school in June. Can I start in the winter semester?",
+    "consent": "I agree that you use my details to arrange this call. See the <link>privacy policy</link>.",
+    "submit": "Book the call",
+    "confirmedTitle": "Your call is booked",
+    "manageTitle": "Your call",
+    "cancelledTitle": "Call cancelled",
+    "withAgent": "With {name}",
+    "emailSent": "We sent a confirmation with a calendar file to {email}.",
+    "linkNote": "Keep this page's link to change or cancel the call.",
+    "reschedule": "Change time",
+    "confirmReschedule": "Move to this time",
+    "keep": "Keep current time",
+    "cancel": "Cancel call",
+    "rescheduled": "Your call was moved. We sent an updated calendar file.",
+    "cancelledToast": "Your call was cancelled.",
+    "bookAgain": "Book a new time",
+    "pastNote": "This call has already taken place.",
+    "errors": {
+      "noSlot": "Please pick a time.",
+      "invalid": "Please check your details.",
+      "slotTaken": "Someone just booked this time. Please pick another.",
+      "rateLimited": "Too many attempts. Please wait a few minutes.",
+      "notFound": "This booking no longer exists.",
+      "past": "This call has already taken place.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "mail": {
+      "eventTitle": "Free call with Study Austria",
+      "eventBody": "Our adviser will send you a video link before the call. To change or cancel:",
+      "bookedSubject": "Your call is booked",
+      "bookedHeading": "See you soon",
+      "bookedBody": "Your free call is booked for {when}. The calendar file is attached.",
+      "rescheduledSubject": "Your call was moved",
+      "rescheduledHeading": "New time for your call",
+      "rescheduledBody": "Your call is now on {when}. The updated calendar file is attached.",
+      "cancelledSubject": "Your call was cancelled",
+      "cancelledHeading": "Call cancelled",
+      "cancelledBody": "Your call on {when} was cancelled.",
+      "manageHint": "You can change or cancel it with the link below.",
+      "manage": "Change or cancel",
+      "bookAgain": "Book a new time",
+      "footer": "We provide guidance and document preparation. We are not lawyers and do not provide legal advice."
+    },
+    "email": "Email"
+  },
+  "calls": {
+    "title": "Calls",
+    "subtitleOwn": "Your booked calls, from the website and from students' requests.",
+    "subtitleAll": "All booked calls, from the website and from students' requests.",
+    "empty": "No calls booked.",
+    "when": "When (Vienna)",
+    "who": "Who",
+    "about": "About",
+    "agent": "Adviser",
+    "status": "Status",
+    "openCase": "Open case",
+    "trackA": "Degree",
+    "trackB": "Erasmus",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
   }
 }

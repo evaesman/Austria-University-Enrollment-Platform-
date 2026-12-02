@@ -27,6 +27,7 @@ export default async function OfficeLayout({ children, params }: { children: Rea
   const all: NavItem[] = [
     { key: "cases", href: "/office/cases", label: t("cases"), icon: "cases" },
     { key: "chat", href: "/office/chat", label: t("chat"), icon: "chat", badge: canEnterPath(user.role, "/office/chat") ? await officeChatBadge(user) : 0 },
+    { key: "calls", href: "/office/calls", label: t("calls"), icon: "calls" },
     { key: "exceptions", href: "/office/exceptions", label: t("exceptions"), icon: "exceptions" },
     { key: "rules", href: "/office/rules", label: t("rules"), icon: "rules" },
     { key: "analytics", href: "/office/analytics", label: t("analytics"), icon: "analytics" },

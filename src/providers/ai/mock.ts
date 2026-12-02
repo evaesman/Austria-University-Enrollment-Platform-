@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import type { AIProvider, ChatReplyInput, DocCheckInput, DocCheckOutput, PrefillInput } from "./types";
+import type { RankingInput, RankingOutput, AIProvider, ChatReplyInput, DocCheckInput, DocCheckOutput, PrefillInput } from "./types";
 import { mockChatReply } from "./mock-chat";
 import { mockPrefill } from "./mock-prefill";
 
@@ -70,4 +70,25 @@ export class MockAIProvider implements AIProvider {
     const started = Date.now();
     return { data: mockPrefill(input), usage: { inputTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, model: "mock-prefill-v1" };
   }
+
+  async rankPrograms(input: RankingInput) {
+    const started = Date.now();
+    return { data: mockRanking(input), usage: { inputTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, model: "mock-ranking-v1" };
+  }
+}
+
+
+const RANK_TEXT = {
+  en: (field: string, lang: string, city: string) => `Fits your interest in ${field}; taught in ${lang}, in ${city}.`,
+  de: (field: string, lang: string, city: string) => `Passt zu Ihrem Interesse an ${field}; Unterricht auf ${lang}, in ${city}.`,
+  ru: (field: string, lang: string, city: string) => `Подходит к вашему интересу к направлению «${field}»; обучение на языке: ${lang}, город: ${city}.`,
+  uk: (field: string, lang: string, city: string) => `Відповідає вашому інтересу до напряму «${field}»; навчання мовою: ${lang}, місто: ${city}.`,
+} as const;
+
+/** Deterministic ranking: keeps the order of the suggested fields, then the input order. */
+export function mockRanking(input: RankingInput): RankingOutput {
+  const order = (f: string) => (input.fields.indexOf(f) + 1 || 99);
+  return [...input.programs]
+    .sort((a, b) => order(a.field) - order(b.field))
+    .map((p) => ({ programId: p.id, reason: RANK_TEXT[input.locale](p.field.replace(/_/g, " "), p.language === "EN" ? "English" : p.language === "DE" ? "German" : "German/English", p.city) }));
 }

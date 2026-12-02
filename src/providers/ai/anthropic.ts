@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import {
+  rankingOutputSchema,
+  type RankingInput,
   AIUnavailableError, chatReplyOutputSchema, docCheckOutputSchema, prefillOutputSchema,
   type AIProvider, type ChatReplyInput, type ChatReplyOutput, type DocCheckInput, type DocCheckOutput, type PrefillInput, type PrefillOutput,
 } from "./types";
@@ -164,4 +166,42 @@ export class AnthropicAIProvider implements AIProvider {
       model: res.model,
     };
   }
+
+  async rankPrograms(input: RankingInput) {
+    const started = Date.now();
+    const system = `You rank university programs in Austria for a prospective student. Use ONLY the JSON input: the student's suggested fields (best first), preferences and the candidate programs. Return every candidate once, best fit first, each with one short sentence in the language "${input.locale}" explaining the fit. Mention only facts from the input. No promises about admission, no legal or visa advice.`;
+    const ids = new Set(input.programs.map((p) => p.id));
+    // Spec 9: validate with zod, retry once on invalid output, then give up (caller falls back).
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let res;
+      try {
+        res = await this.client.beta.messages.parse({
+          model: this.model,
+          max_tokens: 3000,
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { effort: "low", format: betaZodOutputFormat(rankingOutputSchema) },
+          system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+          messages: [{ role: "user", content: [{ type: "text", text: JSON.stringify(input) }] }],
+        });
+      } catch (err) {
+        if (err instanceof Anthropic.APIError) throw new AIUnavailableError(`Anthropic API ${err.status}: ${err.message}`, "api_error");
+        throw new AIUnavailableError(String(err), "api_error");
+      }
+      if (res.stop_reason === "refusal") throw new AIUnavailableError("Model declined", "refusal");
+      const parsed = rankingOutputSchema.safeParse(res.parsed_output);
+      if (!parsed.success) continue;
+      const seen = new Set<string>();
+      const data = parsed.data.ranking.filter((r) => ids.has(r.programId) && !seen.has(r.programId) && seen.add(r.programId)).map((r) => ({ programId: r.programId, reason: r.reason.slice(0, 300) }));
+      const u = res.usage;
+      return {
+        data,
+        usage: { inputTokens: u.input_tokens + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), outputTokens: u.output_tokens },
+        latencyMs: Date.now() - started,
+        model: res.model,
+      };
+    }
+    throw new AIUnavailableError("Invalid ranking output", "invalid_output");
+  }
 }
+

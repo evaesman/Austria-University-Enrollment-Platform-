@@ -1,9 +1,18 @@
 import { test, expect } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+import { CS_QUIZ, takeQuiz } from "./helpers";
 
-// e2e 1. The quiz step is added in M7 (public site); this covers sign-up → wizard → checklist.
+const db = new PrismaClient();
+test.afterAll(() => db.$disconnect());
+
+// e2e 1: quiz → sign-up (keeps the quiz result) → wizard → checklist.
 test("RU bachelor's applicant, German program, A2 → checklist has supplementary exams, VWU and apostille", async ({ page }) => {
   const email = `ivan.${Date.now()}@example.test`;
-  await page.goto("/en/sign-up?track=A");
+  await takeQuiz(page, CS_QUIZ);
+  await expect(page.getByTestId("suggested-field").first()).toHaveAttribute("data-field", "computer_science");
+  await expect(page.getByTestId("matched-program").first()).toBeVisible();
+  await page.getByTestId("quiz-signup").click();
+  await expect(page).toHaveURL(/\/en\/sign-up\?track=A/);
   await page.locator("#name").fill("Pyotr Sidorov");
   await page.locator("#email").fill(email);
   await page.locator("#password").fill("Sup3rSecret!pw");
@@ -37,4 +46,8 @@ test("RU bachelor's applicant, German program, A2 → checklist has supplementar
   await expect(page.getByText("Expect 2 supplementary exams")).toBeVisible();
   await expect(page.getByText("Preparatory program (VWU) and EPD German exam")).toBeVisible();
   await expect(page.getByText("Get an apostille on your school certificate")).toBeVisible();
+
+  // The anonymous quiz result now belongs to the new account.
+  const user = await db.user.findUniqueOrThrow({ where: { email } });
+  expect(await db.quizResult.count({ where: { userId: user.id } })).toBe(1);
 });
