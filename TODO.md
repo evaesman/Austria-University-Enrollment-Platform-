@@ -20,3 +20,17 @@ Open items with a `// TODO(mvp):` marker in code. Each has a reason.
 | `prisma/seed/guides.ts` | The six guides are outlines marked draft; a rules owner checks each against its sources and publishes it (there is no guide editor in the office yet). | Content work; editing in the database meanwhile. |
 | `src/server/content/guides.ts` (stories) | Students can't submit a story yet, and staff can't approve one in the office; `/stories` shows the empty state until then. | Needs real students first; the page and the consent/approval rule are in place. |
 | `src/server/free-checklist/actions.ts` | Newsletter or follow-up emails from the free checklist. | The address is used for one email and not stored (D-058); a mailing list needs its own consent and provider. |
+
+## Later services (not in the MVP)
+
+Planned by Eva as further diversification after the first prototype. Not built; listed so design choices leave room for them.
+
+| Service | Where it would likely fit |
+| --- | --- |
+| Erasmus application assistance (beyond today's Track B guidance) | Track B package tier or add-on |
+| Scholarship aggregator | Public site and `/app/choice`, with sources and review dates like the rules |
+| Housing booking | Add-on; partner listings |
+| Ordering translations and apostilles | Request types (a translation request already exists) with a paid add-on |
+| Airport pickup | Add-on booked near the Arrived stage |
+| In-person visits to offices (accompaniment) | Add-on booked from Requests |
+| Guardian for minors | Track A add-on for applicants under 18 (the profile already has the date of birth) |
