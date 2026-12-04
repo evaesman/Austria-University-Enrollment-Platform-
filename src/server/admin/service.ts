@@ -11,7 +11,7 @@ import type { WorkingHours } from "@/lib/working-hours";
 
 export const STAFF_ROLES = ["AGENT", "SENIOR_AGENT", "RULES_OWNER", "ADMIN"] as const satisfies Role[];
 export const AGENT_ROLES: Role[] = ["AGENT", "SENIOR_AGENT"];
-const appUrl = () => process.env.APP_URL || "http://localhost:3000";
+import { appUrl } from "@/lib/app-url";
 const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 const INVITE_DAYS = 7;
 

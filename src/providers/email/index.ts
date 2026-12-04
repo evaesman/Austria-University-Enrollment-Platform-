@@ -52,10 +52,23 @@ class SmtpEmailProvider implements EmailProvider {
   }
 }
 
+/** No mail server (hosted demo): log the message instead of sending it. */
+class LogEmailProvider implements EmailProvider {
+  name = "log";
+  async send(msg: EmailMessage) {
+    console.info(`[email:log] to=${msg.to} subject=${JSON.stringify(msg.subject)}`);
+    return {};
+  }
+}
+
 let provider: EmailProvider | null = null;
 
 export function getEmailProvider(): EmailProvider {
-  if (!provider) provider = process.env.RESEND_API_KEY ? new ResendEmailProvider() : new SmtpEmailProvider();
+  if (!provider) {
+    // Resend if keyed; SMTP if a host is set (Mailpit locally); on Vercel with neither, log only.
+    const kind = process.env.EMAIL_PROVIDER || (process.env.RESEND_API_KEY ? "resend" : process.env.SMTP_HOST || !process.env.VERCEL ? "smtp" : "log");
+    provider = kind === "resend" ? new ResendEmailProvider() : kind === "log" ? new LogEmailProvider() : new SmtpEmailProvider();
+  }
   return provider;
 }
 

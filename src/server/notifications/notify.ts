@@ -10,7 +10,7 @@ import uk from "../../../messages/uk.json";
 import de from "../../../messages/de.json";
 
 const MESSAGES = { en, ru, uk, de } as const;
-const appUrl = () => process.env.APP_URL || "http://localhost:3000";
+import { appUrl } from "@/lib/app-url";
 
 export type NotifyTitle = { key: string; params?: Record<string, string | number> };
 
