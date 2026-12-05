@@ -18,7 +18,7 @@ async function wipe() {
     "Referral", "Invoice", "Payment", "Order", "ChecklistItem", "CaseEvent", "Case", "Rule", "Booking", "AvailabilitySlot",
     "Shortlist", "QuizResult", "ErasmusPartner", "Program", "StudentProfile", "AgentProfile", "University", "Package",
     "Story", "GuideArticle", "FeatureFlag", "ConfigValue", "SavedView", "TelegramLinkCode", "PasswordResetToken",
-    "VerificationToken", "Session", "Account", "User", "InvoiceSequence",
+    "VerificationToken", "Session", "Account", "User", "InvoiceSequence", "StoredFile",
   ];
   await db.$executeRawUnsafe(`TRUNCATE ${tables.map((t) => `"${t}"`).join(", ")} CASCADE`);
 }

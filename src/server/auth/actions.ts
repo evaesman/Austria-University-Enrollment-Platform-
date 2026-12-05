@@ -14,7 +14,7 @@ import { trackEvent } from "@/server/analytics/track";
 import { sendPasswordResetEmail, sendVerifyEmail } from "@/server/notifications/auth-emails";
 import { signInSchema, signUpSchema, resetRequestSchema, resetPasswordSchema } from "@/lib/schemas/auth";
 
-const appUrl = () => process.env.APP_URL || "http://localhost:3000";
+import { appUrl } from "@/lib/app-url";
 const localeSchema = z.enum(["ru", "uk", "en", "de"]);
 
 

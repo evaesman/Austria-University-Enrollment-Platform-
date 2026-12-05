@@ -1053,3 +1053,13 @@ model InvoiceSequence {
   next      Int      @default(1)
   updatedAt DateTime @updatedAt
 }
+
+// File bytes kept in Postgres. Used only by the hosted demo (STORAGE_DRIVER=db), where there is no S3 bucket
+// and the server's disk does not persist. Real deployments use S3 (see src/providers/storage).
+model StoredFile {
+  key         String   @id
+  contentType String
+  body        Bytes
+  size        Int
+  createdAt   DateTime @default(now())
+}

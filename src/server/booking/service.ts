@@ -15,7 +15,7 @@ import de from "../../../messages/de.json";
 
 const MESSAGES = { en, ru, uk, de } as const;
 type L = keyof typeof MESSAGES;
-const appUrl = () => process.env.APP_URL || "http://localhost:3000";
+import { appUrl } from "@/lib/app-url";
 const organizer = () => (process.env.EMAIL_FROM?.match(/<([^>]+)>/)?.[1] ?? process.env.EMAIL_FROM) || "no-reply@example.eu";
 /** Bookable from this far ahead, up to this many days out. */
 const LEAD_MS = 24 * 3600_000;

@@ -13,7 +13,7 @@ import { generateInvoicePdf } from "./invoice-pdf";
 export { PART2_TRIGGER_STAGE }; // Part 2 becomes due when the case reaches this stage (spec section 10)
 export const PART2_DUE_DAYS = 14;
 const DAY = 86_400_000;
-const appUrl = () => process.env.APP_URL || "http://localhost:3000";
+import { appUrl } from "@/lib/app-url";
 
 /** Third-party costs: shown for information only, never charged or marked up. Amounts come from config. */
 export async function thirdPartyCosts(track: Track) {

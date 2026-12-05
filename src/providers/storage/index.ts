@@ -87,7 +87,7 @@ class LocalStorageProvider implements StorageProvider {
     if (!p.startsWith(this.root + path.sep)) throw new Error("Bad key");
     return p;
   }
-  async put(key: string, body: Buffer) {
+  async put(key: string, body: Buffer, _contentType?: string) {
     const p = this.file(key);
     await fs.mkdir(path.dirname(p), { recursive: true });
     await fs.writeFile(p, body, { mode: 0o600 });
@@ -102,6 +102,27 @@ class LocalStorageProvider implements StorageProvider {
     const exp = Math.floor(Date.now() / 1000) + SIGNED_URL_TTL_SECONDS;
     const payload = Buffer.from(JSON.stringify({ k: key, n: opts.fileName, t: opts.contentType, d: !!opts.download, exp })).toString("base64url");
     return `/api/files/${payload}.${signToken(payload)}`;
+  }
+}
+
+/** Hosted-demo fallback: bytes in the StoredFile table, served like local files by /api/files. */
+class DatabaseStorageProvider extends LocalStorageProvider {
+  name = "db";
+  private async db() {
+    return (await import("@/lib/db")).db;
+  }
+  async put(key: string, body: Buffer, contentType: string) {
+    const db = await this.db();
+    const data = { contentType, body: new Uint8Array(body), size: body.length };
+    await db.storedFile.upsert({ where: { key }, create: { key, ...data }, update: data });
+  }
+  async get(key: string) {
+    const row = await (await this.db()).storedFile.findUnique({ where: { key } });
+    if (!row) throw new Error("File not found");
+    return Buffer.from(row.body);
+  }
+  async delete(key: string) {
+    await (await this.db()).storedFile.deleteMany({ where: { key } });
   }
 }
 
@@ -121,6 +142,9 @@ export function verifyToken(token: string): { k: string; n: string; t: string; d
 
 let provider: StorageProvider | null = null;
 export function getStorage(): StorageProvider {
-  if (!provider) provider = process.env.S3_ENDPOINT ? new S3StorageProvider() : new LocalStorageProvider();
+  if (!provider) {
+    const driver = process.env.STORAGE_DRIVER || (process.env.S3_ENDPOINT ? "s3" : process.env.VERCEL ? "db" : "local");
+    provider = driver === "s3" ? new S3StorageProvider() : driver === "db" ? new DatabaseStorageProvider() : new LocalStorageProvider();
+  }
   return provider;
 }

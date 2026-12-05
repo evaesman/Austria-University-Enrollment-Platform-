@@ -21,6 +21,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Invoice PDFs read these fonts from disk at runtime; make sure serverless bundles include them.
+  outputFileTracingIncludes: { "/**": ["./assets/fonts/**"] },
   serverExternalPackages: ["@node-rs/argon2", "@react-pdf/renderer", "pg", "archiver"],
   experimental: {
     serverActions: { bodySizeLimit: "21mb" },
